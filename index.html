@@ -511,7 +511,9 @@ function startGen(){
  prev.addEventListener('click',()=>{mois=new Date(mois.getFullYear(),mois.getMonth()-1,1);draw()});
  next.addEventListener('click',()=>{mois=new Date(mois.getFullYear(),mois.getMonth()+1,1);draw()});
  dd.addEventListener('change',()=>{detail(dd.value);if(dd.value){const d=new Date(dd.value+'T12:00');if(d.getMonth()!==mois.getMonth()||d.getFullYear()!==mois.getFullYear()){mois=new Date(d.getFullYear(),d.getMonth(),1)}}draw()});
- fetch(DISPO_URL,{cache:'no-store'}).then(r=>r.json()).then(j=>{cr=j.creneaux||[];cal.hidden=false;draw()}).catch(()=>{});
+ const WIX_URL='https://360fwi972.wixsite.com/360fwi/_functions/dispo';
+ const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!Array.isArray(j.creneaux))throw 0;return j});
+ get(WIX_URL).catch(()=>get(DISPO_URL)).then(j=>{cr=j.creneaux;cal.hidden=false;draw();if(dd.value)detail(dd.value)}).catch(()=>{});
 })();
 }
 </script>
