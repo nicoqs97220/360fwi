@@ -8,7 +8,14 @@
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="360°FWI · Le studio">
 <meta property="og:description" content="Vidéos 360, photobooths, photo, vidéo et intelligence artificielle.">
-<meta property="og:image" content="media/logo-3d.jpg">
+<meta property="og:image" content="https://360fwi972.com/media/logo-3d.jpg">
+<meta property="og:url" content="https://360fwi972.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://360fwi972.com/">
+<meta name="theme-color" content="#04060c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"360°FWI","url":"https://360fwi972.com/","logo":"https://360fwi972.com/media/logo.png","image":"https://360fwi972.com/media/logo-3d.jpg","telephone":"+596696968984","email":"360fwi972@gmail.com","description":"Vidéos 360, photobooths, photo, vidéo et intelligence artificielle pour vos événements et vos marques.","areaServed":["Martinique","Guadeloupe","Saint-Martin"],"sameAs":["https://www.instagram.com/360fwi972/","https://www.tiktok.com/@nicoss360fwi","https://www.facebook.com/360FWI972","https://www.youtube.com/channel/UChfnWVyU5j67QOXFi10gZew"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -173,6 +180,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 .dnote{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mut);margin:4px 0 0;padding:0;list-style:none}
 .dnote li::before{content:"● ";color:var(--yel)}
 .dform .send{grid-column:1/-1;justify-self:start}
+/* disponibilites */
+.dispo{grid-column:1/-1;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;display:none}
+.dispo.on{display:block}
+.dispo h3{font-size:16px;margin:0 0 10px}
+.dispo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dispo li{padding:8px 12px;border-radius:99px;font-size:14px;border:1px solid var(--line)}
+.dispo li.libre{border-color:#1fd16b;color:#9ff0c2}
+.dispo li.pris{border-color:#ff8a7a;color:#ffc2b8}
+.dispo small{display:block;margin-top:8px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -225,6 +241,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
         <label><b>Type de prestation *</b><select name="presta" id="dPresta" required></select></label>
         <label><b>Forfait</b><select name="forfait" id="dForfait"></select></label>
         <label><b>Date de l'événement *</b><input type="date" name="date" id="dDate" required><span class="warn" id="dWarn"></span></label>
+        <div class="dispo" id="dispo" aria-live="polite"><h3>Vérifie si ta date est disponible</h3><ul id="dispoList"></ul><small>Un créneau réservé peut laisser libre une autre heure de la journée : précise ton horaire dans la demande.</small></div>
         <label><b>Heure de début *</b><input type="time" name="heure" required></label>
         <label><b>Durée *</b><select name="duree" required><option value="">Choisir…</option><option>1 h</option><option>2 h</option><option>3 h</option><option>4 h</option><option>5 h</option><option>Plus de 5 h</option></select></label>
         <label><b>Lieu de l'événement *</b><input name="lieu" placeholder="Commune, salle, adresse…" required></label>
@@ -426,6 +443,23 @@ function startGen(){
   L.push('','• Nom et prénom : '+v('nom'),'• Téléphone mobile : '+v('tel'),'• E-mail : '+v('email'));
   if(v('msg'))L.push('','Message : '+v('msg'));
   window.open(wa(L.join('\n')),'_blank','noopener')});
+})();
+
+/* disponibilites par appareil (agenda Wix) : DISPO_URL vide = bloc masque */
+(function(){
+ const DISPO_URL='dispo.json';
+ const APPAREILS=['Big360','Little360','Mini-booth','Photobooth noir','Photobooth blanc'];
+ const box=document.getElementById('dispo'),list=document.getElementById('dispoList'),dd=document.getElementById('dDate');
+ if(!DISPO_URL)return;
+ let cache=null;
+ const load=async()=>{if(cache)return cache;const r=await fetch(DISPO_URL,{cache:'no-store'});cache=(await r.json()).creneaux||[];return cache};
+ const hh=d=>d.slice(11,16).replace(':','h');
+ dd.addEventListener('change',async()=>{if(!dd.value){box.classList.remove('on');return}
+  let cr;try{cr=await load()}catch(e){box.classList.remove('on');return}
+  const jour=cr.filter(c=>c.debut.slice(0,10)===dd.value);
+  list.innerHTML=APPAREILS.map(a=>{const p=jour.filter(c=>!c.appareils||!c.appareils.length||c.appareils.includes(a));
+   return p.length?'<li class="pris">'+a+' · réservé '+p.map(c=>hh(c.debut)+'–'+hh(c.fin)).join(', ')+'</li>':'<li class="libre">'+a+' · disponible</li>'}).join('');
+  box.classList.add('on')});
 })();
 }
 </script>

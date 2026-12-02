@@ -29,3 +29,14 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Prestations et forfaits générés depuis `ROOMS` (cartes) — un seul endroit pour les tarifs. « Impression de photos » = case à cocher (prestations Photobooth seulement).
 - Questions reprises du message WhatsApp Business : date, heure, durée, prestation, lieu, nom et prénom, e-mail, forfait + téléphone mobile (obligatoire), type d'événement, message.
 - Envoi : ouvre WhatsApp du client vers +596 696 96 89 84 avec le récapitulatif prérempli. Lundi signalé (fermé). Boutons `[data-devis="Nom de la carte"]` = ouvre le formulaire présélectionné.
+
+## Domaine (02/12/2026)
+- 360fwi972.com acheté chez OVH (compte NICOLAS HAUTERVILLE). Zone DNS : 4 A → 185.199.108/109/110/111.153, CNAME www → nicoqs97220.github.io. MX/SPF OVH conservés (e-mail).
+- Fichier `CNAME` = 360fwi972.com. GitHub Pages : domaine vérifié, « Imposer HTTPS » activé.
+- SEO : canonical, og:url, données structurées LocalBusiness dans `<head>`, `robots.txt`, `sitemap.xml`.
+
+## Disponibilités (agenda Wix → site)
+- `dispo.json` : créneaux occupés lus dans l'agenda Wix (Calendar V3, site Wix 360fwi `e64f094a-…`). Contient UNIQUEMENT début, fin, appareils — jamais les noms des clients.
+- Appareil reconnu dans le titre de l'événement Wix : Big360, Little360, Mini-booth, Miroir/Photobooth noir, Miroir/Photobooth blanc. Sans appareil dans le titre → créneau affiché pris pour tout le matériel.
+- Front : bloc `#dispo` dans le formulaire de devis, JS `/* disponibilites par appareil */` (constante `DISPO_URL`).
+- `wix-velo/http-functions.js` : version automatique directement dans Wix (à valider et installer seulement avec l'accord de Nicolas).
