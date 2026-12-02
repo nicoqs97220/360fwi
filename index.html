@@ -179,7 +179,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 .dform .warn{color:#ff8a7a;font-size:13px;min-height:1em}
 .dnote{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mut);margin:4px 0 0;padding:0;list-style:none}
 .dnote li::before{content:"● ";color:var(--yel)}
-.dform .send{grid-column:1/-1;justify-self:start}
+.dform .sends{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
 /* disponibilites */
 .dispo{grid-column:1/-1;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;display:none}
 .dispo.on{display:block}
@@ -258,7 +258,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
     </section>
     <section class="devis" id="devisBox" aria-label="Demande de devis">
       <h2>Demande de <span>devis</span></h2>
-      <p>Remplissez ces quelques informations puis appuyez sur le bouton : WhatsApp s'ouvre avec votre demande déjà rédigée, il ne vous reste qu'à l'envoyer. Nous vous répondons avec votre devis.</p>
+      <p>Remplissez ces quelques informations puis choisissez WhatsApp ou e-mail : votre demande s'ouvre déjà rédigée, il ne vous reste qu'à l'envoyer. Nous vous répondons avec votre devis.</p>
       <div class="dgrid">
       <aside class="cal" id="cal" hidden aria-label="Disponibilités">
         <div class="chead"><button type="button" id="calPrev" aria-label="Mois précédent">←</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Mois suivant">→</button></div>
@@ -281,7 +281,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
         <label class="chk full"><input type="checkbox" name="impression" id="dPrint"> <span>Je souhaite des impressions de photos supplémentaires (25 photos 47,50 € · 50 photos 95 € · 100 photos 190 €)</span></label>
         <label class="full"><b>Votre message</b><textarea name="msg" placeholder="Nombre d'invités, thème, questions… Pour une vidéo IA, décrivez votre projet ici."></textarea></label>
         <ul class="dnote"><li>Un acompte est obligatoire pour bloquer votre date et votre créneau</li><li>Fermé le lundi</li><li>Tarifs différents pour les réservations groupées et les événementiels (partenariat)</li></ul>
-        <button class="btn wa send" type="submit">Envoyer ma demande sur WhatsApp</button>
+        <div class="sends"><button class="btn wa" type="submit" data-via="wa">Envoyer ma demande sur WhatsApp</button><button class="btn" type="submit" data-via="mail">Envoyer ma demande par e-mail</button></div>
       </form>
       </div>
     </section>
@@ -472,7 +472,9 @@ function startGen(){
   if(pr.checked)L.push('• Impressions de photos supplémentaires : oui');
   L.push('','• Nom et prénom : '+v('nom'),'• Téléphone mobile : '+v('tel'),'• E-mail : '+v('email'));
   if(v('msg'))L.push('','Message : '+v('msg'));
-  window.open(wa(L.join('\n')),'_blank','noopener')});
+  const via=(e.submitter&&e.submitter.dataset.via)||'wa';
+  if(via==='mail'){location.href='mailto:360fwi972@gmail.com?subject='+encodeURIComponent('Demande de devis – '+c.h+' – '+dt)+'&body='+encodeURIComponent(L.join('\n').replace('Bonjour 360FWI,','Bonjour 360FWI,'))}
+  else window.open(wa(L.join('\n')),'_blank','noopener')});
 })();
 
 /* disponibilites par appareil (agenda Wix -> dispo.json) + calendrier */

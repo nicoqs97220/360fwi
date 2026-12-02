@@ -41,3 +41,4 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Front : calendrier `#cal` (case normale = libre, rayée = partiellement réservé ou appareil non précisé, noire = les 5 appareils pris, lundi = fermé) à gauche du formulaire + bloc `#dispo` (détail par appareil), JS `/* disponibilites par appareil */` (constante `DISPO_URL`).
 - `wix-velo/http-functions.js` : version automatique directement dans Wix (à valider et installer seulement avec l'accord de Nicolas).
 - Formulaire : plus de champ Durée (incluse dans le forfait). Vidéos des galeries chargées seulement à l'entrée dans la salle (`data-src`).
+- Envoi du devis : bouton WhatsApp (wa.me) ou bouton e-mail (mailto:360fwi972@gmail.com, objet « Demande de devis – prestation – date »). `dispo.json` : 13 prestations au 02/12/2026 (déc. 2026 → juil. 2027).
