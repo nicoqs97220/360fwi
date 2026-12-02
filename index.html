@@ -158,6 +158,21 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 #wipe.go{animation:wipe .8s ease}
 @keyframes wipe{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* devis */
+.devis{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);background:linear-gradient(160deg,#0d1530,#060914)}
+.devis h2{font-size:clamp(24px,3.4vw,36px);margin-bottom:6px}.devis h2 span{color:var(--yel)}
+.devis>p{color:var(--mut);margin:0 0 18px}
+.dform{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.dform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut)}
+.dform label b{color:var(--ink);font-weight:600}
+.dform input,.dform select,.dform textarea{font:inherit;color:var(--ink);background:#050913;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.dform textarea{min-height:90px;resize:vertical}
+.dform .full{grid-column:1/-1}
+.dform .chk{flex-direction:row;align-items:center;gap:10px}.dform .chk input{width:auto;min-height:0}
+.dform .warn{color:#ff8a7a;font-size:13px;min-height:1em}
+.dnote{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mut);margin:4px 0 0;padding:0;list-style:none}
+.dnote li::before{content:"● ";color:var(--yel)}
+.dform .send{grid-column:1/-1;justify-self:start}
 </style>
 </head>
 <body>
@@ -203,6 +218,26 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
         <a class="btn ghost" href="docs/360FWI-Catalogue-express.pdf" target="_blank" rel="noopener" download>Catalogue express (PDF)</a>
       </div>
     </section>
+    <section class="devis" id="devisBox" aria-label="Demande de devis">
+      <h2>Demande de <span>devis</span></h2>
+      <p>Remplissez ces quelques informations puis appuyez sur le bouton : WhatsApp s'ouvre avec votre demande déjà rédigée, il ne vous reste qu'à l'envoyer. Nous vous répondons avec votre devis.</p>
+      <form class="dform" id="dform" novalidate>
+        <label><b>Type de prestation *</b><select name="presta" id="dPresta" required></select></label>
+        <label><b>Forfait</b><select name="forfait" id="dForfait"></select></label>
+        <label><b>Date de l'événement *</b><input type="date" name="date" id="dDate" required><span class="warn" id="dWarn"></span></label>
+        <label><b>Heure de début *</b><input type="time" name="heure" required></label>
+        <label><b>Durée *</b><select name="duree" required><option value="">Choisir…</option><option>1 h</option><option>2 h</option><option>3 h</option><option>4 h</option><option>5 h</option><option>Plus de 5 h</option></select></label>
+        <label><b>Lieu de l'événement *</b><input name="lieu" placeholder="Commune, salle, adresse…" required></label>
+        <label><b>Type d'événement</b><select name="event"><option value="">Choisir…</option><option>Mariage</option><option>Anniversaire</option><option>Soirée privée</option><option>Événement d'entreprise</option><option>Baptême / communion</option><option>Festival / événement public</option><option>Autre</option></select></label>
+        <label><b>Nom et prénom *</b><input name="nom" autocomplete="name" placeholder="À qui adresser le devis" required></label>
+        <label><b>Adresse e-mail *</b><input type="email" name="email" autocomplete="email" required></label>
+        <label><b>Téléphone mobile *</b><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="+596 696 …" required></label>
+        <label class="chk full"><input type="checkbox" name="impression" id="dPrint"> <span>Je souhaite des impressions de photos supplémentaires (25 photos 47,50 € · 50 photos 95 € · 100 photos 190 €)</span></label>
+        <label class="full"><b>Votre message</b><textarea name="msg" placeholder="Nombre d'invités, thème, questions… Pour une vidéo IA, décrivez votre projet ici."></textarea></label>
+        <ul class="dnote"><li>Un acompte est obligatoire pour bloquer votre date et votre créneau</li><li>Fermé le lundi</li><li>Tarifs différents pour les réservations groupées et les événementiels (partenariat)</li></ul>
+        <button class="btn wa send" type="submit">Envoyer ma demande sur WhatsApp</button>
+      </form>
+    </section>
   </div>
 </section>
 <div id="rooms"></div>
@@ -213,7 +248,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
     <div>
       <h3>Parlons de votre projet</h3>
       <p>Réservations et devis sur WhatsApp : réponse rapide, formules et disponibilités.</p>
-      <p class="tact"><a class="btn" href="tel:+596696968984">Appeler le +596 696 96 89 84</a><a class="btn wa" id="footWa" href="#">Écrire sur WhatsApp</a></p>
+      <p class="tact"><a class="btn" href="#" data-devis>Demander un devis</a><a class="btn ghost" href="tel:+596696968984">Appeler le +596 696 96 89 84</a><a class="btn wa" id="footWa" href="#">Écrire sur WhatsApp</a></p>
       <ul><li>Téléphone et WhatsApp : <b>+596 696 96 89 84</b></li><li>E-mail : <a href="mailto:360fwi972@gmail.com"><b>360fwi972@gmail.com</b></a></li></ul>
     </div>
     <div><h3>Bon à savoir</h3><ul><li>Acompte de 50 % · date et créneau validés au préalable · solde avant la prestation (particuliers)</li><li>Annulation 7 jours ou plus avant : 50 % de l'acompte remboursé · moins de 7 jours : non remboursé</li><li>Prévoir une prise électrique, un stationnement proche et un espace sec et couvert (environ 200 kg de matériel)</li></ul></div>
@@ -300,7 +335,7 @@ document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<section class="view" i
  <div class="rhead"><div><h2>${r.title}</h2><p>${r.text}</p></div><div class="vis">${r.vis}</div></div>
  ${galHTML(r)}${stepsHTML(r)}
  <h3 style="font-size:20px;margin-bottom:14px">Nos formules</h3>
- <div class="cards">${r.cards.map(k=>`<article class="card">${k.img?`<img class="dev" src="media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn wa" href="${wa('Bonjour 360°FWI, je suis intéressé(e) par : '+k.h)}">Réserver sur WhatsApp</a></article>`).join('')}</div>
+ <div class="cards">${r.cards.map(k=>`<article class="card">${k.img?`<img class="dev" src="media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" data-devis="${k.h.replace(/"/g,'')}">Demander un devis</a></article>`).join('')}</div>
  <p class="note">Tarifs identiques à notre catalogue WhatsApp Business.</p></div></section>`).join('');
 document.getElementById('topWa').href=wa('Bonjour 360°FWI !');
 document.getElementById('dockWa').href=wa('Bonjour 360°FWI !');
@@ -372,6 +407,26 @@ function startGen(){
   g.fillStyle='#ffd21f';g.font=`600 ${Math.max(12,W/26)}px Inter`;g.fillText('Génération en cours…',14,H-16);
   if(document.getElementById('salle-ia').classList.contains('on'))requestAnimationFrame(draw);else genOn=false})();
 }
+
+/* demande de devis */
+(function(){
+ const f=document.getElementById('dform'),ps=document.getElementById('dPresta'),fs=document.getElementById('dForfait'),dd=document.getElementById('dDate'),dw=document.getElementById('dWarn'),pr=document.getElementById('dPrint');
+ const opts=[];ps.innerHTML='<option value="">Choisir…</option>'+ROOMS.map(r=>'<optgroup label="'+r.name.replace('Salle ','')+'">'+r.cards.filter(c=>c.h!=='Impression de photos').map(c=>{opts.push(c);return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
+ const fill=()=>{const c=opts[ps.value];fs.innerHTML=c?c.rows.map(r=>'<option>'+r[0]+' — '+r[1]+'</option>').join('')+'<option>Autre / à préciser</option>':'<option value="">Choisissez d\'abord la prestation</option>';const booth=ps.selectedOptions[0]&&ps.selectedOptions[0].parentNode.label==='Photobooth';pr.closest('label').style.display=booth?'':'none';if(!booth)pr.checked=false};
+ ps.addEventListener('change',fill);fill();
+ const t=new Date();dd.min=t.toISOString().slice(0,10);
+ dd.addEventListener('change',()=>{const d=dd.value?new Date(dd.value+'T12:00'):null;dw.textContent=d&&d.getDay()===1?'Nous sommes fermés le lundi : choisissez une autre date ou précisez-le dans votre message.':''});
+ window.openDevis=function(name){show('studio',false);if(name){const i=opts.findIndex(c=>c.h===name);if(i>=0){ps.value=i;fill()}}setTimeout(()=>document.getElementById('devisBox').scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-devis]');if(!a)return;e.preventDefault();e.stopPropagation();openDevis(a.dataset.devis)},true);
+ f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));f.querySelectorAll('[required]').forEach(x=>x.style.borderColor='');if(bad.length){bad.forEach(x=>x.style.borderColor='#ff8a7a');bad[0].focus();return}
+  const v=n=>(f.elements[n].value||'').trim(),c=opts[ps.value],dt=new Date(v('date')+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const L=['Bonjour 360FWI, voici ma demande de devis :','','• Prestation : '+c.h,'• Forfait : '+v('forfait'),'• Date : '+dt,'• Heure de début : '+v('heure'),'• Durée : '+v('duree'),'• Lieu : '+v('lieu')];
+  if(v('event'))L.push('• Type d\'événement : '+v('event'));
+  if(pr.checked)L.push('• Impressions de photos supplémentaires : oui');
+  L.push('','• Nom et prénom : '+v('nom'),'• Téléphone mobile : '+v('tel'),'• E-mail : '+v('email'));
+  if(v('msg'))L.push('','Message : '+v('msg'));
+  window.open(wa(L.join('\n')),'_blank','noopener')});
+})();
 }
 </script>
 </body>

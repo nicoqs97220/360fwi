@@ -22,3 +22,10 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Captures réseaux (30/11/2026) : F:\Archives medias de D - GEEKOM IT13\2026-11-17\360FWI\360\SONS\
 - Logo : F:\360FWi\media\LOGO dernière version 2021.12.05\
 - Vidéos et photos envoyées par NicosS dans la conversation du 02/12/2026
+
+## Formulaire « Demande de devis » (ajouté le 02/12/2026)
+- HTML : section `#devisBox` dans `#studio` (après les catalogues). CSS : bloc `/* devis */` à la fin du `<style>`.
+- JS : bloc `/* demande de devis */` à la fin du script (dans le bloc `{ … }` principal, utilise `ROOMS`, `wa()`, `show()`).
+- Prestations et forfaits générés depuis `ROOMS` (cartes) — un seul endroit pour les tarifs. « Impression de photos » = case à cocher (prestations Photobooth seulement).
+- Questions reprises du message WhatsApp Business : date, heure, durée, prestation, lieu, nom et prénom, e-mail, forfait + téléphone mobile (obligatoire), type d'événement, message.
+- Envoi : ouvre WhatsApp du client vers +596 696 96 89 84 avec le récapitulatif prérempli. Lundi signalé (fermé). Boutons `[data-devis="Nom de la carte"]` = ouvre le formulaire présélectionné.
