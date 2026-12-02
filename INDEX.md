@@ -37,6 +37,7 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 
 ## Disponibilités (agenda Wix → site)
 - `dispo.json` : créneaux occupés lus dans l'agenda Wix (Calendar V3, site Wix 360fwi `e64f094a-…`). Contient UNIQUEMENT début, fin, appareils — jamais les noms des clients.
-- Appareil reconnu dans le titre de l'événement Wix : Big360, Little360, Mini-booth, Miroir/Photobooth noir, Miroir/Photobooth blanc. Sans appareil dans le titre → créneau affiché pris pour tout le matériel.
-- Front : bloc `#dispo` dans le formulaire de devis, JS `/* disponibilites par appareil */` (constante `DISPO_URL`).
+- Appareil reconnu dans le titre de l'événement Wix : Big360, Little360, Mini-booth, Miroir/Photobooth noir, Miroir/Photobooth blanc. Sans appareil dans le titre → jour rayé + « Autre prestation ce jour-là » avec les horaires (appareils « à confirmer »).
+- Front : calendrier `#cal` (case normale = libre, rayée = partiellement réservé ou appareil non précisé, noire = les 5 appareils pris, lundi = fermé) à gauche du formulaire + bloc `#dispo` (détail par appareil), JS `/* disponibilites par appareil */` (constante `DISPO_URL`).
 - `wix-velo/http-functions.js` : version automatique directement dans Wix (à valider et installer seulement avec l'accord de Nicolas).
+- Formulaire : plus de champ Durée (incluse dans le forfait). Vidéos des galeries chargées seulement à l'entrée dans la salle (`data-src`).

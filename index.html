@@ -189,6 +189,28 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 .dispo li.libre{border-color:#1fd16b;color:#9ff0c2}
 .dispo li.pris{border-color:#ff8a7a;color:#ffc2b8}
 .dispo small{display:block;margin-top:8px;color:var(--mut)}
+/* calendrier */
+.dgrid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr}}
+.cal{border:1px solid var(--line);border-radius:16px;padding:14px;background:#050913}
+.cal .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal .chead b{font-family:Unbounded,Inter,sans-serif;font-size:15px;text-transform:capitalize}
+.cal .chead button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:40px;height:40px}
+.cal .chead button:disabled{opacity:.3;cursor:default}
+.cal .cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{font-size:11px;color:var(--mut);text-align:center;padding-bottom:2px}
+.cal .d{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#0c1428;color:var(--ink);font-size:13px;display:flex;align-items:center;justify-content:center;padding:0}
+.cal .d.vide{visibility:hidden}
+.cal .d.passe{opacity:.25;cursor:default}
+.cal .d.ferme{background:#0a0d16;color:#56607a;cursor:default;font-size:10px;flex-direction:column}
+.cal .d.part{background:repeating-linear-gradient(135deg,#0c1428 0 4px,#5a6480 4px 7px);font-weight:600}
+.cal .d.plein{background:#000;color:#555;border-color:#222;text-decoration:line-through}
+.cal .d.sel{outline:2px solid var(--yel);outline-offset:1px}
+.cal .leg{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px;color:var(--mut)}
+.cal .leg li{display:flex;align-items:center;gap:8px}
+.cal .leg i{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);flex:none}
+.cal .leg .l1{background:#0c1428}.cal .leg .l2{background:repeating-linear-gradient(135deg,#0c1428 0 3px,#5a6480 3px 5px)}.cal .leg .l3{background:#000;border-color:#333}.cal .leg .l4{background:#0a0d16}
+.cal .maj{font-size:11px;color:#56607a;margin-top:8px}
 </style>
 </head>
 <body>
@@ -237,13 +259,20 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
     <section class="devis" id="devisBox" aria-label="Demande de devis">
       <h2>Demande de <span>devis</span></h2>
       <p>Remplissez ces quelques informations puis appuyez sur le bouton : WhatsApp s'ouvre avec votre demande déjà rédigée, il ne vous reste qu'à l'envoyer. Nous vous répondons avec votre devis.</p>
+      <div class="dgrid">
+      <aside class="cal" id="cal" hidden aria-label="Disponibilités">
+        <div class="chead"><button type="button" id="calPrev" aria-label="Mois précédent">←</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Mois suivant">→</button></div>
+        <div class="cgrid" id="calGrid"></div>
+        <ul class="leg"><li><i class="l1"></i>Tout le matériel est disponible</li><li><i class="l2"></i>Une partie du matériel est réservée, il en reste de disponible</li><li><i class="l3"></i>Complet : plus aucun matériel disponible</li><li><i class="l4"></i>Fermé (lundi) ou date passée</li></ul>
+        <p class="maj">Cliquez sur une date pour voir le détail par appareil.</p>
+      </aside>
       <form class="dform" id="dform" novalidate>
         <label><b>Type de prestation *</b><select name="presta" id="dPresta" required></select></label>
-        <label><b>Forfait</b><select name="forfait" id="dForfait"></select></label>
+        <label><b>Forfait (durée incluse) *</b><select name="forfait" id="dForfait" required></select></label>
         <label><b>Date de l'événement *</b><input type="date" name="date" id="dDate" required><span class="warn" id="dWarn"></span></label>
         <div class="dispo" id="dispo" aria-live="polite"><h3>Vérifie si ta date est disponible</h3><ul id="dispoList"></ul><small>Un créneau réservé peut laisser libre une autre heure de la journée : précise ton horaire dans la demande.</small></div>
         <label><b>Heure de début *</b><input type="time" name="heure" required></label>
-        <label><b>Durée *</b><select name="duree" required><option value="">Choisir…</option><option>1 h</option><option>2 h</option><option>3 h</option><option>4 h</option><option>5 h</option><option>Plus de 5 h</option></select></label>
+        
         <label><b>Lieu de l'événement *</b><input name="lieu" placeholder="Commune, salle, adresse…" required></label>
         <label><b>Type d'événement</b><select name="event"><option value="">Choisir…</option><option>Mariage</option><option>Anniversaire</option><option>Soirée privée</option><option>Événement d'entreprise</option><option>Baptême / communion</option><option>Festival / événement public</option><option>Autre</option></select></label>
         <label><b>Nom et prénom *</b><input name="nom" autocomplete="name" placeholder="À qui adresser le devis" required></label>
@@ -254,6 +283,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
         <ul class="dnote"><li>Un acompte est obligatoire pour bloquer votre date et votre créneau</li><li>Fermé le lundi</li><li>Tarifs différents pour les réservations groupées et les événementiels (partenariat)</li></ul>
         <button class="btn wa send" type="submit">Envoyer ma demande sur WhatsApp</button>
       </form>
+      </div>
     </section>
   </div>
 </section>
@@ -340,7 +370,7 @@ const EXTRA={
  'salle-production':{steps:[],gal:[{src:'media/nprod-saga-pub.mp4',cap:'Pub SAGA Caraïbes'},{src:'media/boudiniere-1.mp4',cap:'La Boudinière · montage'},{src:'media/boudiniere-2.mp4',cap:'La Boudinière · montage'},{src:'media/cap1_05.mp4',cap:'Mariage'},{src:'media/cap1_06.mp4',cap:'Mariage'},{src:'media/cap2_11.mp4',cap:'Mariage'},{src:'media/cap2_12.mp4',cap:'Mariage'},{src:'media/cap2_15.mp4',cap:'Immobilier'},{src:'media/cap2_16.mp4',cap:'Immobilier'},{src:'media/cap2_17.mp4',cap:'Immobilier'}]}
 };
 const isVid=s=>/\.(mp4|webm|mov)$/i.test(s);
-const galHTML=(r)=>{const g=EXTRA[r.id].gal;const items=g.length?g.map(m=>`<figure class="slide">${isVid(m.src)?`<video src="${m.src}" poster="${m.src.replace('.mp4','.jpg')}" muted loop playsinline autoplay preload="none"></video>`:`<img src="${m.src}" alt="${m.cap||''}" loading="lazy">`}${m.cap?`<figcaption>${m.cap}</figcaption>`:''}</figure>`).join('')
+const galHTML=(r)=>{const g=EXTRA[r.id].gal;const items=g.length?g.map(m=>`<figure class="slide">${isVid(m.src)?`<video data-src="${m.src}" poster="${m.src.replace('.mp4','.jpg')}" muted loop playsinline preload="none"></video>`:`<img src="${m.src}" alt="${m.cap||''}" loading="lazy">`}${m.cap?`<figcaption>${m.cap}</figcaption>`:''}</figure>`).join('')
  :[1,2,3,4].map(i=>`<div class="slide ph">Exemple ${i}<br>vidéo à venir</div>`).join('');
  return `<div class="gal"><h3>En images</h3><div class="track" id="t-${r.id}">${items}</div><div class="gnav"><button data-t="t-${r.id}" data-d="-1" aria-label="Précédent">←</button><button data-t="t-${r.id}" data-d="1" aria-label="Suivant">→</button></div></div>`};
 const stepsHTML=r=>{const s=EXTRA[r.id].steps;return s.length?`<h3 style="font-size:20px;margin-bottom:14px">Comment ça marche</h3><div class="steps">${s.map(x=>`<div class="step"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:''};
@@ -361,7 +391,7 @@ document.getElementById('footWa').href=wa('Bonjour 360°FWI, j\'aimerais un devi
 const wipe=document.getElementById('wipe');
 function show(id,anim){
  const v=document.getElementById(id)||document.getElementById('studio');
- const run=()=>{document.querySelectorAll('.stage.warp,.hero.warp').forEach(x=>x.classList.remove('warp'));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===v));window.scrollTo(0,0);if(v.id==='salle-ia')startGen()};
+ const run=()=>{document.querySelectorAll('.stage.warp,.hero.warp').forEach(x=>x.classList.remove('warp'));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('.view:not(.on) video').forEach(x=>{if(x.id!=='introBg')x.pause()});v.querySelectorAll('video[data-src]').forEach(x=>{x.src=x.dataset.src;x.removeAttribute('data-src')});v.querySelectorAll('video:not(#introBg)').forEach(x=>{const p=x.play();if(p)p.catch(()=>{})});window.scrollTo(0,0);if(v.id==='salle-ia')startGen()};
  if(anim){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(run,350)}else run();
 }
 /* carrousel 360 */
@@ -437,7 +467,7 @@ function startGen(){
  document.addEventListener('click',e=>{const a=e.target.closest('[data-devis]');if(!a)return;e.preventDefault();e.stopPropagation();openDevis(a.dataset.devis)},true);
  f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));f.querySelectorAll('[required]').forEach(x=>x.style.borderColor='');if(bad.length){bad.forEach(x=>x.style.borderColor='#ff8a7a');bad[0].focus();return}
   const v=n=>(f.elements[n].value||'').trim(),c=opts[ps.value],dt=new Date(v('date')+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const L=['Bonjour 360FWI, voici ma demande de devis :','','• Prestation : '+c.h,'• Forfait : '+v('forfait'),'• Date : '+dt,'• Heure de début : '+v('heure'),'• Durée : '+v('duree'),'• Lieu : '+v('lieu')];
+  const L=['Bonjour 360FWI, voici ma demande de devis :','','• Prestation : '+c.h,'• Forfait : '+v('forfait'),'• Date : '+dt,'• Heure de début : '+v('heure'),'• Lieu : '+v('lieu')];
   if(v('event'))L.push('• Type d\'événement : '+v('event'));
   if(pr.checked)L.push('• Impressions de photos supplémentaires : oui');
   L.push('','• Nom et prénom : '+v('nom'),'• Téléphone mobile : '+v('tel'),'• E-mail : '+v('email'));
@@ -445,21 +475,41 @@ function startGen(){
   window.open(wa(L.join('\n')),'_blank','noopener')});
 })();
 
-/* disponibilites par appareil (agenda Wix) : DISPO_URL vide = bloc masque */
+/* disponibilites par appareil (agenda Wix -> dispo.json) + calendrier */
 (function(){
  const DISPO_URL='dispo.json';
  const APPAREILS=['Big360','Little360','Mini-booth','Photobooth noir','Photobooth blanc'];
  const box=document.getElementById('dispo'),list=document.getElementById('dispoList'),dd=document.getElementById('dDate');
- if(!DISPO_URL)return;
- let cache=null;
- const load=async()=>{if(cache)return cache;const r=await fetch(DISPO_URL,{cache:'no-store'});cache=(await r.json()).creneaux||[];return cache};
- const hh=d=>d.slice(11,16).replace(':','h');
- dd.addEventListener('change',async()=>{if(!dd.value){box.classList.remove('on');return}
-  let cr;try{cr=await load()}catch(e){box.classList.remove('on');return}
-  const jour=cr.filter(c=>c.debut.slice(0,10)===dd.value);
-  list.innerHTML=APPAREILS.map(a=>{const p=jour.filter(c=>!c.appareils||!c.appareils.length||c.appareils.includes(a));
-   return p.length?'<li class="pris">'+a+' · réservé '+p.map(c=>hh(c.debut)+'–'+hh(c.fin)).join(', ')+'</li>':'<li class="libre">'+a+' · disponible</li>'}).join('');
-  box.classList.add('on')});
+ const cal=document.getElementById('cal'),grid=document.getElementById('calGrid'),title=document.getElementById('calTitle'),prev=document.getElementById('calPrev'),next=document.getElementById('calNext');
+ let cr=[];const hh=d=>d.slice(11,16).replace(':','h');
+ const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const today=new Date();today.setHours(0,0,0,0);
+ let mois=new Date(today.getFullYear(),today.getMonth(),1);
+ const etat=j=>{const jour=cr.filter(c=>c.debut.slice(0,10)===j);if(!jour.length)return{n:0,jour};const pris=new Set();jour.forEach(c=>(c.appareils||[]).forEach(a=>pris.add(a)));return{n:Math.max(pris.size,1),plein:pris.size>=APPAREILS.length,jour}};
+ function detail(j){if(!j){box.classList.remove('on');return}
+  const {jour}=etat(j);
+  const nc=jour.filter(c=>!c.appareils||!c.appareils.length);
+  list.innerHTML=APPAREILS.map(a=>{const p=jour.filter(c=>c.appareils&&c.appareils.includes(a));
+   return p.length?'<li class="pris">'+a+' · réservé '+p.map(c=>hh(c.debut)+'–'+hh(c.fin)).join(', ')+'</li>':'<li class="libre">'+a+' · disponible'+(nc.length?' (à confirmer)':'')+'</li>'}).join('')
+   +(nc.length?'<li class="pris">Autre prestation ce jour-là · '+nc.map(c=>hh(c.debut)+'–'+hh(c.fin)).join(', ')+'</li>':'');
+  box.classList.add('on')}
+ function draw(){title.textContent=mois.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  prev.disabled=mois<=new Date(today.getFullYear(),today.getMonth(),1);
+  let h=['L','M','M','J','V','S','D'].map(x=>'<span class="dow">'+x+'</span>').join('');
+  const dec=(mois.getDay()+6)%7;for(let i=0;i<dec;i++)h+='<span class="d vide"></span>';
+  const nb=new Date(mois.getFullYear(),mois.getMonth()+1,0).getDate();
+  for(let k=1;k<=nb;k++){const d=new Date(mois.getFullYear(),mois.getMonth(),k),j=iso(d);
+   if(d<today){h+='<span class="d passe">'+k+'</span>';continue}
+   if(d.getDay()===1){h+='<span class="d ferme">'+k+'<small>fermé</small></span>';continue}
+   const e=etat(j),cl=e.plein?'plein':e.n?'part':'';
+   const lab=e.plein?'complet':e.n?'partiellement réservé':'disponible';
+   h+='<button type="button" class="d '+cl+(dd.value===j?' sel':'')+'" data-j="'+j+'" aria-label="'+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' : '+lab+'">'+k+'</button>'}
+  grid.innerHTML=h}
+ grid.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;dd.value=b.dataset.j;dd.dispatchEvent(new Event('change'));draw()});
+ prev.addEventListener('click',()=>{mois=new Date(mois.getFullYear(),mois.getMonth()-1,1);draw()});
+ next.addEventListener('click',()=>{mois=new Date(mois.getFullYear(),mois.getMonth()+1,1);draw()});
+ dd.addEventListener('change',()=>{detail(dd.value);if(dd.value){const d=new Date(dd.value+'T12:00');if(d.getMonth()!==mois.getMonth()||d.getFullYear()!==mois.getFullYear()){mois=new Date(d.getFullYear(),d.getMonth(),1)}}draw()});
+ fetch(DISPO_URL,{cache:'no-store'}).then(r=>r.json()).then(j=>{cr=j.creneaux||[];cal.hidden=false;draw()}).catch(()=>{});
 })();
 }
 </script>
