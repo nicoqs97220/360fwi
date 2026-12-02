@@ -42,3 +42,8 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Programme Wix INSTALLÉ le 02/12/2026 (accord de Nicolas) : `backend/http-functions.js` du site Wix 360fwi (copie : `wix-velo/http-functions.js`), paquets @wix/calendar + @wix/essentials. Adresse : https://360fwi972.wixsite.com/360fwi/_functions/dispo (test : `_functions-dev`). Le site lit cette adresse en direct ; si elle ne répond pas, il lit `dispo.json` (secours, mise à jour manuelle).
 - Formulaire : plus de champ Durée (incluse dans le forfait). Vidéos des galeries chargées seulement à l'entrée dans la salle (`data-src`).
 - Envoi du devis : bouton WhatsApp (wa.me) ou bouton e-mail (mailto:360fwi972@gmail.com, objet « Demande de devis – prestation – date »). `dispo.json` : 13 prestations au 02/12/2026 (déc. 2026 → juil. 2027).
+
+## Google (02/12/2026)
+- Search Console : propriété « domaine » 360fwi972.com validée (compte Google nicoqs97220@gmail.com) par enregistrement TXT `google-site-verification=…` dans la zone DNS OVH — NE PAS SUPPRIMER ce TXT.
+- Sitemap envoyé (https://360fwi972.com/sitemap.xml), indexation de la page d'accueil demandée.
+- Mots-clés travaillés : photobooth, videobooth / vidéo 360, IA en Martinique, événementiel Martinique / Guadeloupe / Saint-Martin (titre, description, données structurées, section `.seo` avant le pied de page).
