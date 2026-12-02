@@ -1,5 +1,5 @@
 # INDEX — Site 360°FWI
-Mis à jour le 02/12/2026 · Adresse : https://nicoqs97220.github.io · Dépôt GitHub : nicoqs97220/nicoqs97220.github.io
+Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub : nicoqs97220/360fwi
 
 ## Fichiers
 - index.html : tout le site (intro logo 3D, carrousel des 4 portes, 4 salles, tarifs, contact). Les tarifs sont dans la liste ROOMS (chercher « cards: »), les galeries dans EXTRA (chercher « gal: »).
