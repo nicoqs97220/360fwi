@@ -56,3 +56,6 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Les effets ignorent volontairement « Réduire les animations » (iPhone de Nicolas) ; la règle CSS reduced-motion exclut `.line .uv .rip .doors .ring .uthumb`.
 - Intro : phrases dans `<div class="line"><span>…</span></div>` ; logo 3D opacité 0,3.
 - Méthode de travail : tester d'abord sur une page `apercu.html` (avec `noindex`), puis copier dans index.html après validation.
+
+## Galeries (03/12/2026)
+- `.track` : défilement au doigt/souris géré en JS (bloc « galeries : glisser au doigt »), élan puis arrêt avec la vidéo **centrée** (`goSlide`, `nearest`, `centerOf`). Flèches = vidéo suivante/précédente centrée. Vidéo au centre en avant (`.slide.cur`), voisines atténuées. Initialisation à l'ouverture de chaque salle (`initTrack` dans `show`).
