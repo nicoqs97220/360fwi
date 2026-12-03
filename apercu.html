@@ -165,7 +165,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 #wipe{position:fixed;inset:0;z-index:15;pointer-events:none;background:radial-gradient(circle,var(--wc,var(--blue)) 0,#000 62%);opacity:0}
 #wipe.go{animation:wipe .8s ease}
 @keyframes wipe{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.uv):not(.rip):not(.doors):not(.ring):not(.uthumb),*::before,*::after{animation:none!important;transition:none!important}}
 /* devis */
 .devis{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);background:linear-gradient(160deg,#0d1530,#060914)}
 .devis h2{font-size:clamp(24px,3.4vw,36px);margin-bottom:6px}.devis h2 span{color:var(--yel)}
@@ -565,11 +565,11 @@ addEventListener('resize',()=>syncThumb(UNIV));
 /* particules : du bouton vers le carrousel */
 let ARR=0;const bc=document.getElementById('burst'),bx=bc.getContext('2d');let BP=[],bRun=false;
 function bSize(){bc.width=innerWidth*devicePixelRatio;bc.height=innerHeight*devicePixelRatio;bx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}bSize();addEventListener('resize',bSize);
-function burst(el,u,ox,oy){if(reduce)return;const r=el.getBoundingClientRect(),col=UC[u];
+function burst(el,u,ox,oy){const r=el.getBoundingClientRect(),col=UC[u];
  for(let i=0;i<240;i++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*8;
   BP.push({x:ox!=null?ox:r.left+Math.random()*r.width,y:oy!=null?oy:r.top+Math.random()*r.height,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,t:0,d:22+Math.random()*26,r:1.2+Math.random()*3,c:Math.random()<.55?col:(Math.random()<.5?'#ffffff':'#2f7dff'),px:0,py:0,off:(Math.random()-.5)*1.4})}
  if(!bRun){bRun=true;requestAnimationFrame(bLoop)}}
-function bLoop(){bx.clearRect(0,0,innerWidth,innerHeight);const sr=document.querySelector('.stage').getBoundingClientRect(),tx=sr.left+sr.width/2,ty=sr.top+sr.height*.46;
+function bLoop(){bx.clearRect(0,0,innerWidth,innerHeight);const sr=document.querySelector('.ring').getBoundingClientRect(),tx=sr.left+sr.width/2,ty=sr.top+sr.height/2;
  bx.globalCompositeOperation='lighter';
  BP=BP.filter(p=>{p.t++;p.px=p.x;p.py=p.y;
   if(p.t<p.d){p.vx*=.9;p.vy*=.9;p.vy+=.05}
@@ -592,11 +592,11 @@ function selectUniv(u,el,ev){
  const changed=u!==UNIV||!doorEls.length||doorEls[0].dataset.go!==ROOMS.filter(r=>r.u===u)[0].id;
  setUniv(u,false,true);
  const sg=document.querySelector('.stage'),sr=sg.getBoundingClientRect(),ty=scrollY+sr.top+sr.height/2-innerHeight/2;
- if(reduce)scrollTo(0,ty);else setTimeout(()=>slowScroll(ty,1400),420);
+ setTimeout(()=>slowScroll(ty,1400),420);
  if(!changed)return;
  clearTimeout(switching);doors.classList.add('vanish');
  switching=setTimeout(()=>{buildDoors(u);doors.classList.remove('vanish');doors.classList.remove('mat');void doors.offsetWidth;doors.classList.add('mat');
-  const ring=document.querySelector('.ring');ring.style.setProperty('--fc',UC[u]);ring.classList.remove('flash');void ring.offsetWidth;ring.classList.add('flash')},reduce?0:1750)}
+  const ring=document.querySelector('.ring');ring.style.setProperty('--fc',UC[u]);ring.classList.remove('flash');void ring.offsetWidth;ring.classList.add('flash')},1750)}
 /* glisser pour choisir (doigt ou souris) */
 let ud=null,justDragged=false;
 ub.addEventListener('pointerdown',e=>{ud={x:e.clientX,y:e.clientY,base:thumbX(UNIV),m:0,id:e.pointerId}});
@@ -610,7 +610,7 @@ const uend=e=>{if(!ud)return;const was=ub.classList.contains('drag'),dx=e.client
 ub.addEventListener('pointerup',uend);ub.addEventListener('pointercancel',e=>{ub.classList.remove('drag');ud=null;syncThumb(UNIV)});
 document.querySelectorAll('.uv').forEach(b=>b.addEventListener('click',e=>{if(justDragged)return;selectUniv(b.dataset.u,b,e)}));
 setUniv(UNIV,false);
-setTimeout(()=>{if(!reduce){ub.classList.add('nudge');setTimeout(()=>ub.classList.remove('nudge'),3400)}},1600);
+setTimeout(()=>{{ub.classList.add('nudge');setTimeout(()=>ub.classList.remove('nudge'),3400)}},1600);
 
 addEventListener('keydown',e=>{if(!document.getElementById('studio').classList.contains('on'))return;if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='Enter'&&document.activeElement===document.body)doorEls[paint()].click()});
 addEventListener('hashchange',()=>show(location.hash.slice(1),true));
