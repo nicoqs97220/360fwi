@@ -572,10 +572,11 @@ function burst(el,u,ox,oy,mode,cc){const r=el.getBoundingClientRect(),col=cc||UC
  for(let i=0;i<BT;i++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*7;
   BP.push({x:ox!=null?ox+(Math.random()-.5)*40:r.left+Math.random()*r.width,y:oy!=null?oy+(Math.random()-.5)*40:r.top+Math.random()*r.height,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1,t:0,d:24+Math.random()*24,r:1.1+Math.random()*2.6,c:Math.random()<.6?col:(Math.random()<.5?'#ffffff':'#2f7dff'),px:0,py:0,ang:i/BT*Math.PI*2+Math.random()*.05,st:0,life:0,m:mode,k:.75+Math.random()*.5})}
  if(!bRun){bRun=true;requestAnimationFrame(bLoop)}}
-function bLoop(){bx.clearRect(0,0,innerWidth,innerHeight);const gr=ringGeo(),R0=Math.min(innerWidth,innerHeight)*.11;if(POPEN)PS*=1.075;const gp={cx:innerWidth/2,cy:innerHeight*.46,rx:R0*PS,ry:R0*PS};
+function bLoop(){bx.clearRect(0,0,innerWidth,innerHeight);const gr=ringGeo(),R0=Math.min(innerWidth,innerHeight)*.11;if(POPEN)PS=Math.min(PS*1.075,12);const gp={cx:innerWidth/2,cy:innerHeight*.46,rx:R0*PS,ry:R0*PS};
  bx.globalCompositeOperation='lighter';
  BP=BP.filter(p=>{p.t++;p.px=p.x;p.py=p.y;
   if(p.st===0){p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;if(p.t>p.d)p.st=1}
+  else if(p.st===1&&p.m==='portal'&&POPEN){const dx=p.x-gp.cx,dy=p.y-gp.cy,dd=Math.hypot(dx,dy)||1;p.vx+=dx/dd*1.2;p.vy+=dy/dd*1.2;p.x+=p.vx;p.y+=p.vy;p.life+=2}
   else if(p.st===1){const g=p.m==='portal'?gp:gr,rk=p.m==='portal'?p.k:1;if(p.m==='portal')p.ang+=.05;const tx=g.cx+Math.cos(p.ang)*g.rx*rk,ty=g.cy+Math.sin(p.ang)*g.ry*rk,dx=tx-p.x,dy=ty-p.y;
    p.vx=p.vx*.84+dx*.05;p.vy=p.vy*.84+dy*.05;const sp=Math.hypot(p.vx,p.vy);if(sp>15){p.vx*=15/sp;p.vy*=15/sp}
    p.x+=p.vx;p.y+=p.vy;if(Math.hypot(dx,dy)<5){p.st=2;ARR++}}
@@ -583,7 +584,7 @@ function bLoop(){bx.clearRect(0,0,innerWidth,innerHeight);const gr=ringGeo(),R0=
   const al=p.st===2?Math.max(0,1-Math.max(0,p.life-45)/45):1;if(al<=0)return false;
   bx.globalAlpha=.85*al;bx.strokeStyle=p.c;bx.lineWidth=p.r;bx.lineCap='round';bx.beginPath();bx.moveTo(p.px-(p.x-p.px)*1.6,p.py-(p.y-p.py)*1.6);bx.lineTo(p.x,p.y);bx.stroke();
   bx.globalAlpha=.25*al;bx.fillStyle=p.c;bx.beginPath();bx.arc(p.x,p.y,p.r*3,0,7);bx.fill();
-  bx.globalAlpha=al;bx.fillStyle='#fff';bx.beginPath();bx.arc(p.x,p.y,p.r*.55,0,7);bx.fill();return p.t<600});
+  bx.globalAlpha=al;bx.fillStyle='#fff';bx.beginPath();bx.arc(p.x,p.y,p.r*.55,0,7);bx.fill();if(p.m==='portal'&&POPEN&&(p.life>90||p.x<-50||p.y<-50||p.x>innerWidth+50||p.y>innerHeight+50))return false;return p.t<600});
  bx.globalCompositeOperation='source-over';
  if(onFormed&&ARR>=BT*.6){const f=onFormed;onFormed=null;f()}
  if(BP.length)requestAnimationFrame(bLoop);else{bRun=false;bx.clearRect(0,0,innerWidth,innerHeight);if(onFormed){const f=onFormed;onFormed=null;f()}}}
