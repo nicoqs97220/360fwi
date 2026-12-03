@@ -274,6 +274,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
 .legal{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0;padding:0 16px 90px}.legal a{color:var(--mut)}
 .lang{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:4px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:600}.lang b,.lang span{padding:6px 10px;border-radius:99px}.lang b{background:var(--yel);color:#0a0a0a}.lang span{color:var(--mut)}
 @media (max-width:640px){header.top .tact{flex-wrap:nowrap;gap:8px}.lang{min-height:36px;font-size:12px}.lang b,.lang span{padding:5px 8px}header.top .btn.wa{padding:10px 16px;min-height:40px}}
+.terms{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.terms h4{margin:0 0 8px;font-size:14px;color:var(--ink)}.terms ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.terms li{color:var(--mut);font-size:13.5px;padding-left:16px;position:relative}.terms li::before{content:"*";position:absolute;left:0;color:var(--c,var(--yel));font-weight:700}
 </style>
 </head>
 <body>
@@ -446,6 +447,7 @@ const ROOMS=[
   title:'The <span>AI</span> room',
   text:"Ads, short films, characters, music videos: we imagine and produce your AI videos with a true filmmaker's eye. Several of our creations have passed 100,000 views.",
   vis:'<canvas id="gen" aria-hidden="true"></canvas>',
+  terms:["One round of corrections included, grouped and sent in one go, without changing the approved concept, script or art direction.", "Any extra request or major change is billed by the hour, at the rate stated in the quote.", "Depending on the project, AI generation credits may be supplied by the client: this is always stated in the quote.", "Delivery of the final video in the agreed format, with working files, prompts and unused generations.", "50% deposit on signature, balance on delivery. The quote signed “Bon pour accord” (approved) means acceptance of the scope, price and terms."],
   cards:[
    {h:'Simple project',p:'AI image, AI video or social media edit.',rows:[['Per minute','from €90']]},
    {h:'Intermediate project',p:'Characters, several scenes, script, voice-over.',rows:[['Per minute','€150 to €250']]},
@@ -541,7 +543,7 @@ document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<section class="view" i
  ${galHTML(r)}${stepsHTML(r)}
  <h3 style="font-size:20px;margin-bottom:14px">Our packages</h3>
  <div class="cards">${r.cards.map(k=>`<article class="card">${k.img?`<img class="dev" src="../media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Discuss my project':'Request a quote'}</a></article>`).join('')}</div>
- <p class="note">${r.u==='dig'?'Starting prices, options extra. Every project gets a free quote.':'Same prices as our WhatsApp Business catalogue.'}</p></div></section>`).join('');
+ <p class="note">${r.u==='dig'?'Starting prices, options extra. Every project gets a free quote.':'Same prices as our WhatsApp Business catalogue.'}</p>${r.terms?`<div class="terms"><h4>Good to know</h4><ul>${r.terms.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>`).join('');
 document.getElementById('topWa').href=wa('Hello 360°FWI!');
 document.getElementById('dockWa').href=wa('Hello 360°FWI!');
 document.getElementById('footDevis').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();UNIV==='dig'?openProjet():openDevis()});
@@ -676,8 +678,8 @@ const fxr=new ResizeObserver(size);fxr.observe(document.body);
 (function loop(){cx.clearRect(0,0,fx.width,fx.height);for(const p of P){p.y-=p.v;if(p.y<0)p.y=fx.height;cx.fillStyle=p.y2?'rgba(255,210,31,.7)':'rgba(120,170,255,.6)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(loop)})();
 
 /* salle IA : image qui se génère */
-const genOn={};
-function startGen(cid,rid){
+var genOn=genOn||{};
+function startGen(cid,rid){if(!genOn)genOn={};
  const c=document.getElementById(cid);if(!c||genOn[cid])return;genOn[cid]=true;const g=c.getContext('2d');
  const fit=()=>{c.width=c.clientWidth;c.height=c.clientHeight};fit();const gr=new ResizeObserver(fit);gr.observe(c);
  let t=0;(function draw(){const W=c.width,H=c.height,s=Math.max(8,W/28|0);t+=.02;

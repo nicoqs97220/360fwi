@@ -67,3 +67,7 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - `mentions-legales.html` : éditeur Nicolas Hauterville EI (360°FWI), 35 Lotissement L'Autre Bord 97220 La Trinité, SIREN 907 799 944, SIRET 907 799 944 00018, APE 59.11A, TVA FR05907799944 (franchise art. 293 B), hébergeur GitHub, domaine OVH, RGPD (formulaires = message envoyé par le client, rien stocké), Google Fonts + Wix. Lien en pied de page (`.legal`).
 - SEO : titre/description/JSON-LD incluent sites web, logiciels, assistants IA ; `hreflang` fr/en/x-default ; sitemap = /, /en/, /mentions-legales.html.
 - Version anglaise : `en/index.html`, générée à partir de index.html par le script `outils/en_build.py` : chemins en `../`, dates en-GB, messages WhatsApp/e-mail en anglais. Bouton `.lang` FR/EN dans l'en-tête des deux pages. **Toute modification de index.html doit être reportée dans en/index.html** (relancer la traduction ou modifier les deux).
+
+## Conditions salle IA (03/12/2026)
+- Champ `terms` de la salle IA (FR et EN) rendu en « Bon à savoir » avec astérisques sous les formules : corrections, modifications à l'heure (tarif NON affiché, 45 €/h sur les devis vidéo), crédits IA selon le projet, livraison, acompte/validation. Aucun nom de client.
+- Correctif : `genOn` (salle IA ouverte directement par l'adresse #salle-ia) ne plante plus.

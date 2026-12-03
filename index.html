@@ -274,6 +274,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
 .legal{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0;padding:0 16px 90px}.legal a{color:var(--mut)}
 .lang{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:4px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:600}.lang b,.lang span{padding:6px 10px;border-radius:99px}.lang b{background:var(--yel);color:#0a0a0a}.lang span{color:var(--mut)}
 @media (max-width:640px){header.top .tact{flex-wrap:nowrap;gap:8px}.lang{min-height:36px;font-size:12px}.lang b,.lang span{padding:5px 8px}header.top .btn.wa{padding:10px 16px;min-height:40px}}
+.terms{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.terms h4{margin:0 0 8px;font-size:14px;color:var(--ink)}.terms ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.terms li{color:var(--mut);font-size:13.5px;padding-left:16px;position:relative}.terms li::before{content:"*";position:absolute;left:0;color:var(--c,var(--yel));font-weight:700}
 </style>
 </head>
 <body>
@@ -446,6 +447,7 @@ const ROOMS=[
   title:'La salle <span>IA</span>',
   text:"Publicités, films courts, personnages, clips : nous imaginons et produisons vos vidéos IA avec un vrai regard de vidéaste. Plusieurs de nos créations ont dépassé les 100 000 vues.",
   vis:'<canvas id="gen" aria-hidden="true"></canvas>',
+  terms:["Une série de corrections incluse, regroupée et transmise en une seule fois, sans changer le concept, le scénario ni la direction artistique validés.", "Toute demande supplémentaire ou modification importante est facturée à l'heure, au tarif précisé sur le devis.", "Selon le projet, les crédits de génération IA peuvent être fournis par le client : c'est toujours indiqué sur le devis.", "Livraison de la vidéo finale au format convenu, avec les fichiers de travail, les prompts et les générations non retenues.", "Acompte de 50 % à la signature, solde à la livraison. Le devis signé « Bon pour accord » vaut acceptation du projet, du prix et des conditions."],
   cards:[
    {h:'Projet simple',p:'Image IA, vidéo IA ou montage pour les réseaux sociaux.',rows:[['Par minute','dès 90 €']]},
    {h:'Projet intermédiaire',p:'Personnages, plusieurs scènes, script, voix off.',rows:[['Par minute','150 à 250 €']]},
@@ -541,7 +543,7 @@ document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<section class="view" i
  ${galHTML(r)}${stepsHTML(r)}
  <h3 style="font-size:20px;margin-bottom:14px">Nos formules</h3>
  <div class="cards">${r.cards.map(k=>`<article class="card">${k.img?`<img class="dev" src="media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Parler de mon projet':'Demander un devis'}</a></article>`).join('')}</div>
- <p class="note">${r.u==='dig'?'Prix de départ, hors options. Chaque projet fait l\'objet d\'un devis gratuit.':'Tarifs identiques à notre catalogue WhatsApp Business.'}</p></div></section>`).join('');
+ <p class="note">${r.u==='dig'?'Prix de départ, hors options. Chaque projet fait l\'objet d\'un devis gratuit.':'Tarifs identiques à notre catalogue WhatsApp Business.'}</p>${r.terms?`<div class="terms"><h4>Bon à savoir</h4><ul>${r.terms.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>`).join('');
 document.getElementById('topWa').href=wa('Bonjour 360°FWI !');
 document.getElementById('dockWa').href=wa('Bonjour 360°FWI !');
 document.getElementById('footDevis').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();UNIV==='dig'?openProjet():openDevis()});
@@ -676,8 +678,8 @@ const fxr=new ResizeObserver(size);fxr.observe(document.body);
 (function loop(){cx.clearRect(0,0,fx.width,fx.height);for(const p of P){p.y-=p.v;if(p.y<0)p.y=fx.height;cx.fillStyle=p.y2?'rgba(255,210,31,.7)':'rgba(120,170,255,.6)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(loop)})();
 
 /* salle IA : image qui se génère */
-const genOn={};
-function startGen(cid,rid){
+var genOn=genOn||{};
+function startGen(cid,rid){if(!genOn)genOn={};
  const c=document.getElementById(cid);if(!c||genOn[cid])return;genOn[cid]=true;const g=c.getContext('2d');
  const fit=()=>{c.width=c.clientWidth;c.height=c.clientHeight};fit();const gr=new ResizeObserver(fit);gr.observe(c);
  let t=0;(function draw(){const W=c.width,H=c.height,s=Math.max(8,W/28|0);t+=.02;
