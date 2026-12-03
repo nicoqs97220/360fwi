@@ -59,3 +59,6 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 
 ## Galeries (03/12/2026)
 - `.track` : défilement au doigt/souris géré en JS (bloc « galeries : glisser au doigt »), élan puis arrêt avec la vidéo **centrée** (`goSlide`, `nearest`, `centerOf`). Flèches = vidéo suivante/précédente centrée. Vidéo au centre en avant (`.slide.cur`), voisines atténuées. Initialisation à l'ouverture de chaque salle (`initTrack` dans `show`).
+
+## Scènes animées des salles digitales (03/12/2026)
+- `vis` des salles Sites web (chantier : grue, blocs qui tombent, mini-ouvriers), Logiciels (engrenages, code qui s'écrit, tapis roulant) et Assistants IA (robot + borne multilingue). SVG animés en SMIL (pas de CSS), donc visibles même avec « Réduire les animations ». Source : script de génération `scenes.py` (session Claude), aperçu validé par Nicolas.
