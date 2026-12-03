@@ -2,7 +2,7 @@
 Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub : nicoqs97220/360fwi
 
 ## Fichiers
-- index.html : tout le site (intro logo 3D, carrousel des 4 portes, 4 salles, tarifs, contact). Les tarifs sont dans la liste ROOMS (chercher « cards: »), les galeries dans EXTRA (chercher « gal: »).
+- index.html : tout le site (intro logo 3D, choix d'univers, carrousels de portes, 7 salles, tarifs, contact). Les tarifs sont dans la liste ROOMS (chercher « cards: »), les galeries dans EXTRA (chercher « gal: »).
 - favicon.png : icône d'onglet (logo officiel)
 - docs/ : catalogues téléchargeables (complet PDF, express PDF et JPG)
 - media/ : logo, vidéos compressées (640 px, sans son) et leurs images d'aperçu (.jpg)
@@ -47,3 +47,12 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Search Console : propriété « domaine » 360fwi972.com validée (compte Google nicoqs97220@gmail.com) par enregistrement TXT `google-site-verification=…` dans la zone DNS OVH — NE PAS SUPPRIMER ce TXT.
 - Sitemap envoyé (https://360fwi972.com/sitemap.xml), indexation de la page d'accueil demandée.
 - Mots-clés travaillés : photobooth, videobooth / vidéo 360, IA en Martinique, événementiel Martinique / Guadeloupe / Saint-Martin (titre, description, données structurées, section `.seo` avant le pied de page).
+
+## Deux univers (03/12/2026)
+- Sous le titre : bandeau `.univ` à glisser ou toucher. « Photo & Vidéo » (`u:'pv'`) = salles 360, Photobooth, IA, Production + catalogues + formulaire devis/calendrier. « Digital & Logiciels » (`u:'dig'`) = salles Sites web, Logiciels, Assistants IA + formulaire `#projetBox` (`#pform`, envoi WhatsApp/e-mail).
+- Chaque salle de `ROOMS` porte `u:'pv'` ou `u:'dig'`. Les éléments `data-only="pv|dig"` ne s'affichent que dans leur univers (classe `body.u-pv` / `body.u-dig`). Univers mémorisé dans sessionStorage `fwiU`.
+- Salle Sites web : réalisations `EXTRA['salle-web'].real` (media/web-360fwi.jpg et web-360fwi-mobile.jpg). Prix validés par Nicolas : page unique dès 490 €, vitrine dès 990 €, premium dès 2 000 €, catalogue/réservations dès 2 500 €, boutique sur devis, entretien 29 €/mois, Pro dès 79 €/mois, 50 €/h. Logiciels et Assistants IA : sur devis (aucun nom de collectivité affiché).
+- Animations (JS « univers » + canvas `#burst`) : choix d'univers = onde + particules qui forment l'anneau du carrousel (`ringGeo`), portes qui se matérialisent (`.doors.mat`). Entrée dans une salle = particules en portail au centre (`burst(...,'portal',couleur)`), ouverture du portail sur la salle. Descente de page lente maison (`slowScroll`).
+- Les effets ignorent volontairement « Réduire les animations » (iPhone de Nicolas) ; la règle CSS reduced-motion exclut `.line .uv .rip .doors .ring .uthumb`.
+- Intro : phrases dans `<div class="line"><span>…</span></div>` ; logo 3D opacité 0,3.
+- Méthode de travail : tester d'abord sur une page `apercu.html` (avec `noindex`), puis copier dans index.html après validation.

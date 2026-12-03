@@ -165,7 +165,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 #wipe{position:fixed;inset:0;z-index:15;pointer-events:none;background:radial-gradient(circle,var(--wc,var(--blue)) 0,#000 62%);opacity:0}
 #wipe.go{animation:wipe .8s ease}
 @keyframes wipe{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2)}}
-@media(prefers-reduced-motion:reduce){*:not(.line),*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.line):not(.uv):not(.rip):not(.doors):not(.ring):not(.uthumb),*::before,*::after{animation:none!important;transition:none!important}}
 /* devis */
 .devis{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);background:linear-gradient(160deg,#0d1530,#060914)}
 .devis h2{font-size:clamp(24px,3.4vw,36px);margin-bottom:6px}.devis h2 span{color:var(--yel)}
@@ -218,10 +218,57 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 .seo h3{font-size:16px;color:var(--ink);margin:18px 0 6px;font-family:Inter,sans-serif}
 .seo .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 30px}
 .seo p{margin:0}
+
+/* univers (Photo & Vidéo / Digital & Logiciels) */
+.univ{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:880px;margin:26px auto 0;position:relative;z-index:3}
+.uv{text-align:left;border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:linear-gradient(160deg,#0d1530,#060914);color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:transform .25s,border-color .25s,box-shadow .25s,opacity .25s;opacity:.62}
+.uv b{font-family:Unbounded,Inter,sans-serif;font-size:clamp(16px,2.2vw,22px);line-height:1.1}
+.uv>span{color:var(--mut);font-size:14px}
+.uv i{font-style:normal;font-size:13px;color:var(--uc);font-weight:600;margin-top:6px}
+.uv.on{opacity:1;border-color:var(--uc);box-shadow:0 0 44px -10px var(--uc);transform:translateY(-2px)}
+.uv[data-u="pv"]{--uc:var(--yel)}.uv[data-u="dig"]{--uc:#4fe3c1}
+.uhint{text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0}
+@media (max-width:640px){.univ{gap:10px}.uv{padding:14px}.uv>span{font-size:12.5px}}
+[data-only]{display:none}
+body.u-pv [data-only="pv"],body.u-dig [data-only="dig"]{display:block}
+body.u-pv .cata[data-only="pv"]{display:flex}
+.real{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;margin:0 0 34px;align-items:start}
+@media (max-width:760px){.real{grid-template-columns:1fr}}
+.real figure:nth-child(2) img{max-height:560px;object-fit:cover;object-position:top}
+.real figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000}
+.real img{display:block;width:100%;height:auto}
+.real figcaption{padding:10px 14px;font-size:14px;color:var(--mut);background:#070b17}
+.real figcaption b{color:var(--ink)}
+
+/* univers : glissement, impulsion, particules */
+.univ{--g:14px;gap:var(--g);touch-action:pan-y;user-select:none;-webkit-user-select:none;isolation:isolate;padding:6px;border-radius:26px;background:rgba(10,16,32,.55);border:1px solid var(--line)}
+.uthumb{position:absolute;z-index:0;top:6px;bottom:6px;left:6px;width:calc(50% - 6px - var(--g,14px)/2);border-radius:20px;background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--tc) 38%,transparent),transparent 70%),linear-gradient(160deg,#122046,#070b17);border:1px solid var(--tc);box-shadow:0 0 50px -8px var(--tc),inset 0 0 30px -12px var(--tc);transform:translateX(var(--tx,0px));transition:transform .55s cubic-bezier(.3,1.35,.5,1),box-shadow .4s,border-color .4s;pointer-events:none}
+.univ.drag .uthumb{transition:none}
+.univ[data-cur="pv"]{--tc:var(--yel)}.univ[data-cur="dig"]{--tc:#4fe3c1}
+.uv{position:relative;z-index:1;background:transparent;border-color:transparent;overflow:hidden;cursor:grab}
+.univ.drag .uv{cursor:grabbing}
+.uv.on{background:transparent;box-shadow:none;border-color:transparent;transform:none}
+.uv b,.uv>span,.uv i{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.uv.pulse{animation:upulse .6s cubic-bezier(.2,.9,.3,1)}
+@keyframes upulse{0%{transform:scale(1)}25%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.uv .rip{position:absolute;z-index:-1;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--uc) 55%,transparent),transparent 70%);border:1px solid var(--uc);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{from{opacity:.9}to{transform:scale(32);opacity:0}}
+.ugrip{display:flex;justify-content:center;gap:8px;align-items:center;color:var(--mut);font-size:13px;margin-top:10px}
+.ugrip .dots{display:inline-flex;gap:5px}.ugrip .dots i{width:8px;height:8px;border-radius:50%;background:#2a3550;transition:background .3s,width .3s}
+.ugrip .dots i.on{width:22px;border-radius:6px;background:var(--tc2,var(--yel))}
+.univ.nudge .uthumb{animation:nudge 1.6s ease-in-out 2}
+@keyframes nudge{0%,100%{transform:translateX(var(--tx,0px))}40%{transform:translateX(calc(var(--tx,0px) + 22px))}70%{transform:translateX(calc(var(--tx,0px) - 6px))}}
+.univ{--g:14px}@media (max-width:640px){.univ{--g:10px}}
+#burst{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+.doors.vanish{transition:opacity .35s,filter .35s;opacity:0;filter:blur(8px)}
+.doors.mat{animation:mat .9s cubic-bezier(.2,.9,.25,1)}
+@keyframes mat{from{opacity:0;transform:rotateX(-6deg) scale(.35);filter:blur(14px) brightness(2.2)}60%{opacity:1;filter:blur(0) brightness(1.4)}to{opacity:1;transform:rotateX(-6deg) scale(1);filter:none}}
+.ring.flash{animation:ringflash 1s ease-out}
+@keyframes ringflash{0%{box-shadow:0 0 0 var(--fc),0 0 0 var(--fc)}25%{box-shadow:0 0 90px 10px var(--fc),inset 0 0 60px var(--fc);border-color:var(--fc)}100%{}}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
+<canvas id="fx"></canvas><canvas id="burst" aria-hidden="true"></canvas>
 <div id="wipe"></div>
 
 <div id="intro" role="dialog" aria-label="Introduction">
@@ -246,8 +293,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 <section class="view" id="studio" aria-label="Le studio">
   <div class="hall">
     <div class="hero">
-      <h1>Vidéos 360, photobooths, photo, vidéo et <em>intelligence artificielle</em></h1>
-      <p>Animations pour vos événements, productions vidéo et créations IA pour vos marques. Entrez dans le studio : chaque porte ouvre une salle avec ses exemples et ses formules.</p>
+      <h1 id="heroT">Vidéos 360, photobooths, photo, vidéo et <em>intelligence artificielle</em></h1>
+      <p id="heroP">Animations pour vos événements, productions vidéo et créations IA pour vos marques. Entrez dans le studio : chaque porte ouvre une salle avec ses exemples et ses formules.</p>
+      <div class="univ" role="tablist" aria-label="Choisissez votre univers"><div class="uthumb" aria-hidden="true"></div>
+        <button class="uv" role="tab" data-u="pv"><b>← Photo &amp; Vidéo</b><span>Événementiel 360, photobooths, production, créations et pubs IA</span><i>Entrer →</i></button>
+        <button class="uv" role="tab" data-u="dig"><b>Digital &amp; Logiciels →</b><span>Sites web, logiciels sur mesure, assistants IA, automatisations</span><i>Entrer →</i></button>
+      </div>
+      <p class="ugrip"><span class="dots"><i data-d="pv"></i><i data-d="dig"></i></span><span>Glissez ou touchez pour choisir votre univers</span></p>
     </div>
     <div class="stage">
       <div class="floor"></div><div class="ring"></div>
@@ -255,7 +307,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
       <p class="hint">Faites tourner le studio, puis entrez par une porte · <a href="#intro" id="replay" style="color:var(--yel)">Revoir l'intro</a></p>
       <div class="spinnav"><button id="prev" aria-label="Porte précédente">←</button><button id="next" aria-label="Porte suivante">→</button></div>
     </div>
-    <section class="cata" aria-label="Catalogues">
+    <section class="cata" data-only="pv" aria-label="Catalogues">
       <div><h2>Nos catalogues</h2><p>Repartez avec toutes nos formules et nos tarifs.</p></div>
       <div class="tact">
         <a class="btn wa" href="https://wa.me/c/596696968984">Catalogue WhatsApp</a>
@@ -263,7 +315,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
         <a class="btn ghost" href="docs/360FWI-Catalogue-express.pdf" target="_blank" rel="noopener" download>Catalogue express (PDF)</a>
       </div>
     </section>
-    <section class="devis" id="devisBox" aria-label="Demande de devis">
+    <section class="devis" data-only="pv" id="devisBox" aria-label="Demande de devis">
       <h2>Demande de <span>devis</span></h2>
       <p>Remplissez ces quelques informations puis choisissez WhatsApp ou e-mail : votre demande s'ouvre déjà rédigée, il ne vous reste qu'à l'envoyer. Nous vous répondons avec votre devis.</p>
       <div class="dgrid">
@@ -292,17 +344,35 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
       </form>
       </div>
     </section>
+    <section class="devis" data-only="dig" id="projetBox" aria-label="Parlez-nous de votre projet">
+      <h2>Parlez-nous de votre <span>projet</span></h2>
+      <p>Site web, logiciel, assistant IA ou automatisation : décrivez votre besoin en quelques lignes, puis choisissez WhatsApp ou e-mail. Votre demande s'ouvre déjà rédigée, nous vous répondons avec une proposition et un devis.</p>
+      <form class="dform" id="pform" novalidate>
+        <label><b>Type de projet *</b><select name="type" id="pType" required></select></label>
+        <label><b>Votre activité</b><input name="activite" placeholder="Restaurant, artisan, office de tourisme, association…"></label>
+        <label><b>Nom et prénom *</b><input name="nom" autocomplete="name" required></label>
+        <label><b>Société / structure</b><input name="societe" autocomplete="organization"></label>
+        <label><b>Adresse e-mail *</b><input type="email" name="email" autocomplete="email" required></label>
+        <label><b>Téléphone mobile *</b><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="+596 696 …" required></label>
+        <label><b>Délai souhaité</b><select name="delai"><option value="">Choisir…</option><option>Dès que possible</option><option>Dans le mois</option><option>Dans les 3 mois</option><option>Pas encore défini</option></select></label>
+        <label><b>Vous avez déjà…</b><select name="existant"><option value="">Choisir…</option><option>Rien, on part de zéro</option><option>Un logo et des photos</option><option>Un site à refaire</option><option>Un nom de domaine</option></select></label>
+        <label class="full"><b>Votre projet *</b><textarea name="msg" required placeholder="Ce que vous voulez faire, pour qui, les pages ou les fonctions souhaitées, des exemples de sites qui vous plaisent…"></textarea></label>
+        <ul class="dnote"><li>Premier échange et devis gratuits</li><li>Le site, le domaine et les accès restent à votre nom</li><li>Entretien et mises à jour possibles par abonnement mensuel</li></ul>
+        <div class="sends"><button class="btn wa" type="submit" data-via="wa">Envoyer mon projet sur WhatsApp</button><button class="btn" type="submit" data-via="mail">Envoyer mon projet par e-mail</button></div>
+      </form>
+    </section>
   </div>
 </section>
 <div id="rooms"></div>
 </main>
 
 <section class="seo" aria-label="Nos prestations">
-  <h2>Animation événementielle en Martinique, Guadeloupe et Saint-Martin</h2>
+  <h2>Animation événementielle, création IA et développement web en Martinique, Guadeloupe et Saint-Martin</h2>
   <div class="cols">
     <div><h3>Videobooth 360 pour vos événements</h3><p>Location de videobooth et de plateforme vidéo 360 en Martinique et en Guadeloupe : la Big360 (jusqu'à 6 personnes) et la Little360 (2 personnes). Bras motorisé, vidéos ralenties d'environ 15 secondes, partage immédiat par QR code. Forfaits de 1 h à 3 h, dès 200 €.</p></div>
     <div><h3>Photobooth miroir et Mini-booth</h3><p>Photobooth miroir noir ou blanc et Mini-booth pour mariage, anniversaire, baptême, soirée privée ou événement d'entreprise. Impression photo instantanée sur place ou formule 100 % numérique. Forfaits de 100 à 400 photos.</p></div>
     <div><h3>Photographe et vidéaste</h3><p>Photographe événementiel, vidéaste et montage vidéo pour vos événements, vos réseaux sociaux et votre entreprise. Mise en valeur immobilière avec photos, vidéo et visite virtuelle 360°.</p></div>
+    <div><h3>Création de sites web et logiciels avec l'IA</h3><p>Création de sites internet en Martinique et à distance : site vitrine, site premium avec photos et vidéos, site avec catalogue ou réservations. Développement de logiciels et d'applications sur mesure, assistants IA et chatbots pour les entreprises et les collectivités, automatisations. Site, domaine et accès au nom du client.</p></div>
     <div><h3>IA en Martinique : vidéos et images IA</h3><p>Studio d'intelligence artificielle en Martinique : création de vidéos IA, images IA, publicités, clips, personnages et visuels sur mesure pour les entreprises et les marques, en Martinique, en Guadeloupe et partout dans le monde. Projet simple dès 90 € la minute.</p></div>
   </div>
   <p style="margin-top:16px">Devis gratuit et disponibilités en ligne · Téléphone et WhatsApp +596 696 96 89 84 · 360fwi972@gmail.com</p>
@@ -312,11 +382,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
     <div>
       <h3>Parlons de votre projet</h3>
       <p>Réservations et devis sur WhatsApp : réponse rapide, formules et disponibilités.</p>
-      <p class="tact"><a class="btn" href="#" data-devis>Demander un devis</a><a class="btn ghost" href="tel:+596696968984">Appeler le +596 696 96 89 84</a><a class="btn wa" id="footWa" href="#">Écrire sur WhatsApp</a></p>
+      <p class="tact"><a class="btn" href="#" id="footDevis">Demander un devis</a><a class="btn ghost" href="tel:+596696968984">Appeler le +596 696 96 89 84</a><a class="btn wa" id="footWa" href="#">Écrire sur WhatsApp</a></p>
       <ul><li>Téléphone et WhatsApp : <b>+596 696 96 89 84</b></li><li>E-mail : <a href="mailto:360fwi972@gmail.com"><b>360fwi972@gmail.com</b></a></li></ul>
     </div>
     <div><h3>Bon à savoir</h3><ul><li>Acompte de 50 % · date et créneau validés au préalable · solde avant la prestation (particuliers)</li><li>Annulation 7 jours ou plus avant : 50 % de l'acompte remboursé · moins de 7 jours : non remboursé</li><li>Prévoir une prise électrique, un stationnement proche et un espace sec et couvert (environ 200 kg de matériel)</li></ul></div>
-    <div><h3>Où</h3><ul><li>Événements : Martinique, Guadeloupe, Saint-Martin</li><li>Production IA : partout dans le monde</li></ul></div>
+    <div><h3>Où</h3><ul><li>Événements : Martinique, Guadeloupe, Saint-Martin</li><li>Production IA, sites web et logiciels : partout dans le monde</li></ul></div>
     <div><h3>Suivez-nous</h3><ul>
       <li><a href="https://wa.me/c/596696968984">Catalogue WhatsApp</a></li>
       <li><a href="docs/360FWI-Catalogue-des-prestations.pdf" target="_blank" rel="noopener" download>Catalogue complet (PDF)</a></li>
@@ -337,10 +407,13 @@ const ICON={
  r360:'<svg class="ic" viewBox="0 0 100 100"><ellipse cx="50" cy="70" rx="40" ry="10" fill="none" stroke="#2f7dff" stroke-width="3"/><circle cx="50" cy="40" r="16" fill="none" stroke="#ffd21f" stroke-width="3"/><path d="M14 40a36 14 0 0 0 72 0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/></svg>',
  booth:'<svg class="ic" viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="70" rx="18" fill="none" stroke="#ffd21f" stroke-width="3"/><circle cx="50" cy="34" r="7" fill="#2f7dff"/><path d="M40 90h20" stroke="#fff" stroke-width="3"/></svg>',
  ia:'<svg class="ic" viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="none" stroke="#2f7dff" stroke-width="3"/><g stroke="#ffd21f" stroke-width="3"><path d="M50 10v14M50 76v14M10 50h14M76 50h14M22 22l10 10M68 68l10 10M78 22 68 32M32 68 22 78"/></g><circle cx="50" cy="50" r="7" fill="#fff"/></svg>',
+ web:'<svg class="ic" viewBox="0 0 100 100"><rect x="12" y="20" width="76" height="56" rx="8" fill="none" stroke="#4fe3c1" stroke-width="3"/><path d="M12 34h76" stroke="#4fe3c1" stroke-width="3"/><circle cx="21" cy="27" r="2.5" fill="#ffd21f"/><circle cx="29" cy="27" r="2.5" fill="#ffd21f"/><rect x="22" y="44" width="26" height="22" rx="3" fill="#2f7dff"/><path d="M56 46h22M56 55h22M56 64h14" stroke="#fff" stroke-width="3"/><path d="M40 86h20" stroke="#fff" stroke-width="3"/></svg>',
+ code:'<svg class="ic" viewBox="0 0 100 100"><path d="M34 30 14 50l20 20M66 30l20 20-20 20" fill="none" stroke="#9b8cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 20 43 80" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/></svg>',
+ bot:'<svg class="ic" viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="44" rx="14" fill="none" stroke="#4fe3c1" stroke-width="3"/><circle cx="38" cy="52" r="6" fill="#ffd21f"/><circle cx="62" cy="52" r="6" fill="#ffd21f"/><path d="M50 30V16" stroke="#fff" stroke-width="3"/><circle cx="50" cy="13" r="5" fill="#2f7dff"/><path d="M40 84l10-10h20" fill="none" stroke="#fff" stroke-width="3"/></svg>',
  prod:'<svg class="ic" viewBox="0 0 100 100"><rect x="14" y="30" width="54" height="40" rx="6" fill="none" stroke="#2f7dff" stroke-width="3"/><path d="M68 44l20-10v32L68 56z" fill="#ffd21f"/><circle cx="30" cy="22" r="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="52" cy="22" r="8" fill="none" stroke="#fff" stroke-width="3"/></svg>'
 };
 const ROOMS=[
- {id:'salle-360',name:'Salle 360',c:'#2f7dff',icon:'r360',tag:'Vidéos 360 au ralenti',
+ {id:'salle-360',u:'pv',name:'Salle 360',c:'#2f7dff',icon:'r360',tag:'Vidéos 360 au ralenti',
   title:'La salle <span>360</span>',
   text:"Vos invités montent sur la plateforme, la caméra tourne autour d'eux au ralenti et vos vidéos 360 sont prêtes à partager en quelques secondes. Livraison, installation et animation incluses.",
   vis:'<div class="spin3d"><div class="orbit"></div><div class="orbit b"></div></div><svg class="cam" viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="18" rx="4" fill="#ffd21f"/><rect x="15" y="8" width="10" height="5" rx="2" fill="#ffd21f"/><circle cx="20" cy="21" r="6" fill="#04060c"/><circle cx="20" cy="21" r="3" fill="#2f7dff"/></svg>',
@@ -348,7 +421,7 @@ const ROOMS=[
    {h:'Big360',img:'card-big360',p:'Ø 1,15 m · 5 à 6 personnes. Bras motorisé, vidéo d\'environ 15 s, partage par QR code.',rows:[['1 h · 30 à 40 vidéos','200 €'],['2 h · 60 à 70 vidéos','350 €'],['3 h · 90 à 120 vidéos','500 €']]},
    {h:'Little360',img:'card-little360',p:'Ø 80 cm · 2 personnes maximum. Idéale pour les espaces plus intimes.',rows:[['1 h · 30 à 40 vidéos','200 €'],['2 h · 60 à 70 vidéos','300 €'],['3 h · 90 à 120 vidéos','450 €']]}
   ]},
- {id:'salle-photobooth',name:'Salle Photobooth',c:'#ffd21f',icon:'booth',tag:'Mini-booth et photobooths miroir',
+ {id:'salle-photobooth',u:'pv',name:'Salle Photobooth',c:'#ffd21f',icon:'booth',tag:'Mini-booth et photobooths miroir',
   title:'La salle <span>Photobooth</span>',
   text:"Des photobooths qui font sourire tout le monde : écran tactile, animations personnalisées, impression instantanée ou photos envoyées directement sur les smartphones.",
   vis:'<div class="mirror"><div class="flash"></div></div>',
@@ -359,7 +432,7 @@ const ROOMS=[
    {h:'Mini-booth 100 % numérique',img:'card-minibooth',p:'Aucune impression papier : fichiers numériques, QR code si Wi-Fi.',rows:[['2 heures','175 €'],['3 heures','225 €'],['4 heures','285 €']]},
    {h:'Impression de photos',p:'Tirages supplémentaires de vos photos.',rows:[['25 photos','47,50 €'],['50 photos','95 €'],['100 photos','190 €']]}
   ]},
- {id:'salle-ia',name:'Salle IA',c:'#7fb2ff',icon:'ia',tag:'Vidéos et images IA',
+ {id:'salle-ia',u:'pv',name:'Salle IA',c:'#7fb2ff',icon:'ia',tag:'Vidéos, pubs et images IA',
   title:'La salle <span>IA</span>',
   text:"Publicités, films courts, personnages, clips : nous imaginons et produisons vos vidéos IA avec un vrai regard de vidéaste. Plusieurs de nos créations ont dépassé les 100 000 vues.",
   vis:'<canvas id="gen" aria-hidden="true"></canvas>',
@@ -369,7 +442,7 @@ const ROOMS=[
    {h:'Projet avancé',p:'Publicité ou clip ambitieux, rendu cinéma.',rows:[['Par minute','250 à 500 € et plus']]},
    {h:'Images IA et projets spécifiques',p:'Visuels, affiches, personnages, créations sur mesure.',rows:[['Tarif','sur devis']]}
   ]},
- {id:'salle-production',name:'Salle Production',c:'#ffffff',icon:'prod',tag:'Photo, vidéo, immobilier',
+ {id:'salle-production',u:'pv',name:'Salle Production',c:'#ffffff',icon:'prod',tag:'Photo, vidéo, immobilier',
   title:'La salle <span>Production</span>',
   text:"Photographes, tournage, montage et mise en valeur de biens immobiliers, jusqu'à la visite virtuelle 360°.",
   vis:'<div class="reel"><i></i><b>REC ●</b></div>',
@@ -377,6 +450,36 @@ const ROOMS=[
    {h:'Photographe',p:'Notre réseau de photographes partenaires.',rows:[['Par heure','90 €']]},
    {h:'Vidéaste et montage',p:'Tournage et montage de vos vidéos.',rows:[['Montage, par minute','75 €'],['Rush, par heure','100 €']]},
    {h:'Immobilier',p:'Photos et vidéos qui mettent votre bien en valeur, visite virtuelle 360° possible.',rows:[['Essentielle','150 €'],['Pro','220 €'],['Premium','300 €']]}
+  ]},
+ {id:'salle-web',u:'dig',name:'Salle Sites web',c:'#4fe3c1',icon:'web',tag:'Sites vitrines et sur mesure',
+  title:'La salle <span>Sites web</span>',
+  text:"Des sites rapides, beaux sur téléphone et bien référencés sur Google, sans abonnement de plateforme : vous payez votre site, puis seulement votre nom de domaine. Le site, le domaine et les accès restent à votre nom.",
+  vis:'<svg viewBox="0 0 200 160" style="width:86%;filter:drop-shadow(0 0 30px rgba(79,227,193,.35))"><rect x="8" y="10" width="184" height="128" rx="14" fill="#0a1328" stroke="#4fe3c1" stroke-width="3"/><path d="M8 36h184" stroke="#4fe3c1" stroke-width="3"/><circle cx="24" cy="23" r="4" fill="#ffd21f"/><circle cx="38" cy="23" r="4" fill="#2f7dff"/><circle cx="52" cy="23" r="4" fill="#fff"/><rect x="24" y="52" width="70" height="66" rx="8" fill="#2f7dff"/><path d="M108 56h70M108 72h70M108 88h52" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="108" y="100" width="50" height="18" rx="9" fill="#ffd21f"/><path d="M80 152h40" stroke="#4fe3c1" stroke-width="3"/></svg>',
+  cards:[
+   {h:'Page unique',p:'Votre carte de visite en ligne : présentation, services, contact WhatsApp et e-mail, plan d\'accès, référencement de base.',rows:[['Création','dès 490 €']]},
+   {h:'Site vitrine',p:'3 à 6 pages, formulaire de devis, référencement Google, fiche Google Business, mentions légales.',rows:[['Création','dès 990 €']]},
+   {h:'Vitrine premium',p:'Design sur mesure, photos et vidéo de présentation tournées par nos soins, deux langues, agenda de disponibilités.',rows:[['Création','dès 2 000 €']]},
+   {h:'Site avec catalogue ou réservations',p:'Produits, menu, biens ou prestations, avec un espace pour modifier vous-même vos contenus.',rows:[['Création','dès 2 500 €']]},
+   {h:'Boutique en ligne',p:'Montée sur une plateforme de paiement spécialisée, pour des paiements sûrs.',rows:[['Création','sur devis']]},
+   {h:'Entretien du site',p:'Sauvegardes, nom de domaine, vérifications et vos petites modifications chaque mois.',rows:[['Essentiel','29 € / mois'],['Pro','dès 79 € / mois'],['Sans abonnement','50 € / heure']]}
+  ]},
+ {id:'salle-logiciels',u:'dig',name:'Salle Logiciels',c:'#9b8cff',icon:'code',tag:'Applis et outils sur mesure',
+  title:'La salle <span>Logiciels</span>',
+  text:"Des logiciels et des applications conçus avec l'IA pour votre entreprise : un outil qui fait gagner du temps, une appli pour vos clients ou une expérience interactive pour vos événements. Nous construisons, testons et sécurisons avant toute mise en ligne.",
+  vis:'<div class="reel"><i></i><b>&lt;/&gt;</b></div>',
+  cards:[
+   {h:'Outil métier sur mesure',p:'Gestion, suivi, devis, planning : l\'outil qui colle exactement à votre façon de travailler.',rows:[['Tarif','sur devis']]},
+   {h:'Application pour vos clients',p:'Réservation, fidélité, catalogue, espace client : une appli à votre marque.',rows:[['Tarif','sur devis']]},
+   {h:'Expérience interactive',p:'Jeux, bornes et animations connectées pour vos événements et vos lieux.',rows:[['Tarif','sur devis']]}
+  ]},
+ {id:'salle-assistants',u:'dig',name:'Salle Assistants IA',c:'#ffd21f',icon:'bot',tag:'Assistants IA et automatisations',
+  title:'La salle <span>Assistants IA</span>',
+  text:"Une IA qui connaît votre activité et votre territoire : elle répond à vos clients ou à vos visiteurs en plusieurs langues, 24 h sur 24, avec des informations tenues à jour automatiquement. Pour les entreprises, les offices de tourisme et les collectivités.",
+  vis:'<canvas id="gen2" aria-hidden="true"></canvas>',
+  cards:[
+   {h:'Chatbot pour votre site',p:'Répond aux questions de vos clients à partir de vos informations, et vous transmet les demandes.',rows:[['Tarif','sur devis']]},
+   {h:'Assistant IA sur mesure',p:'Guide touristique multilingue, accueil, information : sur le web, sur téléphone ou sur borne.',rows:[['Tarif','sur devis']]},
+   {h:'Automatisations',p:'Réponses, relances, devis, publications : les tâches répétitives faites automatiquement.',rows:[['Tarif','sur devis']]}
   ]}
 ];
 /* Explications et galeries par salle. Pour ajouter un exemple : {src:'media/360/mariage.mp4', cap:'Mariage'} (mp4/webm = vidéo, sinon image). */
@@ -384,36 +487,43 @@ const EXTRA={
  'salle-360':{steps:[['Montez','Vos invités montent sur la plateforme, seuls ou en groupe.'],['Ça tourne','Le bras motorisé fait le tour à 360° et filme au ralenti.'],['Récupérez','Les vidéos 360 sont prêtes en quelques secondes, avec musique et habillage.'],['Partagez','Un QR code et vos invités les postent tout de suite.']],gal:[{src:'media/n360-octobre.mp4',cap:'Vidéo 360 au ralenti'},{src:'media/n360-terrasse.mp4',cap:'Plateforme 360 en terrasse'},{src:'media/n360-jardin.mp4',cap:'Plateforme 360 en extérieur'},{src:'media/n360-enfant.mp4',cap:'Anniversaire · plateforme 360'},{src:'media/n360-piscine.jpg',cap:'Plateforme 360 au bord de la piscine'},{src:'media/n360-exterieur.mp4',cap:'Plateforme 360 en plein air'},{src:'media/n360-scene.mp4',cap:'Plateforme 360 en soirée'},{src:'media/n360-rose.mp4',cap:'Installation 360 en salle'},{src:'media/raid-alizes-360.mp4',cap:'Raid des Alizés 2026'},{src:'media/soiree-360.mp4',cap:'Plateforme 360 en soirée'},{src:'media/cap3_01.mp4',cap:'Bacchafestival · stand Karibea'},{src:'media/cap3_04.mp4',cap:'Bacchafestival'},{src:'media/cap3_05.mp4',cap:'Bacchafestival'},{src:'media/cap1_09.mp4',cap:'Carnaval · vidéo 360 Orange'},{src:'media/cap2_07.mp4',cap:'Carnaval · vidéo 360 Orange'},{src:'media/cap2_01.mp4',cap:'Plateforme 360 sur un bateau'}]},
  'salle-photobooth':{steps:[['Posez','Écran tactile et animations guident vos invités.'],['Flash','Photo de plain-pied, cadre personnalisé à votre événement.'],['Repartez','Impression instantanée ou envoi direct sur les téléphones.']],gal:[{src:'media/card-minibooth.jpg',cap:'Le Mini-booth'},{src:'media/card-noir.jpg',cap:'Le Photobooth noir'},{src:'media/card-blanc.jpg',cap:'Le Photobooth blanc'},{src:'media/npb-noir-st-valentin.mp4',cap:'Photobooth noir · Saint-Valentin'},{src:'media/npb-noir-invites.mp4',cap:'Photobooth noir · les invités posent'},{src:'media/npb-noir-soiree.mp4',cap:'Photobooth noir en soirée'},{src:'media/npb-blanc-minibooth.mp4',cap:'Photobooth blanc'},{src:'media/npb-miroir-soiree.mp4',cap:'Photobooth blanc en soirée'},{src:'media/npb-jardin.mp4',cap:'Photobooth noir en extérieur'},{src:'media/cap1_07.mp4',cap:'Photobooth blanc'}]},
  'salle-ia':{steps:[['Votre idée','Vous nous expliquez votre projet, votre message, votre public.'],['La création','Écriture, personnages, images et vidéos générées par IA.'],['Le rendu','Montage, son et finitions de vidéaste professionnel.']],gal:[{src:'media/nia-lamborghini.mp4',cap:'Du jouet à la voiture · IA'},{src:'media/tesla.mp4',cap:'Tesla Roadster · IA'},{src:'media/nia-shooting.mp4',cap:'Shooting mode · IA'},{src:'media/nia-saga.mp4',cap:'Pub SAGA Caraïbes · IA'},{src:'media/nia-methode-justin.mp4',cap:'La méthode Justin'},{src:'media/cap2_04.mp4',cap:'Pub IA · Mada Mix'},{src:'media/cap2_19.mp4',cap:'Carte animée IA'},{src:'media/cap2_21.mp4',cap:'Villa IA'},{src:'media/cap2_22.mp4',cap:'Fusée IA'},{src:'media/cap1_02.mp4',cap:'Personnage IA'},{src:'media/cap2_23.mp4',cap:'Création IA'},{src:'media/cap2_24.mp4',cap:'Création IA'}]},
+ 'salle-web':{steps:[['On échange','Votre activité, vos clients, ce que le site doit leur faire faire.'],['La maquette','Une première version en ligne en quelques jours, que vous commentez.'],['Les finitions','Textes, photos, vidéo, référencement Google, mentions légales.'],['En ligne','Votre site à votre nom, et nous restons là pour le faire vivre.']],gal:[],real:[{src:'media/web-360fwi.jpg',cap:'<b>360fwi972.com</b> · studio à portes, agenda de disponibilités en direct, demande de devis'},{src:'media/web-360fwi-mobile.jpg',cap:'<b>360fwi972.com</b> · version téléphone'}]},
+ 'salle-logiciels':{steps:[['Le besoin','Vous nous montrez comment vous travaillez aujourd\'hui.'],['Le prototype','Une première version à tester rapidement.'],['Les tests','Sécurité vérifiée avant toute mise en ligne.'],['La livraison','Prise en main, accès à votre nom, suivi.']],gal:[]},
+ 'salle-assistants':{steps:[['Vos données','Vos informations, vos lieux, vos réponses habituelles.'],['L\'assistant','Une IA qui répond avec vos mots, en plusieurs langues.'],['Toujours à jour','Les informations sont mises à jour automatiquement.']],gal:[]},
  'salle-production':{steps:[],gal:[{src:'media/nprod-saga-pub.mp4',cap:'Pub SAGA Caraïbes'},{src:'media/boudiniere-1.mp4',cap:'La Boudinière · montage'},{src:'media/boudiniere-2.mp4',cap:'La Boudinière · montage'},{src:'media/cap1_05.mp4',cap:'Mariage'},{src:'media/cap1_06.mp4',cap:'Mariage'},{src:'media/cap2_11.mp4',cap:'Mariage'},{src:'media/cap2_12.mp4',cap:'Mariage'},{src:'media/cap2_15.mp4',cap:'Immobilier'},{src:'media/cap2_16.mp4',cap:'Immobilier'},{src:'media/cap2_17.mp4',cap:'Immobilier'}]}
 };
 const isVid=s=>/\.(mp4|webm|mov)$/i.test(s);
-const galHTML=(r)=>{const g=EXTRA[r.id].gal;const items=g.length?g.map(m=>`<figure class="slide">${isVid(m.src)?`<video data-src="${m.src}" poster="${m.src.replace('.mp4','.jpg')}" muted loop playsinline preload="none"></video>`:`<img src="${m.src}" alt="${m.cap||''}" loading="lazy">`}${m.cap?`<figcaption>${m.cap}</figcaption>`:''}</figure>`).join('')
+const realHTML=r=>{const x=EXTRA[r.id].real;return x&&x.length?`<h3 style="font-size:20px;margin-bottom:14px">Nos réalisations</h3><div class="real">${x.map(m=>`<figure><img src="${m.src}" alt="" loading="lazy"><figcaption>${m.cap}</figcaption></figure>`).join('')}</div>`:''};
+const galHTML=(r)=>{const g=EXTRA[r.id].gal;if(!g.length&&r.u==='dig')return realHTML(r);const items=g.length?g.map(m=>`<figure class="slide">${isVid(m.src)?`<video data-src="${m.src}" poster="${m.src.replace('.mp4','.jpg')}" muted loop playsinline preload="none"></video>`:`<img src="${m.src}" alt="${m.cap||''}" loading="lazy">`}${m.cap?`<figcaption>${m.cap}</figcaption>`:''}</figure>`).join('')
  :[1,2,3,4].map(i=>`<div class="slide ph">Exemple ${i}<br>vidéo à venir</div>`).join('');
  return `<div class="gal"><h3>En images</h3><div class="track" id="t-${r.id}">${items}</div><div class="gnav"><button data-t="t-${r.id}" data-d="-1" aria-label="Précédent">←</button><button data-t="t-${r.id}" data-d="1" aria-label="Suivant">→</button></div></div>`};
 const stepsHTML=r=>{const s=EXTRA[r.id].steps;return s.length?`<h3 style="font-size:20px;margin-bottom:14px">Comment ça marche</h3><div class="steps">${s.map(x=>`<div class="step"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:''};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=document.getElementById(b.dataset.t);t.scrollBy({left:(t.clientWidth*.8)*b.dataset.d,behavior:'smooth'})});
 const doors=document.getElementById('doors');
-doors.innerHTML=ROOMS.map((r,i)=>`<button class="door" style="--c:${r.c};--i:${i}" data-go="${r.id}">${ICON[r.icon]}<span class="n">${r.name.replace('Salle ','')}</span><small>${r.tag}</small><span class="go">Entrer →</span></button>`).join('');
+const doorHTML=u=>ROOMS.filter(r=>r.u===u).map((r,i)=>`<button class="door" style="--c:${r.c};--i:${i}" data-go="${r.id}">${ICON[r.icon]}<span class="n">${r.name.replace('Salle ','')}</span><small>${r.tag}</small><span class="go">Entrer →</span></button>`).join('');
+let UNIV='pv';try{if(sessionStorage.getItem('fwiU')==='dig')UNIV='dig'}catch(e){}
+doors.innerHTML=doorHTML(UNIV);
 document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<section class="view" id="${r.id}" style="--c:${r.c}" aria-label="${r.name}">
  <div class="room"><div class="back"><a class="btn ghost back-studio" href="#studio">← Retour au studio</a></div>
  <div class="rhead"><div><h2>${r.title}</h2><p>${r.text}</p></div><div class="vis">${r.vis}</div></div>
  ${galHTML(r)}${stepsHTML(r)}
  <h3 style="font-size:20px;margin-bottom:14px">Nos formules</h3>
- <div class="cards">${r.cards.map(k=>`<article class="card">${k.img?`<img class="dev" src="media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" data-devis="${k.h.replace(/"/g,'')}">Demander un devis</a></article>`).join('')}</div>
- <p class="note">Tarifs identiques à notre catalogue WhatsApp Business.</p></div></section>`).join('');
+ <div class="cards">${r.cards.map(k=>`<article class="card">${k.img?`<img class="dev" src="media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Parler de mon projet':'Demander un devis'}</a></article>`).join('')}</div>
+ <p class="note">${r.u==='dig'?'Prix de départ, hors options. Chaque projet fait l\'objet d\'un devis gratuit.':'Tarifs identiques à notre catalogue WhatsApp Business.'}</p></div></section>`).join('');
 document.getElementById('topWa').href=wa('Bonjour 360°FWI !');
 document.getElementById('dockWa').href=wa('Bonjour 360°FWI !');
+document.getElementById('footDevis').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();UNIV==='dig'?openProjet():openDevis()});
 document.getElementById('footWa').href=wa('Bonjour 360°FWI, j\'aimerais un devis.');
 
 const wipe=document.getElementById('wipe');
 function show(id,anim){
  const v=document.getElementById(id)||document.getElementById('studio');
- const run=()=>{document.querySelectorAll('.stage.warp,.hero.warp').forEach(x=>x.classList.remove('warp'));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('.view:not(.on) video').forEach(x=>{if(x.id!=='introBg')x.pause()});v.querySelectorAll('video[data-src]').forEach(x=>{x.src=x.dataset.src;x.removeAttribute('data-src')});v.querySelectorAll('video:not(#introBg)').forEach(x=>{const p=x.play();if(p)p.catch(()=>{})});window.scrollTo(0,0);if(v.id==='salle-ia')startGen()};
+ const run=()=>{const rr=ROOMS.find(x=>x.id===v.id);if(rr&&rr.u!==UNIV)setUniv(rr.u,false);document.querySelectorAll('.stage.warp,.hero.warp').forEach(x=>x.classList.remove('warp'));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('.view:not(.on) video').forEach(x=>{if(x.id!=='introBg')x.pause()});v.querySelectorAll('video[data-src]').forEach(x=>{x.src=x.dataset.src;x.removeAttribute('data-src')});v.querySelectorAll('video:not(#introBg)').forEach(x=>{const p=x.play();if(p)p.catch(()=>{})});window.scrollTo(0,0);if(v.id==='salle-ia')startGen('gen','salle-ia');if(v.id==='salle-assistants')startGen('gen2','salle-assistants')};
  if(anim){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(run,350)}else run();
 }
 /* carrousel 360 */
 let ang=0,vel=.12,target=null,hover=false,drag=null,moved=0;
-const doorEls=[...doors.querySelectorAll('.door')],N=doorEls.length,step=360/N;
+let doorEls=[...doors.querySelectorAll('.door')],N=doorEls.length,step=360/N;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R=300;const measure=()=>{R=Math.max(120,Math.min(330,innerWidth*.24));if(innerWidth<760)R=Math.min(R*1.1,innerWidth*.3)};measure();addEventListener('resize',measure);
 function paint(){let best=0,bv=-2;doorEls.forEach((d,i)=>{const t=(ang+i*step)*Math.PI/180,c=Math.cos(t),x=Math.sin(t)*R*1.25,z=c*R-R;d.style.transform=`translate3d(${x}px,${(1-c)*-14}px,${z}px)`;d.style.filter=`brightness(${.35+.65*(c+1)/2})`;d.style.zIndex=Math.round(c*10)+10;d.style.opacity=.55+.45*(c+1)/2;if(c>bv){bv=c;best=i}});doorEls.forEach((d,i)=>d.classList.toggle('front',i===best));return best}
@@ -424,10 +534,10 @@ doors.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0;target
 doors.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));ang=drag.a+dx*.4});
 function enterRoom(b){const st=document.querySelector('.stage'),r=b.getBoundingClientRect(),sr=st.getBoundingClientRect();
  st.style.transformOrigin=`${r.left+r.width/2-sr.left}px ${r.top+r.height*.45-sr.top}px`;wipe.style.setProperty('--wc',b.style.getPropertyValue('--c'));
- if(reduce){go(b.dataset.go);return}
+ const cc=b.style.getPropertyValue('--c')||'#2f7dff';burst(b,null,null,null,'portal',cc);
  st.classList.add('warp');document.querySelector('.hero').classList.add('warp');
- setTimeout(()=>{wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go')},450);
- setTimeout(()=>go(b.dataset.go),700)}
+ let done=false;const open=()=>{if(done)return;done=true;clearTimeout(tm);wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(()=>{go(b.dataset.go);POPEN=true},260)};
+ onFormed=open;const tm=setTimeout(open,1700)}
 function go(id){try{history.pushState(null,'','#'+id)}catch(e){}show(id,false)}
 function pick(x,y){let hit=null,z=-1;doorEls.forEach(d=>{const r=d.getBoundingClientRect(),zi=+d.style.zIndex;if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom&&zi>z){z=zi;hit=d}});return hit}
 function choose(b){if(!b)return;const i=+b.style.getPropertyValue('--i');if(i===paint())enterRoom(b);else target=ang+(((-i*step-ang)%360+540)%360-180)}
@@ -437,6 +547,79 @@ doors.addEventListener('click',e=>{if(e.detail===0)choose(e.target.closest('[dat
 doors.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(e.target.closest('[data-go]'))}});
 document.getElementById('prev').addEventListener('click',()=>{target=Math.round(ang/step)*step+step});
 document.getElementById('next').addEventListener('click',()=>{target=Math.round(ang/step)*step-step});
+/* univers : Photo & Vidéo / Digital & Logiciels */
+const HERO={pv:['Vidéos 360, photobooths, photo, vidéo et <em>créations IA</em>','Animations pour vos événements, productions vidéo et créations IA pour vos marques. Entrez dans le studio : chaque porte ouvre une salle avec ses exemples et ses formules.'],
+ dig:['Sites web, logiciels et <em>assistants IA</em> sur mesure','Des outils numériques conçus avec l\'intelligence artificielle pour les entreprises, les indépendants et les collectivités. Entrez par une porte : chaque salle présente nos offres et nos réalisations.']};
+function setUniv(u,scroll,keepDoors){UNIV=u;try{sessionStorage.setItem('fwiU',u)}catch(e){}
+ syncThumb(u);
+ document.body.classList.toggle('u-pv',u==='pv');document.body.classList.toggle('u-dig',u==='dig');
+ document.querySelectorAll('.uv').forEach(b=>{const on=b.dataset.u===u;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ document.getElementById('heroT').innerHTML=HERO[u][0];document.getElementById('heroP').textContent=HERO[u][1];
+ if(!keepDoors)buildDoors(u);
+ if(scroll)document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'center'})}
+function buildDoors(u){doors.innerHTML=doorHTML(u);doorEls=[...doors.querySelectorAll('.door')];N=doorEls.length;step=360/N;ang=0;target=null;paint()}
+const ub=document.querySelector('.univ'),uth=ub.querySelector('.uthumb'),UC={pv:'#f6d000',dig:'#4fe3c1'};
+function thumbX(u){const g=parseFloat(getComputedStyle(ub).columnGap)||14;return u==='dig'?ub.clientWidth/2-6+g/2:0}
+function syncThumb(u){ub.dataset.cur=u;ub.style.setProperty('--tx',thumbX(u)+'px');document.querySelectorAll('.ugrip .dots i').forEach(i=>{i.classList.toggle('on',i.dataset.d===u)});document.querySelector('.ugrip').style.setProperty('--tc2',UC[u])}
+addEventListener('resize',()=>syncThumb(UNIV));
+/* particules : du bouton vers le carrousel */
+let ARR=0;const bc=document.getElementById('burst'),bx=bc.getContext('2d');let BP=[],bRun=false;
+function bSize(){bc.width=innerWidth*devicePixelRatio;bc.height=innerHeight*devicePixelRatio;bx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}bSize();addEventListener('resize',bSize);
+let BT=0,onFormed=null,PS=1,POPEN=false;
+function ringGeo(){const d=document.getElementById('doors').getBoundingClientRect(),st=document.querySelector('.stage').getBoundingClientRect(),rx=Math.min(st.width*.47,300);return{cx:d.left+d.width/2,cy:d.top+d.height*.55,rx,ry:rx*.2}}
+function burst(el,u,ox,oy,mode,cc){const r=el.getBoundingClientRect(),col=cc||UC[u];mode=mode||'ring';BP=[];ARR=0;BT=260;PS=1;POPEN=false;
+ for(let i=0;i<BT;i++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*7;
+  BP.push({x:ox!=null?ox+(Math.random()-.5)*40:r.left+Math.random()*r.width,y:oy!=null?oy+(Math.random()-.5)*40:r.top+Math.random()*r.height,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1,t:0,d:24+Math.random()*24,r:1.1+Math.random()*2.6,c:Math.random()<.6?col:(Math.random()<.5?'#ffffff':'#2f7dff'),px:0,py:0,ang:i/BT*Math.PI*2+Math.random()*.05,st:0,life:0,m:mode,k:.75+Math.random()*.5})}
+ if(!bRun){bRun=true;requestAnimationFrame(bLoop)}}
+function bLoop(){bx.clearRect(0,0,innerWidth,innerHeight);const gr=ringGeo(),R0=Math.min(innerWidth,innerHeight)*.11;if(POPEN)PS=Math.min(PS*1.075,12);const gp={cx:innerWidth/2,cy:innerHeight*.46,rx:R0*PS,ry:R0*PS};
+ bx.globalCompositeOperation='lighter';
+ BP=BP.filter(p=>{p.t++;p.px=p.x;p.py=p.y;
+  if(p.st===0){p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;if(p.t>p.d)p.st=1}
+  else if(p.st===1&&p.m==='portal'&&POPEN){const dx=p.x-gp.cx,dy=p.y-gp.cy,dd=Math.hypot(dx,dy)||1;p.vx+=dx/dd*1.2;p.vy+=dy/dd*1.2;p.x+=p.vx;p.y+=p.vy;p.life+=2}
+  else if(p.st===1){const g=p.m==='portal'?gp:gr,rk=p.m==='portal'?p.k:1;if(p.m==='portal')p.ang+=.05;const tx=g.cx+Math.cos(p.ang)*g.rx*rk,ty=g.cy+Math.sin(p.ang)*g.ry*rk,dx=tx-p.x,dy=ty-p.y;
+   p.vx=p.vx*.84+dx*.05;p.vy=p.vy*.84+dy*.05;const sp=Math.hypot(p.vx,p.vy);if(sp>15){p.vx*=15/sp;p.vy*=15/sp}
+   p.x+=p.vx;p.y+=p.vy;if(Math.hypot(dx,dy)<5){p.st=2;ARR++}}
+  else{const g=p.m==='portal'?gp:gr,rk=p.m==='portal'?p.k:1;p.ang+=p.m==='portal'?.09:.035;if(p.m!=='portal'||POPEN)p.life++;p.x=g.cx+Math.cos(p.ang)*g.rx*rk;p.y=g.cy+Math.sin(p.ang)*g.ry*rk}
+  const al=p.st===2?Math.max(0,1-Math.max(0,p.life-45)/45):1;if(al<=0)return false;
+  bx.globalAlpha=.85*al;bx.strokeStyle=p.c;bx.lineWidth=p.r;bx.lineCap='round';bx.beginPath();bx.moveTo(p.px-(p.x-p.px)*1.6,p.py-(p.y-p.py)*1.6);bx.lineTo(p.x,p.y);bx.stroke();
+  bx.globalAlpha=.25*al;bx.fillStyle=p.c;bx.beginPath();bx.arc(p.x,p.y,p.r*3,0,7);bx.fill();
+  bx.globalAlpha=al;bx.fillStyle='#fff';bx.beginPath();bx.arc(p.x,p.y,p.r*.55,0,7);bx.fill();if(p.m==='portal'&&POPEN&&(p.life>90||p.x<-50||p.y<-50||p.x>innerWidth+50||p.y>innerHeight+50))return false;return p.t<600});
+ bx.globalCompositeOperation='source-over';
+ if(onFormed&&ARR>=BT*.6){const f=onFormed;onFormed=null;f()}
+ if(BP.length)requestAnimationFrame(bLoop);else{bRun=false;bx.clearRect(0,0,innerWidth,innerHeight);if(onFormed){const f=onFormed;onFormed=null;f()}}}
+let switching=null,scr=null;
+function slowScroll(y,dur){cancelAnimationFrame(scr);const y0=scrollY,dy=y-y0,t0=performance.now();if(Math.abs(dy)<4)return;
+ const stop=()=>{cancelAnimationFrame(scr);removeEventListener('wheel',stop);removeEventListener('touchstart',stop)};addEventListener('wheel',stop,{passive:true});addEventListener('touchstart',stop,{passive:true});
+ const st=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';
+ (function f(t){const k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+dy*e);if(k<1)scr=requestAnimationFrame(f);else{stop();document.documentElement.style.scrollBehavior=st}})(t0)}
+function selectUniv(u,el,ev){
+ if(el){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');
+  const r=el.getBoundingClientRect(),rx=ev&&ev.clientX?ev.clientX-r.left:r.width/2,ry=ev&&ev.clientY?ev.clientY-r.top:r.height/2;
+  const k=document.createElement('span');k.className='rip';k.style.left=rx+'px';k.style.top=ry+'px';el.appendChild(k);setTimeout(()=>k.remove(),850);
+  burst(el,u,ev&&ev.clientX?ev.clientX:null,ev&&ev.clientY?ev.clientY:null)}
+ const changed=u!==UNIV||!doorEls.length||doorEls[0].dataset.go!==ROOMS.filter(r=>r.u===u)[0].id;
+ setUniv(u,false,true);
+ const sg=document.querySelector('.stage'),sr=sg.getBoundingClientRect(),ty=scrollY+sr.top+sr.height/2-innerHeight/2;
+ setTimeout(()=>slowScroll(ty,1400),420);
+ if(!changed)return;
+ clearTimeout(switching);doors.classList.add('vanish');
+ let done=false;const appear=()=>{if(done)return;done=true;clearTimeout(switching);buildDoors(u);doors.classList.remove('vanish');doors.classList.remove('mat');void doors.offsetWidth;doors.classList.add('mat')};
+ onFormed=appear;switching=setTimeout(appear,3200)}
+/* glisser pour choisir (doigt ou souris) */
+let ud=null,justDragged=false;
+ub.addEventListener('pointerdown',e=>{ud={x:e.clientX,y:e.clientY,base:thumbX(UNIV),m:0,id:e.pointerId}});
+ub.addEventListener('pointermove',e=>{if(!ud)return;const dx=e.clientX-ud.x;ud.m=Math.max(ud.m,Math.abs(dx));if(ud.m<8)return;
+ if(!ub.classList.contains('drag')){ub.classList.add('drag');try{ub.setPointerCapture(ud.id)}catch(_){}}
+ const x=Math.max(0,Math.min(thumbX('dig'),ud.base+dx));ub.style.setProperty('--tx',x+'px');ub.dataset.cur=x>thumbX('dig')/2?'dig':'pv'});
+const uend=e=>{if(!ud)return;const was=ub.classList.contains('drag'),dx=e.clientX-ud.x;ub.classList.remove('drag');
+ if(was){justDragged=true;setTimeout(()=>justDragged=false,60);const x=Math.max(0,Math.min(thumbX('dig'),ud.base+dx)),u=Math.abs(dx)>40?(dx<0?'pv':'dig'):(x>thumbX('dig')/2?'dig':'pv');
+  const el=ub.querySelector('.uv[data-u="'+u+'"]');selectUniv(u,el,null)}
+ ud=null};
+ub.addEventListener('pointerup',uend);ub.addEventListener('pointercancel',e=>{ub.classList.remove('drag');ud=null;syncThumb(UNIV)});
+document.querySelectorAll('.uv').forEach(b=>b.addEventListener('click',e=>{if(justDragged)return;selectUniv(b.dataset.u,b,e)}));
+setUniv(UNIV,false);
+setTimeout(()=>{{ub.classList.add('nudge');setTimeout(()=>ub.classList.remove('nudge'),3400)}},1600);
+
 addEventListener('keydown',e=>{if(!document.getElementById('studio').classList.contains('on'))return;if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='Enter'&&document.activeElement===document.body)doorEls[paint()].click()});
 addEventListener('hashchange',()=>show(location.hash.slice(1),true));
 document.getElementById('replay').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();location.reload()});addEventListener('popstate',()=>show(location.hash.slice(1)||'studio',true));
@@ -461,26 +644,26 @@ const fxr=new ResizeObserver(size);fxr.observe(document.body);
 (function loop(){cx.clearRect(0,0,fx.width,fx.height);for(const p of P){p.y-=p.v;if(p.y<0)p.y=fx.height;cx.fillStyle=p.y2?'rgba(255,210,31,.7)':'rgba(120,170,255,.6)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(loop)})();
 
 /* salle IA : image qui se génère */
-let genOn=false;
-function startGen(){
- const c=document.getElementById('gen');if(!c||genOn)return;genOn=true;const g=c.getContext('2d');
+const genOn={};
+function startGen(cid,rid){
+ const c=document.getElementById(cid);if(!c||genOn[cid])return;genOn[cid]=true;const g=c.getContext('2d');
  const fit=()=>{c.width=c.clientWidth;c.height=c.clientHeight};fit();const gr=new ResizeObserver(fit);gr.observe(c);
  let t=0;(function draw(){const W=c.width,H=c.height,s=Math.max(8,W/28|0);t+=.02;
   for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){const d=Math.hypot(x-W/2,y-H/2)/(W/2),k=(Math.sin(d*6-t*2)+1)/2,rev=((t*0.6)%3)>d*2;
    g.fillStyle=rev?`hsl(${215+k*35},90%,${18+k*45}%)`:`rgba(255,255,255,${Math.random()*.08})`;g.fillRect(x,y,s-1,s-1)}
-  g.fillStyle='#ffd21f';g.font=`600 ${Math.max(12,W/26)}px Inter`;g.fillText('Génération en cours…',14,H-16);
-  if(document.getElementById('salle-ia').classList.contains('on'))requestAnimationFrame(draw);else genOn=false})();
+  g.fillStyle='#ffd21f';g.font=`600 ${Math.max(12,W/26)}px Inter`;g.fillText(cid==='gen'?'Génération en cours…':'Assistant IA · en ligne',14,H-16);
+  if(document.getElementById(rid).classList.contains('on'))requestAnimationFrame(draw);else genOn[cid]=false})();
 }
 
 /* demande de devis */
 (function(){
  const f=document.getElementById('dform'),ps=document.getElementById('dPresta'),fs=document.getElementById('dForfait'),dd=document.getElementById('dDate'),dw=document.getElementById('dWarn'),pr=document.getElementById('dPrint');
- const opts=[];ps.innerHTML='<option value="">Choisir…</option>'+ROOMS.map(r=>'<optgroup label="'+r.name.replace('Salle ','')+'">'+r.cards.filter(c=>c.h!=='Impression de photos').map(c=>{opts.push(c);return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
+ const opts=[];ps.innerHTML='<option value="">Choisir…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','')+'">'+r.cards.filter(c=>c.h!=='Impression de photos').map(c=>{opts.push(c);return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
  const fill=()=>{const c=opts[ps.value];fs.innerHTML=c?c.rows.map(r=>'<option>'+r[0]+' — '+r[1]+'</option>').join('')+'<option>Autre / à préciser</option>':'<option value="">Choisissez d\'abord la prestation</option>';const booth=ps.selectedOptions[0]&&ps.selectedOptions[0].parentNode.label==='Photobooth';pr.closest('label').style.display=booth?'':'none';if(!booth)pr.checked=false};
  ps.addEventListener('change',fill);fill();
  const t=new Date();dd.min=t.toISOString().slice(0,10);
  dd.addEventListener('change',()=>{const d=dd.value?new Date(dd.value+'T12:00'):null;dw.textContent=d&&d.getDay()===1?'Nous sommes fermés le lundi : choisissez une autre date ou précisez-le dans votre message.':''});
- window.openDevis=function(name){show('studio',false);if(name){const i=opts.findIndex(c=>c.h===name);if(i>=0){ps.value=i;fill()}}setTimeout(()=>document.getElementById('devisBox').scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ window.openDevis=function(name){setUniv('pv',false);show('studio',false);if(name){const i=opts.findIndex(c=>c.h===name);if(i>=0){ps.value=i;fill()}}setTimeout(()=>document.getElementById('devisBox').scrollIntoView({behavior:'smooth',block:'start'}),60)};
  document.addEventListener('click',e=>{const a=e.target.closest('[data-devis]');if(!a)return;e.preventDefault();e.stopPropagation();openDevis(a.dataset.devis)},true);
  f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));f.querySelectorAll('[required]').forEach(x=>x.style.borderColor='');if(bad.length){bad.forEach(x=>x.style.borderColor='#ff8a7a');bad[0].focus();return}
   const v=n=>(f.elements[n].value||'').trim(),c=opts[ps.value],dt=new Date(v('date')+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -491,6 +674,26 @@ function startGen(){
   if(v('msg'))L.push('','Message : '+v('msg'));
   const via=(e.submitter&&e.submitter.dataset.via)||'wa';
   if(via==='mail'){location.href='mailto:360fwi972@gmail.com?subject='+encodeURIComponent('Demande de devis – '+c.h+' – '+dt)+'&body='+encodeURIComponent(L.join('\n').replace('Bonjour 360FWI,','Bonjour 360FWI,'))}
+  else window.open(wa(L.join('\n')),'_blank','noopener')});
+})();
+
+
+/* demande de projet (univers digital) */
+(function(){
+ const f=document.getElementById('pform'),ts=document.getElementById('pType');
+ ts.innerHTML='<option value="">Choisir…</option>'+ROOMS.filter(r=>r.u==='dig').map(r=>'<optgroup label="'+r.name.replace('Salle ','')+'">'+r.cards.map(c=>'<option>'+c.h+'</option>').join('')+'</optgroup>').join('')+'<option>Autre / je ne sais pas encore</option>';
+ window.openProjet=function(name){setUniv('dig',false);show('studio',false);if(name)ts.value=name;setTimeout(()=>document.getElementById('projetBox').scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-projet]');if(!a)return;e.preventDefault();e.stopPropagation();openProjet(a.dataset.projet)},true);
+ f.addEventListener('submit',e=>{e.preventDefault();const req=[...f.querySelectorAll('[required]')];req.forEach(x=>x.style.borderColor='');const bad=req.filter(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));if(bad.length){bad.forEach(x=>x.style.borderColor='#ff8a7a');bad[0].focus();return}
+  const v=n=>(f.elements[n].value||'').trim();
+  const L=['Bonjour 360FWI, voici mon projet :','','• Type de projet : '+v('type')];
+  if(v('activite'))L.push('• Activité : '+v('activite'));
+  if(v('societe'))L.push('• Société / structure : '+v('societe'));
+  if(v('delai'))L.push('• Délai souhaité : '+v('delai'));
+  if(v('existant'))L.push('• Déjà en place : '+v('existant'));
+  L.push('','• Nom et prénom : '+v('nom'),'• Téléphone mobile : '+v('tel'),'• E-mail : '+v('email'),'','Projet : '+v('msg'));
+  const via=(e.submitter&&e.submitter.dataset.via)||'wa';
+  if(via==='mail')location.href='mailto:360fwi972@gmail.com?subject='+encodeURIComponent('Projet digital – '+v('type'))+'&body='+encodeURIComponent(L.join('\n'));
   else window.open(wa(L.join('\n')),'_blank','noopener')});
 })();
 
