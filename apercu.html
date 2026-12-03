@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}
 /* intro */
 #intro{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .8s}
 #intro.gone{opacity:0;pointer-events:none}
-#introBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(1.2)}
+#introBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;filter:saturate(1.1) brightness(.8)}
 #intro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,#000 85%);pointer-events:none}
 #intro>*{z-index:1}#intro .lasers{position:absolute;inset:0;z-index:0;overflow:hidden;mix-blend-mode:screen}
 .lasers i{position:absolute;left:50%;top:110%;width:3px;height:140vh;transform-origin:top center;background:linear-gradient(var(--lc,#2a74d6),transparent 70%);filter:blur(1px);opacity:.7;animation:sweep 6s ease-in-out infinite alternate}
@@ -52,6 +52,7 @@ button{font:inherit;cursor:pointer}
 .line.show{animation:tl 2.4s ease forwards}
 @keyframes tl{0%{opacity:0;letter-spacing:.3em}25%,75%{opacity:1;letter-spacing:0}100%{opacity:0}}
 .line b{color:var(--yel);font-weight:700}
+.line>span{max-width:min(90vw,900px);line-height:1.2}
 #enterBtn{opacity:0;transition:opacity .8s;position:relative}
 #enterBtn.show{opacity:1}
 .skip{position:absolute;right:20px;bottom:20px;background:none;border:1px solid #333;color:var(--mut);border-radius:99px;padding:10px 18px;min-height:44px}
@@ -165,7 +166,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 #wipe{position:fixed;inset:0;z-index:15;pointer-events:none;background:radial-gradient(circle,var(--wc,var(--blue)) 0,#000 62%);opacity:0}
 #wipe.go{animation:wipe .8s ease}
 @keyframes wipe{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2)}}
-@media(prefers-reduced-motion:reduce){*:not(.uv):not(.rip):not(.doors):not(.ring):not(.uthumb),*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.line):not(.uv):not(.rip):not(.doors):not(.ring):not(.uthumb),*::before,*::after{animation:none!important;transition:none!important}}
 /* devis */
 .devis{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);background:linear-gradient(160deg,#0d1530,#060914)}
 .devis h2{font-size:clamp(24px,3.4vw,36px);margin-bottom:6px}.devis h2 span{color:var(--yel)}
@@ -273,10 +274,10 @@ body.u-pv .cata[data-only="pv"]{display:flex}
 
 <div id="intro" role="dialog" aria-label="Introduction">
   <video id="introBg" src="media/logo-3d.mp4" poster="media/logo-3d.jpg" muted autoplay loop playsinline></video><div class="lasers" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="line">Un studio.</div>
-  <div class="line">Une caméra qui tourne <b>à 360°</b>.</div>
-  <div class="line">Une <b>intelligence artificielle</b> qui imagine.</div>
-  <div class="line">Bienvenue chez <b>360°FWI</b>.</div>
+  <div class="line"><span>Un studio.</span></div>
+  <div class="line"><span>Une caméra qui tourne <b>à 360°</b>.</span></div>
+  <div class="line"><span>Une <b>intelligence artificielle</b> qui imagine.</span></div>
+  <div class="line"><span>Bienvenue chez <b>360°FWI</b>.</span></div>
   <button class="btn" id="enterBtn">Entrer dans le studio</button>
   <button class="skip" id="skip">Passer l'intro</button>
 </div>
