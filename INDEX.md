@@ -74,3 +74,4 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 
 ## Grille photobooths (03/12/2026, option B validée)
 - Mini-booth 200/350/560/690/820 € · Photobooth noir 230/410/630/780/930 € · Photobooth blanc 260/440/680/840/1 000 € (100·2 h, 200·3 h, 400·4-5 h, 500·5-6 h, 600·6-7 h). Règle : prix par photo dégressif, chaque forfait moins cher que forfait inférieur + tirages (190 €/100).
+- Pack « Photos supplémentaires sur place » (ex « Impression de photos ») : 25/50/100 photos = 47,50/95/190 €, achetable sur place, même prix pour tous les photobooths ; exclu de la liste du formulaire devis (filtre sur le nom de la carte, FR et EN).

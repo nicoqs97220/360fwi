@@ -347,7 +347,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
         <label><b>Nom et prénom *</b><input name="nom" autocomplete="name" placeholder="À qui adresser le devis" required></label>
         <label><b>Adresse e-mail *</b><input type="email" name="email" autocomplete="email" required></label>
         <label><b>Téléphone mobile *</b><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="+596 696 …" required></label>
-        <label class="chk full"><input type="checkbox" name="impression" id="dPrint"> <span>Je souhaite des impressions de photos supplémentaires (25 photos 47,50 € · 50 photos 95 € · 100 photos 190 €)</span></label>
+        <label class="chk full"><input type="checkbox" name="impression" id="dPrint"> <span>Je souhaite des photos supplémentaires (25 photos 47,50 € · 50 photos 95 € · 100 photos 190 €)</span></label>
         <label class="full"><b>Votre message</b><textarea name="msg" placeholder="Nombre d'invités, thème, questions… Pour une vidéo IA, décrivez votre projet ici."></textarea></label>
         <ul class="dnote"><li>Un acompte est obligatoire pour bloquer votre date et votre créneau</li><li>Fermé le lundi</li><li>Tarifs différents pour les réservations groupées et les événementiels (partenariat)</li></ul>
         <div class="sends"><button class="btn wa" type="submit" data-via="wa">Envoyer ma demande sur WhatsApp</button><button class="btn" type="submit" data-via="mail">Envoyer ma demande par e-mail</button></div>
@@ -441,7 +441,7 @@ const ROOMS=[
    {h:'Photobooth noir',img:'card-noir',p:'Le miroir interactif, photos de plain-pied.',rows:[['100 photos · 2 h','230 €'],['200 photos · 3 h','410 €'],['400 photos · 4 à 5 h','630 €'],['500 photos · 5 à 6 h','780 €'],['600 photos · 6 à 7 h','930 €']]},
    {h:'Photobooth blanc',img:'card-blanc',p:'Grand miroir lumineux, photos de plain-pied.',rows:[['100 photos · 2 h','260 €'],['200 photos · 3 h','440 €'],['400 photos · 4 à 5 h','680 €'],['500 photos · 5 à 6 h','840 €'],['600 photos · 6 à 7 h','1 000 €']]},
    {h:'Mini-booth 100 % numérique',img:'card-minibooth',p:'Aucune impression papier : fichiers numériques, QR code si Wi-Fi.',rows:[['2 heures','175 €'],['3 heures','225 €'],['4 heures','285 €']]},
-   {h:'Impression de photos',p:'Tirages supplémentaires de vos photos.',rows:[['25 photos','47,50 €'],['50 photos','95 €'],['100 photos','190 €']]}
+   {h:'Photos supplémentaires sur place',p:'Besoin de plus de photos pendant votre événement ? Ajoutez un pack à tout moment, même prix pour tous les photobooths. Si vous prévoyez beaucoup d\'invités, le forfait supérieur revient moins cher.',rows:[['25 photos','47,50 €'],['50 photos','95 €'],['100 photos','190 €']]}
   ]},
  {id:'salle-ia',u:'pv',name:'Salle IA',c:'#7fb2ff',icon:'ia',tag:'Vidéos, pubs et images IA',
   title:'La salle <span>IA</span>',
@@ -692,7 +692,7 @@ function startGen(cid,rid){if(!genOn)genOn={};
 /* demande de devis */
 (function(){
  const f=document.getElementById('dform'),ps=document.getElementById('dPresta'),fs=document.getElementById('dForfait'),dd=document.getElementById('dDate'),dw=document.getElementById('dWarn'),pr=document.getElementById('dPrint');
- const opts=[];ps.innerHTML='<option value="">Choisir…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','')+'">'+r.cards.filter(c=>c.h!=='Impression de photos').map(c=>{opts.push(c);return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
+ const opts=[];ps.innerHTML='<option value="">Choisir…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','')+'">'+r.cards.filter(c=>c.h!=='Photos supplémentaires sur place').map(c=>{opts.push(c);return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
  const fill=()=>{const c=opts[ps.value];fs.innerHTML=c?c.rows.map(r=>'<option>'+r[0]+' — '+r[1]+'</option>').join('')+'<option>Autre / à préciser</option>':'<option value="">Choisissez d\'abord la prestation</option>';const booth=ps.selectedOptions[0]&&ps.selectedOptions[0].parentNode.label==='Photobooth';pr.closest('label').style.display=booth?'':'none';if(!booth)pr.checked=false};
  ps.addEventListener('change',fill);fill();
  const t=new Date();dd.min=t.toISOString().slice(0,10);
@@ -703,7 +703,7 @@ function startGen(cid,rid){if(!genOn)genOn={};
   const v=n=>(f.elements[n].value||'').trim(),c=opts[ps.value],dt=new Date(v('date')+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const L=['Bonjour 360FWI, voici ma demande de devis :','','• Prestation : '+c.h,'• Forfait : '+v('forfait'),'• Date : '+dt,'• Heure de début : '+v('heure'),'• Lieu : '+v('lieu')];
   if(v('event'))L.push('• Type d\'événement : '+v('event'));
-  if(pr.checked)L.push('• Impressions de photos supplémentaires : oui');
+  if(pr.checked)L.push('• Photos supplémentaires : oui');
   L.push('','• Nom et prénom : '+v('nom'),'• Téléphone mobile : '+v('tel'),'• E-mail : '+v('email'));
   if(v('msg'))L.push('','Message : '+v('msg'));
   const via=(e.submitter&&e.submitter.dataset.via)||'wa';

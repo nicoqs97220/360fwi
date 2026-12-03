@@ -347,7 +347,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
         <label><b>Full name *</b><input name="nom" autocomplete="name" placeholder="Who the quote is for" required></label>
         <label><b>E-mail address *</b><input type="email" name="email" autocomplete="email" required></label>
         <label><b>Mobile phone *</b><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="+596 696 …" required></label>
-        <label class="chk full"><input type="checkbox" name="impression" id="dPrint"> <span>I would like extra photo prints (25 photos €47.50 · 50 photos €95 · 100 photos €190)</span></label>
+        <label class="chk full"><input type="checkbox" name="impression" id="dPrint"> <span>I would like extra photos (25 photos €47.50 · 50 photos €95 · 100 photos €190)</span></label>
         <label class="full"><b>Your message</b><textarea name="msg" placeholder="Number of guests, theme, questions… For an AI video, describe your project here."></textarea></label>
         <ul class="dnote"><li>A deposit is required to secure your date and time slot</li><li>Closed on Mondays</li><li>Special rates for group bookings and event partners</li></ul>
         <div class="sends"><button class="btn wa" type="submit" data-via="wa">Send my request on WhatsApp</button><button class="btn" type="submit" data-via="mail">Send my request by e-mail</button></div>
@@ -441,7 +441,7 @@ const ROOMS=[
    {h:'Photobooth noir',img:'card-noir',p:'The interactive mirror, full-length photos.',rows:[['100 photos · 2 h','€230'],['200 photos · 3 h','€410'],['400 photos · 4 to 5 h','€630'],['500 photos · 5 to 6 h','€780'],['600 photos · 6 to 7 h','€930']]},
    {h:'Photobooth blanc',img:'card-blanc',p:'Large illuminated mirror, full-length photos.',rows:[['100 photos · 2 h','€260'],['200 photos · 3 h','€440'],['400 photos · 4 to 5 h','€680'],['500 photos · 5 to 6 h','€840'],['600 photos · 6 to 7 h','€1,000']]},
    {h:'Mini-booth 100% digital',img:'card-minibooth',p:'No paper prints: digital files, QR code if Wi-Fi is available.',rows:[['2 hours','€175'],['3 hours','€225'],['4 hours','€285']]},
-   {h:'Photo prints',p:'Extra prints of your photos.',rows:[['25 photos','€47.50'],['50 photos','€95'],['100 photos','€190']]}
+   {h:'Extra photos on site',p:'Need more photos during your event? Add a pack at any time, same price for every photo booth. If you expect many guests, the next package up works out cheaper.',rows:[['25 photos','€47.50'],['50 photos','€95'],['100 photos','€190']]}
   ]},
  {id:'salle-ia',u:'pv',name:'Salle IA',c:'#7fb2ff',icon:'ia',tag:'AI videos, ads and images',
   title:'The <span>AI</span> room',
@@ -692,7 +692,7 @@ function startGen(cid,rid){if(!genOn)genOn={};
 /* demande de devis */
 (function(){
  const f=document.getElementById('dform'),ps=document.getElementById('dPresta'),fs=document.getElementById('dForfait'),dd=document.getElementById('dDate'),dw=document.getElementById('dWarn'),pr=document.getElementById('dPrint');
- const opts=[];ps.innerHTML='<option value="">Choose…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','').replace('Sites web','Websites').replace('Logiciels','Software').replace('Assistants IA','AI assistants').replace('IA','AI').replace('Photobooth','Photo booth')+'">'+r.cards.filter(c=>c.h!=='Impression de photos').map(c=>{opts.push(c);return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
+ const opts=[];ps.innerHTML='<option value="">Choose…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','').replace('Sites web','Websites').replace('Logiciels','Software').replace('Assistants IA','AI assistants').replace('IA','AI').replace('Photobooth','Photo booth')+'">'+r.cards.filter(c=>c.h!=='Extra photos on site').map(c=>{opts.push(c);return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
  const fill=()=>{const c=opts[ps.value];fs.innerHTML=c?c.rows.map(r=>'<option>'+r[0]+' — '+r[1]+'</option>').join('')+'<option>Other / to be specified</option>':'<option value="">Choose a service first</option>';const booth=ps.selectedOptions[0]&&ps.selectedOptions[0].parentNode.label==='Photobooth';pr.closest('label').style.display=booth?'':'none';if(!booth)pr.checked=false};
  ps.addEventListener('change',fill);fill();
  const t=new Date();dd.min=t.toISOString().slice(0,10);
