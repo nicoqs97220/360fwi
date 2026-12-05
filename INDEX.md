@@ -1,5 +1,5 @@
 # INDEX — Site 360°FWI
-Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub : nicoqs97220/360fwi
+Mis à jour le 05/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub : nicoqs97220/360fwi
 
 ## Fichiers
 - index.html : tout le site (intro logo 3D, choix d'univers, carrousels de portes, 7 salles, tarifs, contact). Les tarifs sont dans la liste ROOMS (chercher « cards: »), les galeries dans EXTRA (chercher « gal: »).
@@ -75,3 +75,8 @@ Mis à jour le 02/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 ## Grille photobooths (03/12/2026, option B validée)
 - Mini-booth 200/350/560/690/820 € · Photobooth noir 230/410/630/780/930 € · Photobooth blanc 260/440/680/840/1 000 € (100·2 h, 200·3 h, 400·4-5 h, 500·5-6 h, 600·6-7 h). Règle : prix par photo dégressif, chaque forfait moins cher que forfait inférieur + tirages (190 €/100).
 - Pack « Photos supplémentaires sur place » (ex « Impression de photos ») : 25/50/100 photos = 47,50/95/190 €, achetable sur place, même prix pour tous les photobooths ; exclu de la liste du formulaire devis (filtre sur le nom de la carte, FR et EN).
+
+## Conditions générales (05/12/2026)
+- `conditions-generales.html` : conditions générales de prestation complètes (même style que mentions-legales.html), dont la clause « Conditions météorologiques et sécurité électrique » (ancre `#meteo`) : pas d'utilisation sous la pluie, abri couvert dédié obligatoire en extérieur, prestation due si aucun abri fourni. Tarif horaire des modifications NON affiché (« au tarif indiqué sur le devis »).
+- Pied de page FR et EN : ligne « Matériel électrique : pas d'utilisation sous la pluie… » + lien dans « Bon à savoir » et dans `.legal`. Ajoutée au sitemap.
+- Attention : `outils/en_build.py` n'est plus synchronisé avec en/index.html (modifications faites à la main depuis) — ne pas le relancer sans vérifier le résultat ; modifier en/index.html directement.
