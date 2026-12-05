@@ -81,3 +81,10 @@ Mis à jour le 05/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Pied de page FR et EN : ligne « Matériel électrique : pas d'utilisation sous la pluie… » + lien dans « Bon à savoir » et dans `.legal`. Ajoutée au sitemap.
 - Attention : `outils/en_build.py` n'est plus synchronisé avec en/index.html (modifications faites à la main depuis) — ne pas le relancer sans vérifier le résultat ; modifier en/index.html directement.
 - (05/12/2026) « Bon à savoir » du pied de page (FR et EN) = résumé point par point des conditions générales (réservation, annulation, solde, vidéos IA, sur place, pluie, prolongation, matériel, déplacement, image) + lien. Salle IA : livraison des fichiers de travail/prompts « selon le devis » (comme les conditions générales), lien vers les conditions générales.
+
+## Conditions générales — version du 5 décembre 2026 (texte de Nicolas)
+- `conditions-generales.html` = SA version (bloc identité EI, acompte, report, barème d'annulation 25 % / 50 % du total dans les deux sens, force majeure art. 1218, publications avec accord écrit des personnes reconnaissables sur réseaux sociaux ET site, médiation de la consommation sans nom de médiateur, rétractation 14 jours + formulaire en annexe `#formulaire`, météo `#meteo`). Tarif horaire NON affiché : « au tarif indiqué au devis » (45 €/h seulement sur ses devis).
+- PDF téléchargeable : `docs/360FWI-Conditions-generales.pdf` (rendu Playwright de la page, CSS d'impression claire, bouton `.dl` masqué). Le régénérer après toute modification de la page.
+- « Bon à savoir » du pied de page FR/EN réécrit sur cette version (report, barème, annulation par 360°FWI, rétractation IA, images avec accord, médiation). Salle IA (`terms`) : modifications après estimation et accord écrit + ligne rétractation 14 jours.
+- Catalogue `docs/360FWI-Catalogue-des-prestations.pdf` page 6 : paragraphes ANNULATION et PROTECTION DU MATÉRIEL remplacés (ancien texte supprimé du contenu, nouveau texte Helvetica 8,15 pt posé par-dessus). Pas de source du catalogue dans le dépôt.
+- Médiateur : Nicolas n'en a pas désigné ; ne citer aucun nom tant qu'il n'a pas adhéré.
