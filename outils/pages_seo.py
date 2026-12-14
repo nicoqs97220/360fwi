@@ -16,7 +16,7 @@ def esc(t):
 PAGES = [
  dict(slug='location-photobooth-martinique', room='salle-photobooth',
   title='Location photobooth en Martinique · miroir et Mini-booth dès 175 € | 360FWI',
-  desc="Location de photobooth en Martinique avec 360FWI : photobooth miroir noir ou blanc, Mini-booth, impression photo instantanée ou 100 % numérique. Mariage, anniversaire, entreprise. Prix affichés, devis gratuit.",
+  desc="Location de photobooth en Martinique : miroir noir ou blanc, Mini-booth, impression photo instantanée. Mariage, anniversaire, entreprise. Dès 175 €.",
   h1='Location de photobooth en Martinique',
   lead="360FWI loue des photobooths pour vos événements en Martinique, en Guadeloupe et à Saint-Martin : photobooth miroir noir, photobooth miroir blanc en arche lumineuse et Mini-booth. Écran tactile, animations personnalisées, cadre à vos couleurs, impression instantanée sur place ou photos envoyées directement sur les téléphones de vos invités.",
   service='Location de photobooth', wa="Bonjour 360FWI, je souhaite un devis pour la location d'un photobooth.",
@@ -47,7 +47,7 @@ PAGES = [
   ]),
  dict(slug='videobooth-360-martinique', room='salle-360',
   title='Videobooth 360 en Martinique · plateforme vidéo 360 dès 200 € | 360FWI',
-  desc="Location de videobooth 360 en Martinique avec 360FWI : plateformes Big360 (jusqu'à 6 personnes) et Little360, vidéos au ralenti partagées par QR code. Mariage, anniversaire, entreprise, festival. Dès 200 €.",
+  desc="Location de videobooth 360 en Martinique : Big360 et Little360, vidéos au ralenti partagées par QR code. Mariage, anniversaire, entreprise. Dès 200 €.",
   h1='Location de videobooth 360 en Martinique',
   lead="Vos invités montent sur la plateforme, le bras motorisé tourne autour d'eux et filme au ralenti : en quelques secondes, leur vidéo 360 est prête, avec musique et habillage, à partager par QR code. 360FWI installe et anime ses plateformes vidéo 360 (videobooth, photobooth 360, 360 booth) en Martinique, en Guadeloupe et à Saint-Martin. Livraison, installation et animation incluses.",
   service='Location de videobooth 360', wa="Bonjour 360FWI, je souhaite un devis pour la location d'un videobooth 360.",
@@ -73,7 +73,7 @@ PAGES = [
   ]),
  dict(slug='video-ia-martinique', room='salle-ia',
   title='Vidéo IA en Martinique · publicités, clips et images IA dès 90 €/min | 360FWI',
-  desc="Création de vidéos IA en Martinique avec 360FWI : publicités, clips, personnages et images IA pour les entreprises et les marques, avec un vrai regard de vidéaste. Plusieurs créations au-delà de 100 000 vues. Dès 90 € la minute.",
+  desc="Vidéos IA en Martinique : publicités, clips, personnages et images IA pour entreprises et marques, par un vidéaste. Plus de 100 000 vues. Dès 90 €/min.",
   h1='Création de vidéos IA en Martinique',
   lead="Publicités, films courts, personnages, clips, images : 360FWI imagine et produit vos vidéos IA en Martinique, avec un vrai regard de vidéaste. Écriture, génération, montage, son et finitions sont faits par notre studio. Plusieurs de nos créations ont dépassé les 100 000 vues. Nous travaillons pour les entreprises et les marques en Martinique, en Guadeloupe et partout dans le monde.",
   service='Création de vidéos IA', wa="Bonjour 360FWI, je souhaite un devis pour une vidéo IA.",
@@ -94,7 +94,7 @@ PAGES = [
   ]),
  dict(slug='creation-site-web-martinique', room='salle-web',
   title='Création de site web en Martinique dès 490 € · site vitrine, réservations | 360FWI',
-  desc="Création de sites internet en Martinique avec 360FWI : page unique dès 490 €, site vitrine dès 990 €, site premium, catalogue ou réservations. Rapide sur téléphone, référencé sur Google, sans abonnement de plateforme, à votre nom.",
+  desc="Création de site internet en Martinique : page unique dès 490 €, site vitrine dès 990 €, réservations. Rapide sur téléphone, référencé sur Google, à votre nom.",
   h1='Création de sites internet en Martinique',
   lead="360FWI crée des sites internet rapides, beaux sur téléphone et référencés sur Google, sans abonnement de plateforme : vous payez votre site, puis seulement votre nom de domaine. Le site, le domaine et les accès restent à votre nom. Nous travaillons en Martinique et à distance, et nous développons aussi des logiciels sur mesure et des assistants IA pour les entreprises.",
   service='Création de site web', wa="Bonjour 360FWI, je souhaite un devis pour la création d'un site web.",
@@ -150,7 +150,7 @@ def page(p):
             offers.append(o)
     ld = [
      {'@context': 'https://schema.org', '@type': 'Service', 'name': p['service'] + ' en Martinique', 'serviceType': p['service'],
-      'url': url, 'description': p['desc'], 'areaServed': ['Martinique', 'Guadeloupe', 'Saint-Martin'],
+      'url': url, 'description': p['desc'], 'areaServed': 'Martinique',
       'provider': {'@type': 'LocalBusiness', '@id': LB_ID, 'name': '360°FWI', 'alternateName': '360FWI', 'url': SITE, 'telephone': '+596696968984',
                    'image': SITE + 'media/logo-3d.jpg',
                    'address': {'@type': 'PostalAddress', 'streetAddress': "35 Lotissement L'Autre Bord", 'addressLocality': 'La Trinité', 'postalCode': '97220', 'addressRegion': 'Martinique', 'addressCountry': 'MQ'}},
@@ -171,6 +171,7 @@ def page(p):
     w('<meta property="og:title" content="%s">' % esc(p['h1'] + ' · 360FWI'))
     w('<meta property="og:description" content="%s">' % esc(p['desc']))
     w('<meta property="og:image" content="%smedia/%s.jpg">' % (SITE, p['gal'][0][0]))
+    w('<meta name="twitter:card" content="summary_large_image">')
     w('<meta property="og:url" content="%s">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_FR">' % url)
     w('<meta name="theme-color" content="#04060c">')
     for x in ld:
