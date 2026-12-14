@@ -15,14 +15,14 @@ def esc(t):
 
 PAGES = [
  dict(slug='location-photobooth-martinique', room='salle-photobooth',
-  title='Location photobooth en Martinique · miroir et Mini-booth dès 175 € | 360FWI',
-  desc="Location de photobooth en Martinique : miroir noir ou blanc, Mini-booth, impression photo instantanée. Mariage, anniversaire, entreprise. Dès 175 €.",
-  h1='Location de photobooth en Martinique',
-  lead="360FWI loue des photobooths pour vos événements en Martinique, en Guadeloupe et à Saint-Martin : photobooth miroir noir, photobooth miroir blanc en arche lumineuse et Mini-booth. Écran tactile, animations personnalisées, cadre à vos couleurs, impression instantanée sur place ou photos envoyées directement sur les téléphones de vos invités.",
+  title='Location photobooth Martinique (972) · photomaton, borne photo, borne selfie | 360FWI',
+  desc="Location photobooth en Martinique (972) : photomaton miroir, borne photo et borne selfie, impression instantanée. Mariage, anniversaire, entreprise. Dès 175 €.",
+  h1='Location de photobooth et borne photo en Martinique',
+  lead="360FWI loue des photobooths (on dit aussi photomaton, photo booth, borne photo ou borne selfie) pour vos événements en Martinique, en Guadeloupe et à Saint-Martin : photobooth miroir noir, photobooth miroir blanc en arche lumineuse et Mini-booth. Écran tactile, animations personnalisées, cadre à vos couleurs, impression instantanée sur place ou photos envoyées directement sur les téléphones de vos invités.",
   service='Location de photobooth', wa="Bonjour 360FWI, je souhaite un devis pour la location d'un photobooth.",
   blocks=[
    ('Nos photobooths', [
-     ('Photobooth miroir blanc', "Grand miroir lumineux en arche, photos de plain-pied. Le plus demandé pour les mariages."),
+     ('Photobooth miroir blanc', "Grand miroir lumineux en arche (magic mirror), photos de plain-pied. Le plus demandé pour les mariages."),
      ('Photobooth miroir noir', "Miroir interactif rectangulaire sur chevalet, photos de plain-pied, élégant en soirée comme en entreprise."),
      ('Mini-booth', "Boîtier noir compact avec colonne LED, photos imprimées sur place. Idéal pour les anniversaires et les espaces réduits."),
      ('Mini-booth 100 % numérique', "Aucune impression papier : vos invités récupèrent leurs photos par QR code (Wi-Fi nécessaire)."),
@@ -35,21 +35,32 @@ PAGES = [
    ('Mini-booth 100 % numérique', 'Fichiers numériques, QR code si Wi-Fi.', [('2 heures','175 €'),('3 heures','225 €'),('4 heures','285 €')]),
    ('Photos supplémentaires sur place', 'Même prix pour tous les photobooths.', [('25 photos','47,50 €'),('50 photos','95 €'),('100 photos','190 €')]),
   ],
+  kw="photobooth, photo booth, photomaton, borne photo, borne selfie, photobooth miroir, miroir photobooth, magic mirror, location photobooth, location photomaton, location borne photo, photobooth Martinique, photobooth 972, photomaton Martinique, borne photo Martinique, borne selfie Martinique, photobooth mariage, photobooth anniversaire, photobooth baptême, photobooth communion, photobooth entreprise, photobooth séminaire, photobooth gala, photobooth EVJF, photobooth bal de promo, photobooth arbre de Noël, photobooth réveillon, photocall, photobooth pas cher, prix photobooth, tarif photobooth, photobooth Fort-de-France, photobooth Lamentin, photobooth Schoelcher, photobooth Ducos, photobooth Le Robert, photobooth Le François, photobooth Sainte-Anne, photobooth Trois-Îlets, photobooth Le Marin, photobooth Sainte-Luce, photobooth Rivière-Salée, photobooth La Trinité, photobooth Sainte-Marie, 360FWI",
+  events=('Un photobooth pour chaque événement', [
+     ('Photobooth mariage en Martinique', "Le photobooth miroir blanc en arche est le plus demandé pour les mariages : vos invités se prennent en photo de plain-pied et repartent avec leurs photos imprimées, dans un cadre personnalisé à votre événement."),
+     ('Photobooth anniversaire, baptême, communion', "Le Mini-booth, compact, s'installe même dans les espaces réduits. Photos imprimées sur place ou récupérées par QR code avec la formule 100 % numérique."),
+     ("Borne photo pour soirée d'entreprise, séminaire, gala, arbre de Noël", "Le photobooth miroir noir, élégant, avec un cadre à vos couleurs : une animation photo pour vos équipes, vos clients et vos invités."),
+     ('Borne selfie pour EVJF, bal de promo, réveillon, fête de fin d\'année', "Écran tactile et animations guident vos invités : ils se prennent en photo seuls ou en groupe, sans photographe, et récupèrent leurs photos tout de suite."),
+     ('Photomaton pour salon, inauguration, festival', "Sur un stand, un salon ou une inauguration, le photobooth remplace le photocall classique : chaque visiteur repart avec une photo de votre événement."),
+   ]),
+  prices_h2="Tarifs et prix de location d'un photobooth",
+  zone=('Photobooth dans toute la Martinique (972)', "360FWI se déplace avec ses photobooths, photomatons et bornes photo dans les 34 communes de la Martinique : "),
   steps=[('Posez','Écran tactile et animations guident vos invités.'),('Flash','Photo de plain-pied, cadre personnalisé à votre événement.'),('Repartez','Impression instantanée ou envoi direct sur les téléphones.')],
-  gal=[('card-blanc','Photobooth miroir blanc 360FWI en Martinique'),('card-noir','Photobooth miroir noir 360FWI'),('card-minibooth','Mini-booth 360FWI avec impression photo'),('npb-noir-st-valentin','Photobooth noir pour une soirée Saint-Valentin en Martinique'),('npb-miroir-soiree','Photobooth blanc en soirée'),('npb-jardin','Photobooth noir en extérieur')],
+  gal=[('card-blanc','Photobooth miroir blanc 360FWI pour mariage en Martinique'),('card-noir','Photobooth miroir noir 360FWI, borne selfie pour soirée et entreprise'),('card-minibooth','Mini-booth 360FWI, photomaton compact avec impression photo'),('npb-noir-st-valentin','Photobooth noir pour une soirée Saint-Valentin en Martinique'),('npb-miroir-soiree','Photobooth blanc en soirée en Martinique'),('npb-jardin','Photobooth noir en extérieur, borne photo en jardin')],
   faq=[
    ("Combien coûte la location d'un photobooth en Martinique ?", "Chez 360FWI, le Mini-booth 100 % numérique commence à 175 € (2 heures) et les forfaits avec impression commencent à 200 € (Mini-booth, 100 photos, 2 h). Le photobooth miroir blanc va de 260 € (100 photos) à 1 000 € (600 photos). Tous les prix sont affichés ci-dessus."),
+   ("Existe-t-il un photobooth pas cher en Martinique ?", "Oui : le Mini-booth 100 % numérique commence à 175 € pour 2 heures, et le Mini-booth avec photos imprimées à 200 € (100 photos, 2 h)."),
    ("Les photos sont-elles imprimées sur place ?", "Oui, avec les forfaits papier les photos sont imprimées instantanément. Vous pouvez aussi choisir la formule 100 % numérique : les invités récupèrent leurs photos par QR code."),
-   ("Pour quels événements ?", "Mariage, anniversaire, baptême, communion, soirée privée, événement d'entreprise, festival ou événement public."),
+   ("Pour quels événements ?", "Mariage, anniversaire, baptême, communion, EVJF, bal de promo, soirée privée, réveillon, soirée d'entreprise, séminaire, gala, arbre de Noël, salon, inauguration, festival ou événement public."),
    ("Que faut-il prévoir sur place ?", "Une prise électrique et un accès véhicule au plus près. Le matériel est électrique : en extérieur, un abri couvert est obligatoire."),
    ("Comment réserver ma date ?", "Vérifiez la disponibilité dans le calendrier du site, puis envoyez votre demande par WhatsApp ou e-mail. Un acompte de 50 % bloque la date et le créneau."),
    ("Intervenez-vous hors Martinique ?", "Oui, en Guadeloupe et à Saint-Martin. Les frais de déplacement sont indiqués sur le devis."),
   ]),
  dict(slug='videobooth-360-martinique', room='salle-360',
-  title='Videobooth 360 en Martinique · plateforme vidéo 360 dès 200 € | 360FWI',
-  desc="Location de videobooth 360 en Martinique : Big360 et Little360, vidéos au ralenti partagées par QR code. Mariage, anniversaire, entreprise. Dès 200 €.",
+  title='Location videobooth 360 Martinique (972) · plateforme 360, spinner 360, vidéo 360 | 360FWI',
+  desc="Location videobooth 360 en Martinique (972) : plateforme 360 Big360 et Little360, vidéos au ralenti par QR code. Mariage, anniversaire, entreprise. Dès 200 €.",
   h1='Location de videobooth 360 en Martinique',
-  lead="Vos invités montent sur la plateforme, le bras motorisé tourne autour d'eux et filme au ralenti : en quelques secondes, leur vidéo 360 est prête, avec musique et habillage, à partager par QR code. 360FWI installe et anime ses plateformes vidéo 360 (videobooth, photobooth 360, 360 booth) en Martinique, en Guadeloupe et à Saint-Martin. Livraison, installation et animation incluses.",
+  lead="Vos invités montent sur la plateforme, le bras motorisé tourne autour d'eux et filme au ralenti : en quelques secondes, leur vidéo 360 est prête, avec musique et habillage, à partager par QR code. 360FWI installe et anime ses plateformes vidéo 360 (on dit aussi video booth, spinner 360, booth 360, 360 booth ou photobooth 360) en Martinique, en Guadeloupe et à Saint-Martin. Livraison, installation et animation incluses.",
   service='Location de videobooth 360', wa="Bonjour 360FWI, je souhaite un devis pour la location d'un videobooth 360.",
   blocks=[
    ('Nos plateformes 360', [
@@ -61,10 +72,20 @@ PAGES = [
    ('Big360', 'Ø 1,15 m · 5 à 6 personnes.', [('1 h · 30 à 40 vidéos','200 €'),('2 h · 60 à 70 vidéos','350 €'),('3 h · 90 à 120 vidéos','500 €')]),
    ('Little360', 'Ø 80 cm · 2 personnes maximum.', [('1 h · 30 à 40 vidéos','200 €'),('2 h · 60 à 70 vidéos','300 €'),('3 h · 90 à 120 vidéos','450 €')]),
   ],
+  kw="videobooth, video booth, videobooth 360, video booth 360, vidéo 360, plateforme 360, plateforme vidéo 360, spinner 360, booth 360, 360 booth, photobooth 360, slow motion, ralenti, location videobooth, location plateforme 360, location spinner 360, videobooth Martinique, videobooth 972, plateforme 360 Martinique, vidéo 360 Martinique, videobooth mariage, videobooth anniversaire, videobooth baptême, videobooth entreprise, videobooth séminaire, videobooth gala, videobooth EVJF, videobooth bal de promo, videobooth réveillon, videobooth pas cher, prix videobooth 360, tarif videobooth, videobooth Fort-de-France, videobooth Lamentin, videobooth Schoelcher, videobooth Ducos, videobooth Le Robert, videobooth Le François, videobooth Sainte-Anne, videobooth Trois-Îlets, videobooth Le Marin, videobooth La Trinité, 360FWI",
+  events=('Un videobooth 360 pour chaque événement', [
+     ('Videobooth 360 mariage en Martinique', "Vos invités montent à deux ou en groupe sur la Big360 et repartent avec leur vidéo 360 au ralenti, avec musique et habillage, à partager tout de suite."),
+     ('Plateforme 360 anniversaire, baptême, communion', "La Little360 (80 cm) s'installe dans les espaces plus intimes, la Big360 (1,15 m) accueille jusqu'à 5 à 6 personnes."),
+     ("Spinner 360 pour soirée d'entreprise, séminaire, gala, salon", "Une vidéo 360 prête en quelques secondes et partagée par QR code : vos équipes, vos clients et vos invités la publient aussitôt."),
+     ('Vidéo 360 pour EVJF, bal de promo, réveillon, fête de fin d\'année, inauguration', "Rotation à 360° autour du groupe, effet ralenti (slow motion) et vidéo d'environ 15 secondes, prête en quelques secondes."),
+   ]),
+  prices_h2="Tarifs et prix de location d'un videobooth 360",
+  zone=('Videobooth 360 dans toute la Martinique (972)', "360FWI installe et anime ses plateformes 360 et videobooths dans les 34 communes de la Martinique : "),
   steps=[('Montez','Vos invités montent sur la plateforme, seuls ou en groupe.'),('Ça tourne','Le bras motorisé fait le tour à 360° et filme au ralenti.'),('Récupérez','Les vidéos 360 sont prêtes en quelques secondes, avec musique et habillage.'),('Partagez','Un QR code et vos invités les postent tout de suite.')],
-  gal=[('n360-piscine','Plateforme vidéo 360 au bord de la piscine en Martinique'),('raid-alizes-360','Videobooth 360 au Raid des Alizés 2026'),('n360-terrasse','Plateforme 360 en terrasse'),('cap3_01','Videobooth 360 au Bacchafestival, stand Karibea'),('n360-enfant','Anniversaire avec la plateforme 360'),('soiree-360','Plateforme vidéo 360 en soirée')],
+  gal=[('n360-piscine','Plateforme vidéo 360 (spinner 360) au bord de la piscine en Martinique'),('raid-alizes-360','Videobooth 360 au Raid des Alizés 2026'),('n360-terrasse','Plateforme 360 en terrasse en Martinique'),('cap3_01','Videobooth 360 au Bacchafestival, stand Karibea'),('n360-enfant','Videobooth 360 pour un anniversaire en Martinique'),('soiree-360','Video booth 360 en soirée, vidéo au ralenti')],
   faq=[
    ("Combien coûte la location d'un videobooth 360 en Martinique ?", "La Big360 et la Little360 commencent à 200 € l'heure (30 à 40 vidéos). Comptez 350 € pour 2 heures et 500 € pour 3 heures avec la Big360, 300 € et 450 € avec la Little360."),
+   ("Existe-t-il un videobooth 360 pas cher en Martinique ?", "La Big360 et la Little360 commencent à 200 € pour 1 heure (30 à 40 vidéos), livraison, installation et animation incluses."),
    ("Combien de personnes peuvent monter sur la plateforme ?", "Jusqu'à 5 à 6 personnes sur la Big360 (1,15 m de diamètre), 2 personnes sur la Little360 (80 cm)."),
    ("Comment les invités récupèrent-ils leur vidéo ?", "La vidéo d'environ 15 secondes est prête en quelques secondes, au ralenti, avec musique et habillage, et se récupère par QR code."),
    ("L'animation est-elle incluse ?", "Oui : livraison, installation et animation sont incluses."),
@@ -137,6 +158,13 @@ footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--mut);font-
 
 LB_ID = SITE + '#entreprise'
 
+COMMUNES = ["Fort-de-France", "Le Lamentin", "Schœlcher", "Saint-Joseph", "Le Robert", "Le François", "Ducos",
+ "Rivière-Salée", "Sainte-Luce", "Le Marin", "Sainte-Anne", "Le Vauclin", "Rivière-Pilote", "Saint-Esprit",
+ "Les Trois-Îlets", "Les Anses-d'Arlet", "Le Diamant", "La Trinité", "Sainte-Marie", "Le Marigot", "Le Lorrain",
+ "Basse-Pointe", "Macouba", "Grand'Rivière", "L'Ajoupa-Bouillon", "Le Gros-Morne", "Le Morne-Rouge", "Saint-Pierre",
+ "Le Prêcheur", "Le Carbet", "Bellefontaine", "Case-Pilote", "Le Morne-Vert", "Fonds-Saint-Denis"]
+assert len(COMMUNES) == 34 and len(set(COMMUNES)) == 34
+
 def page(p):
     url = SITE + p['slug'] + '/'
     wa = 'https://wa.me/' + WA + '?text=' + __import__('urllib.parse').parse.quote(p['wa'])
@@ -166,6 +194,8 @@ def page(p):
     w('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">')
     w('<title>%s</title>' % esc(p['title']))
     w('<meta name="description" content="%s">' % esc(p['desc']))
+    if p.get('kw'):
+        w('<meta name="keywords" content="%s">' % esc(p['kw']))
     w('<link rel="canonical" href="%s">' % url)
     w('<link rel="icon" href="../favicon.png">')
     w('<meta property="og:title" content="%s">' % esc(p['h1'] + ' · 360FWI'))
@@ -190,7 +220,13 @@ def page(p):
         for h, t in items:
             w('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(h), esc(t)))
         w('</div>')
-    w('<h2>Tarifs %s</h2>\n<div class="grid">' % esc(p['service'].lower().replace('création', 'création').replace('location', 'location')))
+    if p.get('events'):
+        et, items = p['events']
+        w('<h2>%s</h2>\n<div class="grid">' % esc(et))
+        for h, t in items:
+            w('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(h), esc(t)))
+        w('</div>')
+    w('<h2>%s</h2>\n<div class="grid">' % esc(p.get('prices_h2') or 'Tarifs ' + p['service'].lower()))
     for name, d, rows in p['prices']:
         w('<div class="card"><h3>%s</h3><p>%s</p><table>' % (esc(name), esc(d)))
         for lab, price in rows:
@@ -205,6 +241,9 @@ def page(p):
     for src, alt in p['gal']:
         w('<figure><img src="../media/%s.jpg" alt="%s" loading="lazy" width="480" height="600"><figcaption>%s</figcaption></figure>' % (src, esc(alt), esc(alt)))
     w('</div>')
+    if p.get('zone'):
+        zt, zp = p['zone']
+        w('<h2>%s</h2>\n<p>%s%s. Nous sommes basés à La Trinité.</p>' % (esc(zt), esc(zp), esc(', '.join(COMMUNES))))
     w('<h2>Questions fréquentes</h2>')
     for q, a in p['faq']:
         w('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)))
