@@ -88,3 +88,9 @@ Mis à jour le 05/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - « Bon à savoir » du pied de page FR/EN réécrit sur cette version (report, barème, annulation par 360°FWI, rétractation IA, images avec accord, médiation). Salle IA (`terms`) : modifications après estimation et accord écrit + ligne rétractation 14 jours.
 - Catalogue `docs/360FWI-Catalogue-des-prestations.pdf` page 6 : paragraphes ANNULATION et PROTECTION DU MATÉRIEL remplacés (ancien texte supprimé du contenu, nouveau texte Helvetica 8,15 pt posé par-dessus). Pas de source du catalogue dans le dépôt.
 - Médiateur : Nicolas n'en a pas désigné ; ne citer aucun nom tant qu'il n'a pas adhéré.
+
+## Référencement, correctif du 14/12/2026
+- Cause trouvée : l'ancien site Wix était sur www.360fwi.com. Forfait Premium Wix expiré le 15/12/2025 → 360fwi.com affichait une erreur Wix (404) → Google a retiré toutes ses pages.
+- 360fwi.com (domaine Wix, payé jusqu'au 12/11/2027) pointe désormais vers GitHub (A 185.199.108-111.153, www CNAME nicoqs97220.github.io) ; dépôt nicoqs97220/360fwi-ancienne-adresse : chaque ancienne page (book-online, service-page/…) renvoie vers 360fwi972.com. Pour revenir à Wix : A 185.230.63.171/.186/.107 + www CNAME cdn3.wixdns.net.
+- Code : titre « 360FWI · Location photobooth et videobooth 360 en Martinique », adresse La Trinité + noms alternatifs (360FWI, 360 FWI, 360fwi972, 360fwi.com) dans les données structurées FR/EN.
+- Fiche Google « 360FWI, 35 lot l'autre bord » : existe, « Non validé » (business.google.com) → invisible sur Maps tant que Nicolas ne l'a pas validée.
