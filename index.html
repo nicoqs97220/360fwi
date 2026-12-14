@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>360FWI · Location photobooth et videobooth 360 en Martinique · vidéo IA, sites web</title>
-<meta name="description" content="360°FWI : animation événementielle en Martinique, Guadeloupe et Saint-Martin (videobooth et plateforme vidéo 360 Big360 et Little360, photobooth miroir, Mini-booth), photo et vidéo, vidéos et images IA, création de sites web, logiciels sur mesure et assistants IA pour les entreprises et les collectivités. Devis en ligne, WhatsApp +596 696 96 89 84.">
+<meta name="description" content="Location de photobooth et de videobooth 360 en Martinique avec 360FWI : photobooth miroir noir ou blanc, Mini-booth, plateformes vidéo 360 Big360 et Little360 pour mariages, anniversaires et soirées d'entreprise. Aussi photo, vidéo, vidéos IA et sites web. Devis en ligne, WhatsApp +596 696 96 89 84.">
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="360FWI · Photobooth et videobooth 360 en Martinique">
-<meta property="og:description" content="Vidéos 360, photobooths, photo et vidéo, créations IA, sites web, logiciels et assistants IA sur mesure.">
+<meta property="og:description" content="Location de photobooth et de videobooth 360 en Martinique, photo, vidéo, créations IA et sites web sur mesure.">
 <meta property="og:image" content="https://360fwi972.com/media/logo-3d.jpg">
 <meta property="og:url" content="https://360fwi972.com/">
 <meta property="og:type" content="website">
@@ -294,7 +294,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
 
 <header class="top">
   <a class="logo" href="#studio" aria-label="360°FWI, retour au studio">
-    <img src="media/logo.png" alt="" width="54" height="40" style="object-fit:contain"><span>360°<i>FWI</i></span>
+    <img src="media/logo.png" alt="Logo 360FWI" width="54" height="40" style="object-fit:contain"><span>360°<i>FWI</i></span>
   </a>
   <div class="tact"><a class="lang" href="en/" hreflang="en" aria-label="English version"><b>FR</b><span>EN</span></a><a class="btn ghost tel" href="tel:+596696968984">📞 +596 696 96 89 84</a><a class="btn wa" id="topWa" href="#">WhatsApp</a></div>
 </header>
@@ -304,7 +304,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
 <section class="view" id="studio" aria-label="Le studio">
   <div class="hall">
     <div class="hero">
-      <h1 id="heroT">Vidéos 360, photobooths, photo, vidéo et <em>intelligence artificielle</em></h1>
+      <h1 id="heroT">Photobooth et videobooth 360 en Martinique, photo, vidéo et <em>créations IA</em></h1>
       <p id="heroP">Animations pour vos événements, productions vidéo et créations IA pour vos marques. Entrez dans le studio : chaque porte ouvre une salle avec ses exemples et ses formules.</p>
       <div class="univ" role="tablist" aria-label="Choisissez votre univers"><div class="uthumb" aria-hidden="true"></div>
         <button class="uv" role="tab" data-u="pv"><b>← Photo &amp; Vidéo</b><span>Événementiel 360, photobooths, production, créations et pubs IA</span><i>Entrer →</i></button>
@@ -510,7 +510,7 @@ const EXTRA={
  'salle-production':{steps:[],gal:[{src:'media/nprod-saga-pub.mp4',cap:'Pub SAGA Caraïbes'},{src:'media/boudiniere-1.mp4',cap:'La Boudinière · montage'},{src:'media/boudiniere-2.mp4',cap:'La Boudinière · montage'},{src:'media/cap1_05.mp4',cap:'Mariage'},{src:'media/cap1_06.mp4',cap:'Mariage'},{src:'media/cap2_11.mp4',cap:'Mariage'},{src:'media/cap2_12.mp4',cap:'Mariage'},{src:'media/cap2_15.mp4',cap:'Immobilier'},{src:'media/cap2_16.mp4',cap:'Immobilier'},{src:'media/cap2_17.mp4',cap:'Immobilier'}]}
 };
 const isVid=s=>/\.(mp4|webm|mov)$/i.test(s);
-const realHTML=r=>{const x=EXTRA[r.id].real;return x&&x.length?`<h3 style="font-size:20px;margin-bottom:14px">Nos réalisations</h3><div class="real">${x.map(m=>`<figure><img src="${m.src}" alt="" loading="lazy"><figcaption>${m.cap}</figcaption></figure>`).join('')}</div>`:''};
+const realHTML=r=>{const x=EXTRA[r.id].real;return x&&x.length?`<h3 style="font-size:20px;margin-bottom:14px">Nos réalisations</h3><div class="real">${x.map(m=>`<figure><img src="${m.src}" alt="${m.cap.replace(/<[^>]+>/g,'')}" loading="lazy"><figcaption>${m.cap}</figcaption></figure>`).join('')}</div>`:''};
 const galHTML=(r)=>{const g=EXTRA[r.id].gal;if(!g.length&&r.u==='dig')return realHTML(r);const items=g.length?g.map(m=>`<figure class="slide">${isVid(m.src)?`<video data-src="${m.src}" poster="${m.src.replace('.mp4','.jpg')}" muted loop playsinline preload="none"></video>`:`<img src="${m.src}" alt="${m.cap||''}" loading="lazy">`}${m.cap?`<figcaption>${m.cap}</figcaption>`:''}</figure>`).join('')
  :[1,2,3,4].map(i=>`<div class="slide ph">Exemple ${i}<br>vidéo à venir</div>`).join('');
  return `<div class="gal"><h3>En images</h3><div class="track" id="t-${r.id}">${items}</div><div class="gnav"><button data-t="t-${r.id}" data-d="-1" aria-label="Précédent">←</button><button data-t="t-${r.id}" data-d="1" aria-label="Suivant">→</button></div></div>`};
@@ -587,7 +587,7 @@ doors.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventD
 document.getElementById('prev').addEventListener('click',()=>{target=Math.round(ang/step)*step+step});
 document.getElementById('next').addEventListener('click',()=>{target=Math.round(ang/step)*step-step});
 /* univers : Photo & Vidéo / Digital & Logiciels */
-const HERO={pv:['Vidéos 360, photobooths, photo, vidéo et <em>créations IA</em>','Animations pour vos événements, productions vidéo et créations IA pour vos marques. Entrez dans le studio : chaque porte ouvre une salle avec ses exemples et ses formules.'],
+const HERO={pv:['Photobooth et videobooth 360 en Martinique, photo, vidéo et <em>créations IA</em>','Animations pour vos événements, productions vidéo et créations IA pour vos marques. Entrez dans le studio : chaque porte ouvre une salle avec ses exemples et ses formules.'],
  dig:['Sites web, logiciels et <em>assistants IA</em> sur mesure','Des outils numériques conçus avec l\'intelligence artificielle pour les entreprises, les indépendants et les collectivités. Entrez par une porte : chaque salle présente nos offres et nos réalisations.']};
 function setUniv(u,scroll,keepDoors){UNIV=u;try{sessionStorage.setItem('fwiU',u)}catch(e){}
  syncThumb(u);
