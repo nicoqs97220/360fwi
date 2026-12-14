@@ -222,7 +222,7 @@ def page(p):
      {'@context': 'https://schema.org', '@type': 'Service', 'name': p['service'] + ' en Martinique', 'serviceType': p['service'],
       'url': url, 'description': p['desc'], 'areaServed': 'Martinique',
       'provider': {'@type': 'LocalBusiness', '@id': LB_ID, 'name': '360°FWI', 'alternateName': '360FWI', 'url': SITE, 'telephone': '+596696968984',
-                   'image': SITE + 'media/logo-3d.jpg',
+                   'image': SITE + 'media/logo-3d.jpg', 'hasMap': 'https://maps.google.com/?cid=6111253638275818165',
                    'address': {'@type': 'PostalAddress', 'streetAddress': "35 Lotissement L'Autre Bord", 'addressLocality': 'La Trinité', 'postalCode': '97220', 'addressRegion': 'Martinique', 'addressCountry': 'MQ'}},
       'offers': offers},
      {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
