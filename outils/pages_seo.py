@@ -14,7 +14,7 @@ def esc(t):
     return html.escape(t, quote=True)
 
 PAGES = [
- dict(slug='location-photobooth-martinique', room='salle-photobooth',
+ dict(slug='location-photobooth-martinique', menu='Photobooth', room='salle-photobooth',
   title='Location photobooth Martinique (972) · photomaton, borne photo, borne selfie | 360FWI',
   desc="Location photobooth en Martinique (972) : photomaton miroir, borne photo et borne selfie, impression instantanée. Mariage, anniversaire, entreprise. Dès 175 €.",
   h1='Location de photobooth et borne photo en Martinique',
@@ -43,10 +43,22 @@ PAGES = [
      ('Borne selfie pour EVJF, bal de promo, réveillon, fête de fin d\'année', "Écran tactile et animations guident vos invités : ils se prennent en photo seuls ou en groupe, sans photographe, et récupèrent leurs photos tout de suite."),
      ('Photomaton pour salon, inauguration, festival', "Sur un stand, un salon ou une inauguration, le photobooth remplace le photocall classique : chaque visiteur repart avec une photo de votre événement."),
    ]),
+  guide=[
+   ('Quel photobooth choisir ?', [
+     "Le Mini-booth est un photobooth compact, mobile et peu encombrant : il s'installe même à l'étage, par escalier ou ascenseur. Seul ou en groupe, de la prise de vue à l'impression, moins de 3 minutes suffisent.",
+     "Le photobooth miroir noir est le compromis entre compacité et présence visuelle : un véritable miroir au design noir moderne, pour les photos individuelles ou de groupe, avec impression sur place.",
+     "Le photobooth miroir blanc est un grand miroir de plain-pied d'environ 1,60 m, au design classe et raffiné. Il s'installe uniquement en rez-de-chaussée ou avec un accès de plain-pied.",
+     "La formule 100 % numérique existe uniquement avec le Mini-booth noir : aucune impression papier, les photos sont remises en fichiers numériques. Le lien d'accès est transmis à la fin de la prestation, et si une connexion Wi-Fi est disponible, chaque invité récupère sa photo par QR code."]),
+   ('Combien de photos prévoir ?', [
+     "Les forfaits avec impression vont de 100 photos (2 heures) à 600 photos (6 à 7 heures). Besoin de plus pendant la fête ? Ajoutez un pack de 25, 50 ou 100 photos à tout moment, au même prix pour tous les photobooths : 47,50 €, 95 € ou 190 €.",
+     "Astuce : si vous attendez beaucoup d'invités, le forfait supérieur revient moins cher que l'ajout de packs."]),
+  ],
+  videos=[('npb-noir-st-valentin','Photobooth noir pour une soirée Saint-Valentin'),('npb-noir-invites','Photobooth noir : les invités posent'),('npb-noir-soiree','Photobooth noir en soirée'),('npb-blanc-minibooth','Photobooth blanc'),('npb-miroir-soiree','Photobooth miroir blanc en soirée'),('npb-jardin','Photobooth noir en extérieur')],
+  videos_h2='Vidéos de nos photobooths en Martinique',
   prices_h2="Tarifs et prix de location d'un photobooth",
   zone=('Photobooth dans toute la Martinique (972)', "360FWI se déplace avec ses photobooths, photomatons et bornes photo dans les 34 communes de la Martinique : "),
   steps=[('Posez','Écran tactile et animations guident vos invités.'),('Flash','Photo de plain-pied, cadre personnalisé à votre événement.'),('Repartez','Impression instantanée ou envoi direct sur les téléphones.')],
-  gal=[('card-blanc','Photobooth miroir blanc 360FWI pour mariage en Martinique'),('card-noir','Photobooth miroir noir 360FWI, borne selfie pour soirée et entreprise'),('card-minibooth','Mini-booth 360FWI, photomaton compact avec impression photo'),('npb-noir-st-valentin','Photobooth noir pour une soirée Saint-Valentin en Martinique'),('npb-miroir-soiree','Photobooth blanc en soirée en Martinique'),('npb-jardin','Photobooth noir en extérieur, borne photo en jardin')],
+  gal=[('card-blanc','Photobooth miroir blanc 360FWI pour mariage en Martinique'),('card-noir','Photobooth miroir noir 360FWI, borne selfie pour soirée et entreprise'),('card-minibooth','Mini-booth 360FWI, photomaton compact avec impression photo'),('npb-noir-st-valentin','Photobooth noir pour une soirée Saint-Valentin en Martinique'),('npb-miroir-soiree','Photobooth blanc en soirée en Martinique'),('npb-jardin','Photobooth noir en extérieur, borne photo en jardin'),('npb-noir-invites','Invités devant le photobooth miroir noir en Martinique'),('npb-noir-soiree','Borne photo miroir noir pendant une soirée'),('npb-blanc-minibooth','Photobooth blanc et Mini-booth 360FWI')],
   faq=[
    ("Combien coûte la location d'un photobooth en Martinique ?", "Chez 360FWI, le Mini-booth 100 % numérique commence à 175 € (2 heures) et les forfaits avec impression commencent à 200 € (Mini-booth, 100 photos, 2 h). Le photobooth miroir blanc va de 260 € (100 photos) à 1 000 € (600 photos). Tous les prix sont affichés ci-dessus."),
    ("Existe-t-il un photobooth pas cher en Martinique ?", "Oui : le Mini-booth 100 % numérique commence à 175 € pour 2 heures, et le Mini-booth avec photos imprimées à 200 € (100 photos, 2 h)."),
@@ -56,7 +68,7 @@ PAGES = [
    ("Comment réserver ma date ?", "Vérifiez la disponibilité dans le calendrier du site, puis envoyez votre demande par WhatsApp ou e-mail. Un acompte de 50 % bloque la date et le créneau."),
    ("Intervenez-vous hors Martinique ?", "Oui, en Guadeloupe et à Saint-Martin. Les frais de déplacement sont indiqués sur le devis."),
   ]),
- dict(slug='videobooth-360-martinique', room='salle-360',
+ dict(slug='videobooth-360-martinique', menu='Videobooth 360', room='salle-360',
   title='Location videobooth 360 Martinique (972) · plateforme 360, spinner 360, vidéo 360 | 360FWI',
   desc="Location videobooth 360 en Martinique (972) : plateforme 360 Big360 et Little360, vidéos au ralenti par QR code. Mariage, anniversaire, entreprise. Dès 200 €.",
   h1='Location de videobooth 360 en Martinique',
@@ -79,10 +91,26 @@ PAGES = [
      ("Spinner 360 pour soirée d'entreprise, séminaire, gala, salon", "Une vidéo 360 prête en quelques secondes et partagée par QR code : vos équipes, vos clients et vos invités la publient aussitôt."),
      ('Vidéo 360 pour EVJF, bal de promo, réveillon, fête de fin d\'année, inauguration', "Rotation à 360° autour du groupe, effet ralenti (slow motion) et vidéo d'environ 15 secondes, prête en quelques secondes."),
    ]),
+  guide=[
+   ('Big360 ou Little360 : laquelle choisir ?', [
+     "La Big360 est une plateforme de 1,15 m de diamètre pour 5 à 6 personnes : idéale pour les groupes, les mariages et les grandes soirées.",
+     "La Little360, de 80 cm de diamètre, accueille 2 personnes maximum. Même principe dans un format plus compact, pour les espaces plus intimes.",
+     "Sur les deux plateformes, un bras motorisé équipé d'une caméra tourne autour de vos invités. Chaque vidéo dure environ 15 secondes."]),
+   ('Galerie web et QR code', [
+     "Le montage est automatique et prend quelques minutes : ralenti, musique et habillage. Toutes les vidéos de l'événement sont réunies dans une galerie web dédiée, et chaque invité récupère la sienne par QR code pour la partager aussitôt sur ses réseaux."]),
+   ('Combien de vidéos prévoir ?', [
+     "Comptez environ 30 à 40 vidéos par heure : 60 à 70 vidéos en 2 heures, 90 à 120 vidéos en 3 heures."]),
+  ],
+  refs=('Ils nous ont fait confiance en Martinique', [
+     ('Raid des Alizés 2026', "Plateforme vidéo 360 installée pour le Raid des Alizés 2026."),
+     ('Bacchafestival · stand Karibea', "Videobooth 360 sur le stand Karibea au Bacchafestival."),
+   ]),
+  videos=[('n360-octobre','Vidéo 360 au ralenti'),('n360-terrasse','Plateforme 360 en terrasse'),('n360-jardin','Plateforme 360 en extérieur'),('n360-enfant','Anniversaire avec la plateforme 360'),('n360-exterieur','Plateforme 360 en plein air'),('n360-scene','Plateforme 360 en soirée'),('n360-rose','Installation 360 en salle'),('raid-alizes-360','Raid des Alizés 2026'),('soiree-360','Videobooth 360 en soirée'),('cap3_01','Bacchafestival, stand Karibea'),('cap3_04','Videobooth 360 au Bacchafestival'),('cap3_05','Plateforme 360 au Bacchafestival')],
+  videos_h2='Vidéos de nos videobooths 360 en Martinique',
   prices_h2="Tarifs et prix de location d'un videobooth 360",
   zone=('Videobooth 360 dans toute la Martinique (972)', "360FWI installe et anime ses plateformes 360 et videobooths dans les 34 communes de la Martinique : "),
   steps=[('Montez','Vos invités montent sur la plateforme, seuls ou en groupe.'),('Ça tourne','Le bras motorisé fait le tour à 360° et filme au ralenti.'),('Récupérez','Les vidéos 360 sont prêtes en quelques secondes, avec musique et habillage.'),('Partagez','Un QR code et vos invités les postent tout de suite.')],
-  gal=[('n360-piscine','Plateforme vidéo 360 (spinner 360) au bord de la piscine en Martinique'),('raid-alizes-360','Videobooth 360 au Raid des Alizés 2026'),('n360-terrasse','Plateforme 360 en terrasse en Martinique'),('cap3_01','Videobooth 360 au Bacchafestival, stand Karibea'),('n360-enfant','Videobooth 360 pour un anniversaire en Martinique'),('soiree-360','Video booth 360 en soirée, vidéo au ralenti')],
+  gal=[('n360-piscine','Plateforme vidéo 360 (spinner 360) au bord de la piscine en Martinique'),('raid-alizes-360','Videobooth 360 au Raid des Alizés 2026'),('n360-terrasse','Plateforme 360 en terrasse en Martinique'),('cap3_01','Videobooth 360 au Bacchafestival, stand Karibea'),('n360-enfant','Videobooth 360 pour un anniversaire en Martinique'),('soiree-360','Video booth 360 en soirée, vidéo au ralenti'),('card-big360','Big360, plateforme vidéo 360 pour 5 à 6 personnes'),('card-little360','Little360, plateforme 360 pour 2 personnes'),('n360-octobre','Vidéo 360 au ralenti en Martinique'),('n360-jardin','Plateforme 360 en extérieur dans un jardin'),('n360-scene','Spinner 360 sur scène en soirée'),('cap3_04','Videobooth 360 au Bacchafestival')],
   faq=[
    ("Combien coûte la location d'un videobooth 360 en Martinique ?", "La Big360 et la Little360 commencent à 200 € l'heure (30 à 40 vidéos). Comptez 350 € pour 2 heures et 500 € pour 3 heures avec la Big360, 300 € et 450 € avec la Little360."),
    ("Existe-t-il un videobooth 360 pas cher en Martinique ?", "La Big360 et la Little360 commencent à 200 € pour 1 heure (30 à 40 vidéos), livraison, installation et animation incluses."),
@@ -92,7 +120,7 @@ PAGES = [
    ("Que faut-il prévoir sur place ?", "Une prise électrique et un accès véhicule au plus près (environ 200 kg de matériel). En extérieur, un abri couvert est obligatoire."),
    ("Intervenez-vous en Guadeloupe et à Saint-Martin ?", "Oui. Les frais de déplacement hors Martinique sont indiqués sur le devis."),
   ]),
- dict(slug='video-ia-martinique', room='salle-ia',
+ dict(slug='video-ia-martinique', menu='Vidéo IA', room='salle-ia',
   title='Vidéo IA en Martinique · publicités, clips et images IA dès 90 €/min | 360FWI',
   desc="Vidéos IA en Martinique : publicités, clips, personnages et images IA pour entreprises et marques, par un vidéaste. Plus de 100 000 vues. Dès 90 €/min.",
   h1='Création de vidéos IA en Martinique',
@@ -113,7 +141,7 @@ PAGES = [
    ("Comment se passe le paiement ?", "Acompte de 50 % à la signature du devis, solde à la livraison."),
    ("Travaillez-vous à distance ?", "Oui : la production IA se fait partout dans le monde, en Martinique, en Guadeloupe et ailleurs."),
   ]),
- dict(slug='creation-site-web-martinique', room='salle-web',
+ dict(slug='creation-site-web-martinique', menu='Sites web', room='salle-web',
   title='Création de site web en Martinique dès 490 € · site vitrine, réservations | 360FWI',
   desc="Création de site internet en Martinique : page unique dès 490 €, site vitrine dès 990 €, réservations. Rapide sur téléphone, référencé sur Google, à votre nom.",
   h1='Création de sites internet en Martinique',
@@ -138,11 +166,16 @@ PAGES = [
   ]),
 ]
 
-CSS = """:root{color-scheme:dark;--bg:#04060c;--bg2:#0a1020;--ink:#f4f6fb;--mut:#9aa6c4;--blue:#2a74d6;--yel:#f6d000;--line:rgba(120,160,255,.18)}
+CSS = """@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#04060c;--bg2:#0a1020;--ink:#f4f6fb;--mut:#9aa6c4;--blue:#2a74d6;--yel:#f6d000;--line:rgba(120,160,255,.18)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:var(--yel)}img,video{max-width:100%;display:block}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(4,6,12,.92);backdrop-filter:blur(8px);z-index:5}
-header a.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 18px Unbounded,sans-serif}header img{width:38px;height:38px}
+header a.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 18px Unbounded,sans-serif}header img{width:auto;height:38px}
+nav.menu{display:flex;flex-wrap:wrap;gap:0 18px;padding:2px 20px;border-bottom:1px solid var(--line);max-width:1100px;margin:0 auto}nav.menu a{color:var(--ink);text-decoration:none;padding:12px 2px;font-weight:600;font-size:15px}nav.menu a[aria-current]{color:var(--yel)}
+.sur{margin:44px 0 0;color:var(--yel);font:700 15px Unbounded,sans-serif;letter-spacing:.02em}h2.ev{margin-top:18px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.vids figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}.vids video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000}.vids figcaption{padding:8px 12px;font-size:14px;color:var(--mut)}
 .hb{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--yel);color:#0a0a0a;font-weight:700;text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.wa{background:#25d366;color:#04140a}
 main{max-width:1100px;margin:0 auto;padding:28px 20px 40px}nav.fil{font-size:14px;color:var(--mut)}nav.fil a{color:var(--mut)}
 h1{font:700 clamp(28px,5vw,46px)/1.15 Unbounded,sans-serif;margin:14px 0 16px}h2{font:700 clamp(21px,3vw,28px)/1.25 Unbounded,sans-serif;margin:44px 0 16px}h3{margin:0 0 6px;font-size:18px}
@@ -153,10 +186,19 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:7px 0;borde
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.gal figure{margin:0;background:var(--bg2);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}.gal figcaption{padding:8px 12px;font-size:14px;color:var(--mut)}
 details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:#dfe5f5;margin:10px 0 0}
 .autres{display:flex;gap:10px;flex-wrap:wrap}.autres a{padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
-footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--mut);font-size:14px;text-align:center}footer a{color:var(--mut)}
-@media(max-width:640px){header{padding:10px 14px}header .btn.ghost{display:none}header .btn{padding:8px 14px}header a.logo{font-size:16px}header img{width:32px;height:32px}}"""
+footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--mut);font-size:14px;text-align:center}footer a{color:var(--mut);display:inline-block;padding:8px 4px}footer .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-bottom:8px}footer .fnav a{color:var(--ink)}
+@media(max-width:640px){header{padding:10px 14px}header .btn.ghost{display:none}header .btn{padding:8px 14px}header a.logo{font-size:16px}header img{width:auto;height:32px}nav.menu{padding:2px 14px;gap:0 14px}}"""
 
 LB_ID = SITE + '#entreprise'
+
+PRATIQUE = [
+ ('Réservation, acompte et annulation', [
+   "La date et le créneau sont validés par 360FWI au minimum 7 jours avant l'événement, sauf exception et selon les disponibilités. Pour les particuliers, la réservation est confirmée après un acompte de 50 % ou le règlement complet, et le solde est réglé avant le début de la prestation. Les entreprises et les administrations peuvent convenir de modalités de règlement adaptées.",
+   "Report possible une fois sans frais, demandé par écrit au moins 7 jours avant, sur une nouvelle date dans les 12 mois. Annulation par écrit : 25 % du montant reste dû à 7 jours ou plus, 50 % à moins de 7 jours."]),
+ ("Ce qu'il faut prévoir sur place", [
+   "Une prise électrique en état de marche, juste à côté de l'emplacement du matériel, et un accès véhicule avec une place de stationnement au plus près : selon la prestation, près de 200 kg de matériel sont transportés.",
+   "Le matériel est électrique : il ne s'utilise pas sous la pluie, sur un sol mouillé, par vent fort ou exposé au sable. En extérieur, prévoyez un abri couvert, un sol plat, sec et stable, et une alimentation protégée de l'eau."]),
+]
 
 COMMUNES = ["Fort-de-France", "Le Lamentin", "Schœlcher", "Saint-Joseph", "Le Robert", "Le François", "Ducos",
  "Rivière-Salée", "Sainte-Luce", "Le Marin", "Sainte-Anne", "Le Vauclin", "Rivière-Pilote", "Saint-Esprit",
@@ -189,6 +231,11 @@ def page(p):
      {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]},
     ]
+    for v, cap in p.get('videos', []):
+        ld.append({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': cap + ' · 360FWI Martinique',
+                   'description': cap + ', ' + p['service'].lower() + ' par 360FWI en Martinique.',
+                   'thumbnailUrl': SITE + 'media/' + v + '.jpg', 'contentUrl': SITE + 'media/' + v + '.mp4',
+                   'uploadDate': '2026-12-02', 'inLanguage': 'fr'})
     o = []
     w = o.append
     w('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">')
@@ -197,7 +244,7 @@ def page(p):
     if p.get('kw'):
         w('<meta name="keywords" content="%s">' % esc(p['kw']))
     w('<link rel="canonical" href="%s">' % url)
-    w('<link rel="icon" href="../favicon.png">')
+    w('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">')
     w('<meta property="og:title" content="%s">' % esc(p['h1'] + ' · 360FWI'))
     w('<meta property="og:description" content="%s">' % esc(p['desc']))
     w('<meta property="og:image" content="%smedia/%s.jpg">' % (SITE, p['gal'][0][0]))
@@ -206,10 +253,11 @@ def page(p):
     w('<meta name="theme-color" content="#04060c">')
     for x in ld:
         w('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False, separators=(',', ':')))
-    w('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">')
+    w('<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>')
     w('<style>%s</style>\n</head>\n<body>' % CSS)
-    w('<header><a class="logo" href="../"><img src="../media/logo.png" alt="Logo 360FWI" width="38" height="38">360FWI</a>'
+    w('<header><a class="logo" href="../"><img src="../media/logo-108.png" alt="Logo 360FWI" width="52" height="38">360FWI</a>'
       '<div class="hb"><a class="btn ghost" href="tel:+596696968984">%s</a><a class="btn wa" href="%s">WhatsApp</a></div></header>' % (TEL, esc(wa)))
+    w('<nav class="menu" aria-label="Prestations"><a href="../">Accueil</a>' + ''.join('<a href="../%s/"%s>%s</a>' % (q['slug'], ' aria-current="page"' if q['slug'] == p['slug'] else '', esc(q['menu'])) for q in PAGES) + '<a href="../#studio">Disponibilités</a></nav>')
     w('<main>')
     w('<nav class="fil" aria-label="Fil d\'Ariane"><a href="../">360FWI</a> › %s</nav>' % esc(p['h1']))
     w('<h1>%s</h1>' % esc(p['h1']))
@@ -222,10 +270,13 @@ def page(p):
         w('</div>')
     if p.get('events'):
         et, items = p['events']
-        w('<h2>%s</h2>\n<div class="grid">' % esc(et))
+        w('<p class="sur">%s</p>' % esc(et))
         for h, t in items:
-            w('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(h), esc(t)))
-        w('</div>')
+            w('<h2 class="ev">%s</h2>\n<p>%s</p>' % (esc(h), esc(t)))
+    for gh, paras in p.get('guide', []):
+        w('<h2>%s</h2>' % esc(gh))
+        for para in paras:
+            w('<p>%s</p>' % esc(para))
     w('<h2>%s</h2>\n<div class="grid">' % esc(p.get('prices_h2') or 'Tarifs ' + p['service'].lower()))
     for name, d, rows in p['prices']:
         w('<div class="card"><h3>%s</h3><p>%s</p><table>' % (esc(name), esc(d)))
@@ -237,6 +288,17 @@ def page(p):
     for h, t in p['steps']:
         w('<li><b>%s</b>%s</li>' % (esc(h), esc(t)))
     w('</ol>')
+    if p.get('refs'):
+        rt, items = p['refs']
+        w('<h2>%s</h2>\n<div class="grid">' % esc(rt))
+        for h, t in items:
+            w('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(h), esc(t)))
+        w('</div>')
+    if p.get('videos'):
+        w('<h2>%s</h2>\n<div class="vids">' % esc(p['videos_h2']))
+        for v, cap in p['videos']:
+            w('<figure><video controls preload="none" playsinline width="360" height="640" poster="../media/%s.jpg"><source src="../media/%s.mp4" type="video/mp4"></video><figcaption>%s</figcaption></figure>' % (v, v, esc(cap)))
+        w('</div>')
     w('<h2>Nos réalisations</h2>\n<div class="gal">')
     for src, alt in p['gal']:
         w('<figure><img src="../media/%s.jpg" alt="%s" loading="lazy" width="480" height="600"><figcaption>%s</figcaption></figure>' % (src, esc(alt), esc(alt)))
@@ -244,6 +306,12 @@ def page(p):
     if p.get('zone'):
         zt, zp = p['zone']
         w('<h2>%s</h2>\n<p>%s%s. Nous sommes basés à La Trinité.</p>' % (esc(zt), esc(zp), esc(', '.join(COMMUNES))))
+    if p.get('events'):
+        for gh, paras in PRATIQUE:
+            w('<h2>%s</h2>' % esc(gh))
+            for para in paras:
+                w('<p>%s</p>' % esc(para))
+        w('<p>Tous les détails dans nos <a href="../conditions-generales.html">conditions générales</a> et nos catalogues : <a href="../docs/360FWI-Catalogue-des-prestations.pdf">catalogue complet (PDF)</a>, <a href="../docs/360FWI-Catalogue-express.pdf">catalogue express (PDF)</a>.</p>')
     w('<h2>Questions fréquentes</h2>')
     for q, a in p['faq']:
         w('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)))
@@ -256,7 +324,10 @@ def page(p):
             w('<a href="../%s/">%s</a>' % (q['slug'], esc(q['h1'])))
     w('<a href="../">Toutes les prestations 360FWI</a></div>')
     w('</main>')
-    w('<footer>360°FWI · 35 Lotissement L\'Autre Bord, 97220 La Trinité, Martinique · %s · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../conditions-generales.html">Conditions générales</a></footer>' % TEL)
+    w('<footer><nav class="fnav" aria-label="Plan du site"><a href="../">Accueil 360FWI</a>' + ''.join('<a href="../%s/">%s</a>' % (q['slug'], esc(q['h1'])) for q in PAGES) +
+      '<a href="../docs/360FWI-Catalogue-des-prestations.pdf">Catalogue complet (PDF)</a><a href="https://wa.me/c/596696968984">Catalogue WhatsApp</a>'
+      '<a href="https://www.instagram.com/360fwi972/">Instagram</a><a href="https://www.facebook.com/360FWI972">Facebook</a><a href="https://www.tiktok.com/@nicoss360fwi">TikTok</a><a href="https://www.youtube.com/channel/UChfnWVyU5j67QOXFi10gZew">YouTube</a></nav>'
+      '<p>360°FWI · 35 Lotissement L\'Autre Bord, 97220 La Trinité, Martinique · %s · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../conditions-generales.html">Conditions générales</a></p></footer>' % TEL)
     w('</body>\n</html>\n')
     os.makedirs(p['slug'], exist_ok=True)
     open(os.path.join(p['slug'], 'index.html'), 'w', encoding='utf-8').write('\n'.join(o))

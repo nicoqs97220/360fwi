@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>360°FWI · Photo booth, 360 video booth, AI videos and websites · Martinique</title>
 <meta name="description" content="360FWI: photo booth and 360 video booth rental in Martinique (mirror photo booth, Mini-booth, Big360, Little360) for weddings, birthdays and corporate events.">
-<link rel="icon" href="../favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:title" content="360°FWI · Photo booth, 360 video, AI and websites">
 <meta property="og:description" content="360 videos, photo booths, photo and video, AI creations, websites, custom software and AI assistants.">
 <meta property="og:image" content="https://360fwi972.com/media/logo-3d.jpg">
@@ -19,9 +22,11 @@
 <link rel="alternate" hreflang="x-default" href="https://360fwi972.com/">
 <meta name="theme-color" content="#04060c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://360fwi972.com/#entreprise","name":"360°FWI","address":{"@type":"PostalAddress","streetAddress":"35 Lotissement L'Autre Bord","addressLocality":"La Trinité","postalCode":"97220","addressRegion":"Martinique","addressCountry":"MQ"},"alternateName":["360FWI","360 FWI","360fwi972","360 FWI 972","360fwi.com"],"url":"https://360fwi972.com/","logo":"https://360fwi972.com/media/logo.png","image":"https://360fwi972.com/media/logo-3d.jpg","telephone":"+596696968984","email":"360fwi972@gmail.com","description":"Photobooth, videobooth 360, photo et vidéo, créations IA, création de sites web, logiciels sur mesure et assistants IA, en Martinique, Guadeloupe, Saint-Martin et à distance partout dans le monde.","areaServed":["Martinique","Guadeloupe","Saint-Martin","France","Monde"],"sameAs":["https://www.instagram.com/360fwi972/","https://www.tiktok.com/@nicoss360fwi","https://www.facebook.com/360FWI972","https://www.youtube.com/channel/UChfnWVyU5j67QOXFi10gZew"],"knowsAbout":["Photobooth","Videobooth 360","Photographie événementielle","Vidéo","Intelligence artificielle","Vidéo IA","Création de sites web","Développement de logiciels","Assistants IA","Chatbot","Automatisation"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Prestations 360°FWI","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Location de videobooth 360 (Big360, Little360)"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photobooth miroir et Mini-booth"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photographe et vidéaste"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Vidéos et images IA"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Création de site web vitrine"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Logiciels et applications sur mesure"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Assistants IA et chatbots"}}]}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format("woff2")}
 /* VOICE  : bande-annonce de cinéma, sûre d'elle, qui invite à entrer.
    IDEA   : un studio futuriste dont chaque porte ouvre une salle (360, Photobooth, IA, Production).
    PICTURE: le hall du studio, sol en perspective, quatre portails lumineux autour d'un anneau 360.
@@ -139,7 +144,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 .foot h3{font-size:22px;margin-bottom:12px}
 .foot p,.foot li{color:var(--mut);font-size:15px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.foot a{text-decoration:none}.foot a:hover{color:var(--yel)}
+.foot a{text-decoration:none;display:inline-block;padding:4px 0}.seo a,.hint a{display:inline-block;padding:4px 0}.foot a:hover{color:var(--yel)}
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
 .cata{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(135deg,#0d1530,#070b17)}
 .cata h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}.cata p{margin:0;color:var(--mut)}
@@ -208,16 +213,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 .cal .dow{font-size:11px;color:var(--mut);text-align:center;padding-bottom:2px}
 .cal .d{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#0c1428;color:var(--ink);font-size:13px;display:flex;align-items:center;justify-content:center;padding:0}
 .cal .d.vide{visibility:hidden}
-.cal .d.passe{opacity:.25;cursor:default}
-.cal .d.ferme{background:#0a0d16;color:#56607a;cursor:default;font-size:10px;flex-direction:column}
+.cal .d.passe{color:#7d879f;background:#080d1c;cursor:default}
+.cal .d.ferme{background:#0a0d16;color:#8a93ab;cursor:default;font-size:10px;flex-direction:column}
 .cal .d.part{background:repeating-linear-gradient(135deg,#0c1428 0 4px,#5a6480 4px 7px);font-weight:600}
-.cal .d.plein{background:#000;color:#555;border-color:#222;text-decoration:line-through}
+.cal .d.plein{background:#000;color:#8c8c8c;border-color:#222;text-decoration:line-through}
 .cal .d.sel{outline:2px solid var(--yel);outline-offset:1px}
 .cal .leg{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px;color:var(--mut)}
 .cal .leg li{display:flex;align-items:center;gap:8px}
 .cal .leg i{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);flex:none}
 .cal .leg .l1{background:#0c1428}.cal .leg .l2{background:repeating-linear-gradient(135deg,#0c1428 0 3px,#5a6480 3px 5px)}.cal .leg .l3{background:#000;border-color:#333}.cal .leg .l4{background:#0a0d16}
-.cal .maj{font-size:11px;color:#56607a;margin-top:8px}
+.cal .maj{font-size:11px;color:#8a93ab;margin-top:8px}
 /* texte referencement */
 .seo{max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 10px;color:var(--mut);font-size:15px;position:relative;z-index:1}
 .seo h2{font-size:clamp(20px,2.6vw,26px);color:var(--ink);margin-bottom:14px}
@@ -227,7 +232,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 
 /* univers (Photo & Vidéo / Digital & Logiciels) */
 .univ{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:880px;margin:26px auto 0;position:relative;z-index:3}
-.uv{text-align:left;border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:linear-gradient(160deg,#0d1530,#060914);color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:transform .25s,border-color .25s,box-shadow .25s,opacity .25s;opacity:.62}
+.uv{text-align:left;border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:linear-gradient(160deg,#0d1530,#060914);color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:transform .25s,border-color .25s,box-shadow .25s,opacity .25s;opacity:.82}
 .uv b{font-family:Unbounded,Inter,sans-serif;font-size:clamp(16px,2.2vw,22px);line-height:1.1}
 .uv>span{color:var(--mut);font-size:14px}
 .uv i{font-style:normal;font-size:13px;color:var(--uc);font-weight:600;margin-top:6px}
@@ -271,7 +276,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
 @keyframes mat{from{opacity:0;transform:rotateX(-6deg) scale(.35);filter:blur(14px) brightness(2.2)}60%{opacity:1;filter:blur(0) brightness(1.4)}to{opacity:1;transform:rotateX(-6deg) scale(1);filter:none}}
 .ring.flash{animation:ringflash 1s ease-out}
 @keyframes ringflash{0%{box-shadow:0 0 0 var(--fc),0 0 0 var(--fc)}25%{box-shadow:0 0 90px 10px var(--fc),inset 0 0 60px var(--fc);border-color:var(--fc)}100%{}}
-.legal{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0;padding:0 16px 90px}.legal a{color:var(--mut)}
+.legal{text-align:center;font-size:13px;color:var(--mut);margin:26px 0 0;padding:0 16px 90px}.legal a{color:var(--mut);display:inline-block;padding:8px 4px}
 .lang{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:4px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:600}.lang b,.lang span{padding:6px 10px;border-radius:99px}.lang b{background:var(--yel);color:#0a0a0a}.lang span{color:var(--mut)}
 @media (max-width:640px){header.top .tact{flex-wrap:nowrap;gap:8px}.lang{min-height:36px;font-size:12px}.lang b,.lang span{padding:5px 8px}header.top .btn.wa{padding:10px 16px;min-height:40px}}
 .terms{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.terms h4{margin:0 0 8px;font-size:14px;color:var(--ink)}.terms ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.terms li{color:var(--mut);font-size:13.5px;padding-left:16px;position:relative}.terms li::before{content:"*";position:absolute;left:0;color:var(--c,var(--yel));font-weight:700}
@@ -293,7 +298,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
 
 <header class="top">
   <a class="logo" href="#studio" aria-label="360°FWI, back to the studio">
-    <img src="../media/logo.png" alt="Logo 360FWI" width="54" height="40" style="object-fit:contain"><span>360°<i>FWI</i></span>
+    <img src="../media/logo-108.png" alt="Logo 360FWI" width="54" height="40" style="object-fit:contain"><span>360°<i>FWI</i></span>
   </a>
   <div class="tact"><a class="lang" href="../" hreflang="fr" aria-label="Version française"><span>FR</span><b>EN</b></a><a class="btn ghost tel" href="tel:+596696968984">📞 +596 696 96 89 84</a><a class="btn wa" id="topWa" href="#">WhatsApp</a></div>
 </header>
