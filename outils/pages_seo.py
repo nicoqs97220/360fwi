@@ -326,7 +326,7 @@ def page(p):
     w('</main>')
     w('<footer><nav class="fnav" aria-label="Plan du site"><a href="../">Accueil 360FWI</a>' + ''.join('<a href="../%s/">%s</a>' % (q['slug'], esc(q['h1'])) for q in PAGES) +
       '<a href="../docs/360FWI-Catalogue-des-prestations.pdf">Catalogue complet (PDF)</a><a href="https://wa.me/c/596696968984">Catalogue WhatsApp</a>'
-      '<a href="https://www.instagram.com/360fwi972/">Instagram</a><a href="https://www.facebook.com/360FWI972">Facebook</a><a href="https://www.tiktok.com/@nicoss360fwi">TikTok</a><a href="https://www.youtube.com/channel/UChfnWVyU5j67QOXFi10gZew">YouTube</a></nav>'
+      '<a href="https://www.instagram.com/360fwi972/">Instagram</a><a href="https://www.facebook.com/360FWI972">Facebook</a><a href="https://www.tiktok.com/@nicoss360fwi">TikTok</a><a href="https://www.youtube.com/channel/UChfnWVyU5j67QOXFi10gZew">YouTube</a><a href="https://g.page/r/CbViviHOiM9UEBM/review">Laisser un avis Google</a></nav>'
       '<p>360°FWI · 35 Lotissement L\'Autre Bord, 97220 La Trinité, Martinique · %s · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../conditions-generales.html">Conditions générales</a></p></footer>' % TEL)
     w('</body>\n</html>\n')
     os.makedirs(p['slug'], exist_ok=True)
