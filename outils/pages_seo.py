@@ -120,6 +120,56 @@ PAGES = [
    ("Que faut-il prévoir sur place ?", "Une prise électrique et un accès véhicule au plus près (environ 200 kg de matériel). En extérieur, un abri couvert est obligatoire."),
    ("Intervenez-vous en Guadeloupe et à Saint-Martin ?", "Oui. Les frais de déplacement hors Martinique sont indiqués sur le devis."),
   ]),
+ dict(slug='livre-or-audio-mariage-martinique', menu="Livre d'or", room='salle-livre',
+  title="Livre d'or audio et vidéo Martinique · audio guestbook mariage par QR code dès 39 € | 360FWI",
+  desc="Livre d'or audio et vidéo en Martinique : vos invités scannent un QR code et laissent un message vocal ou vidéo, sans application. Mariage, anniversaire. Dès 39 €.",
+  kw="livre d'or audio, livre d'or vidéo, livre d'or audio mariage, livre d'or vocal, livre d'or digital, livre d'or numérique, livre d'or QR code, livre d'or téléphone, audio guestbook, audio guest book, guestbook mariage, message vocal mariage, messages des invités, livre d'or mariage Martinique, livre d'or anniversaire, wedding planner Martinique, mariage Martinique, 972",
+  h1="Livre d'or audio et vidéo pour votre mariage en Martinique",
+  lead="Le livre d'or audio de 360FWI remplace le cahier et le téléphone à louer : vos invités scannent un QR code avec leur téléphone, écrivent leur nom et vous laissent un message vocal ou une courte vidéo, avec une photo souvenir s'ils le souhaitent. Aucune application à installer, aucun matériel à surveiller : tout le monde peut laisser son message en même temps. Vous retrouvez tous les messages sur votre page privée, à vos noms et à vos couleurs, et vous les téléchargez en un clic. Pour un mariage, un anniversaire, un baptême ou une soirée d'entreprise, en Martinique, en Guadeloupe ou ailleurs.",
+  service="Livre d'or audio et vidéo", wa="Bonjour 360FWI, je souhaite un livre d'or audio et vidéo pour mon événement.",
+  blocks=[
+   ("Ce que vous recevez", [
+     ("Un QR code à poser sur les tables", "Imprimé sur un chevalet, sur le plan de table ou sur le faire-part : vos invités le scannent avec l'appareil photo de leur téléphone."),
+     ("Des messages vocaux et vidéo", "Messages vocaux jusqu'à 4 min 30 et vidéos jusqu'à 1 min, avec le nom de chaque invité et une photo souvenir s'il le souhaite."),
+     ("Votre page privée personnalisée", "Couleur de la page, photo des mariés, faire-part, 3 photos souvenirs, vos noms et la date dans la police de votre choix."),
+     ("Tout réécouter et tout garder", "Écoute de tous les messages à la suite, téléchargement en un clic (fichier ZIP), pendant 3, 12 ou 24 mois selon la formule."),
+   ]),
+  ],
+  guide=[
+   ("Livre d'or audio, téléphone livre d'or ou livre d'or papier ?", [
+     "Le téléphone livre d'or (audio guestbook) est un vieux combiné posé sur une table : un seul invité parle à la fois, il faut le louer, le surveiller et le rendre. Avec le livre d'or audio par QR code, chaque invité utilise son propre téléphone : il n'y a pas de file d'attente, les messages vidéo sont possibles, et rien n'est à transporter.",
+     "Le même QR code peut aussi ouvrir les photos de votre photobooth et les vidéos de votre videobooth 360 : un seul QR code pour tous les souvenirs de votre événement.",
+   ]),
+   ("Wedding planners : packs de QR codes", [
+     "Les professionnels du mariage achètent des packs de 5, 10 ou 20 QR codes, avec une remise de 30 à 40 %. Chaque QR code sert à un mariage et n'a pas de date limite tant qu'il ne sert pas : la durée commence au premier message. La fiche avec tous les QR codes, les liens privés des mariés et le mode d'emploi est livrée tout de suite.",
+   ]),
+  ],
+  prices_h2="Tarifs du livre d'or audio et vidéo",
+  prices=[
+   ("Livre d'or Essentiel", "Messages vocaux et vidéo illimités, QR code, page privée personnalisée, tout télécharger en un clic.", [('Accès 3 mois', '39 €')]),
+   ("Livre d'or Classique", "Tout l'Essentiel, avec une année entière pour réécouter, partager et tout garder.", [('Accès 12 mois', '59 €')]),
+   ("Livre d'or Premium", "Tout le Classique pendant 2 ans, plus la galerie des invités : ils réécoutent les messages partagés.", [('Accès 24 mois', '69 €')]),
+   ("Pack wedding planner Essentiel", "Réservé aux professionnels du mariage. Accès 3 mois par mariage.", [('5 QR codes (−30 %)', '135 €'), ('10 QR codes (−35 %)', '249 €'), ('20 QR codes (−40 %)', '469 €')]),
+   ("Pack wedding planner Classique", "Réservé aux professionnels du mariage. Accès 12 mois par mariage.", [('5 QR codes (−30 %)', '205 €'), ('10 QR codes (−35 %)', '379 €'), ('20 QR codes (−40 %)', '699 €')]),
+   ("Pack wedding planner Premium", "Réservé aux professionnels du mariage. Accès 24 mois par mariage.", [('5 QR codes (−30 %)', '239 €'), ('10 QR codes (−35 %)', '449 €'), ('20 QR codes (−40 %)', '829 €')]),
+  ],
+  steps=[('Scannez', "Les invités scannent le QR code posé sur les tables ou près du photobooth."),
+         ('Parlez', "Un message vocal ou une petite vidéo, avec leur nom et, s'ils le veulent, une photo souvenir."),
+         ('Réécoutez', "Tous les messages vous attendent sur votre page privée, à vos couleurs."),
+         ('Gardez', "Téléchargez tout en un clic, pendant 3, 12 ou 24 mois selon votre formule.")],
+  gal=[('livre-or-audio', "Livre d'or audio et vidéo par QR code, 360FWI Martinique")],
+  gal_h2="En images", gal_large=True,
+  zone=("Partout en Martinique, et à distance", "Le livre d'or fonctionne partout, sans matériel à installer : en Martinique, en Guadeloupe, en Guyane, en métropole ou à l'étranger. En Martinique, nous l'associons souvent à un photobooth ou à une vidéo 360, dans toutes les communes : "),
+  faq=[
+   ("Faut-il installer une application ?", "Non. Les invités scannent le QR code avec l'appareil photo de leur téléphone : la page s'ouvre dans le navigateur, sur iPhone comme sur Android."),
+   ("Combien coûte un livre d'or audio ?", "39 € pour 3 mois d'accès, 59 € pour 12 mois et 69 € pour 24 mois avec la galerie des invités. La durée commence au premier message laissé par un invité."),
+   ("Les invités peuvent-ils laisser une vidéo ?", "Oui : un message vocal jusqu'à 4 min 30 ou une vidéo jusqu'à 1 min, avec une photo souvenir s'ils le souhaitent. Chaque invité écrit son nom et donne son accord avant d'enregistrer."),
+   ("Puis-je personnaliser la page ?", "Oui, depuis votre lien privé : couleur de la page, photo des mariés, faire-part, 3 photos souvenirs, vos noms et la date dans la police de votre choix, en taille normale ou grande."),
+   ("Que se passe-t-il à la fin de la durée ?", "La page se ferme : pensez à tout télécharger avant. Les messages sont effacés définitivement 30 jours plus tard."),
+   ("Quelle différence avec un téléphone livre d'or ?", "Pas de combiné à louer ni à surveiller : chaque invité utilise son téléphone, plusieurs personnes peuvent enregistrer en même temps, et les messages vidéo sont possibles."),
+   ("Je suis wedding planner : avez-vous des packs ?", "Oui : 5, 10 ou 20 QR codes avec 30 à 40 % de remise, réservés aux professionnels. Chaque QR code n'a pas de date limite tant qu'il ne sert pas."),
+   ("Peut-on l'associer à un photobooth ou à une vidéo 360 ?", "Oui : le même QR code ouvre les photos, les vidéos 360 et le livre d'or de votre événement."),
+  ]),
  dict(slug='video-ia-martinique', menu='Vidéo IA', room='salle-ia',
   title='Vidéo IA en Martinique · publicités, clips et images IA dès 90 €/min | 360FWI',
   desc="Vidéos IA en Martinique : publicités, clips, personnages et images IA pour entreprises et marques, par un vidéaste. Plus de 100 000 vues. Dès 90 €/min.",
@@ -299,9 +349,12 @@ def page(p):
         for v, cap in p['videos']:
             w('<figure><video controls preload="none" playsinline width="360" height="640" poster="../media/%s.jpg"><source src="../media/%s.mp4" type="video/mp4"></video><figcaption>%s</figcaption></figure>' % (v, v, esc(cap)))
         w('</div>')
-    w('<h2>Nos réalisations</h2>\n<div class="gal">')
+    w('<h2>%s</h2>\n<div class="gal">' % esc(p.get('gal_h2', 'Nos réalisations')))
     for src, alt in p['gal']:
-        w('<figure><img src="../media/%s.jpg" alt="%s" loading="lazy" width="480" height="600"><figcaption>%s</figcaption></figure>' % (src, esc(alt), esc(alt)))
+        if p.get('gal_large'):
+            w('<figure style="grid-column:1/-1"><img src="../media/%s.jpg" alt="%s" loading="lazy" width="1200" height="630" style="aspect-ratio:1200/630"><figcaption>%s</figcaption></figure>' % (src, esc(alt), esc(alt)))
+        else:
+            w('<figure><img src="../media/%s.jpg" alt="%s" loading="lazy" width="480" height="600"><figcaption>%s</figcaption></figure>' % (src, esc(alt), esc(alt)))
     w('</div>')
     if p.get('zone'):
         zt, zp = p['zone']
