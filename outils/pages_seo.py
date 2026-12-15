@@ -235,7 +235,7 @@ def page(p):
         ld.append({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': cap + ' · 360FWI Martinique',
                    'description': cap + ', ' + p['service'].lower() + ' par 360FWI en Martinique.',
                    'thumbnailUrl': SITE + 'media/' + v + '.jpg', 'contentUrl': SITE + 'media/' + v + '.mp4',
-                   'uploadDate': '2026-12-02', 'inLanguage': 'fr'})
+                   'uploadDate': '2026-12-02T17:09:48-04:00', 'inLanguage': 'fr'})
     o = []
     w = o.append
     w('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">')
