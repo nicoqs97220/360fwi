@@ -177,6 +177,20 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:#
 #wipe.go{animation:wipe .8s ease}
 @keyframes wipe{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2)}}
 @media(prefers-reduced-motion:reduce){*:not(.line):not(.uv):not(.rip):not(.doors):not(.ring):not(.uthumb),*::before,*::after{animation:none!important;transition:none!important}}
+/* panier, avis, livre d'or */
+.panier{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#050913}
+.panier .phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.panier ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.panier li{display:flex;gap:10px;align-items:center;font-size:15px;border-top:1px solid var(--line);padding-top:6px}
+.panier li span{flex:1}.panier li b{color:var(--yel);white-space:nowrap}
+.panier li button{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.panier .tot{margin:10px 0 0;font-size:15px}.panier .tot b{color:var(--yel);font-size:18px}.panier .vide{color:var(--mut);font-size:14px;margin:8px 0 0}
+.detat{grid-column:1/-1;margin:0;font-size:15px;min-height:1em}
+.etoiles{grid-column:1/-1;display:flex;gap:8px}
+.etoiles button{background:none;border:none;font-size:40px;line-height:1;color:#2a3352;cursor:pointer;padding:0}
+.etoiles button.on{color:var(--yel)}
+.card .badge{align-self:flex-start;background:var(--yel);color:#04060c;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.card.top{border-color:var(--yel);box-shadow:0 0 0 1px var(--yel) inset}
 /* devis */
 .devis{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);background:linear-gradient(160deg,#0d1530,#060914)}
 .devis h2{font-size:clamp(24px,3.4vw,36px);margin-bottom:6px}.devis h2 span{color:var(--yel)}
@@ -332,7 +346,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
     </section>
     <section class="devis" data-only="pv" id="devisBox" aria-label="Quote request">
       <h2>Request a <span>quote</span></h2>
-      <p>Fill in these few details, then choose WhatsApp or e-mail: your request opens already written, you just have to send it. We reply with your quote.</p>
+      <p>Add one or more services to your request (360 video, photo booth, guest book, AI, production…), then send it: you see the estimated total at catalogue prices and we reply with your quote.</p>
       <div class="dgrid">
       <aside class="cal" id="cal" hidden aria-label="Availability">
         <div class="chead"><button type="button" id="calPrev" aria-label="Previous month">←</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Next month">→</button></div>
@@ -341,11 +355,13 @@ body.u-pv .cata[data-only="pv"]{display:flex}
         <p class="maj">Tap a date to see availability for each device.</p>
       </aside>
       <form class="dform" id="dform" novalidate>
-        <label><b>Service *</b><select name="presta" id="dPresta" required></select></label>
-        <label><b>Package (duration included) *</b><select name="forfait" id="dForfait" required></select></label>
+        <label><b>Service</b><select name="presta" id="dPresta"></select></label>
+        <label><b>Package (duration included)</b><select name="forfait" id="dForfait"></select></label>
+        <label><b>Quantity</b><select name="qte" id="dQte"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+        <div class="panier" id="panier"><div class="phead"><b>My request</b><button type="button" class="btn ghost" id="dAjout">+ Add this service</button></div><ul id="dLignes"></ul><p class="vide" id="dVide">Choose a service and a package, then tap “Add”. You can add several.</p><p class="tot" id="dTotal" hidden></p></div>
         <label><b>Event date *</b><input type="date" name="date" id="dDate" required><span class="warn" id="dWarn"></span></label>
         <div class="dispo" id="dispo" aria-live="polite"><h3>Check if your date is available</h3><ul id="dispoList"></ul><small>A booked slot may leave another time of the day free: state your time in the request.</small></div>
-        <label><b>Start time *</b><input type="time" name="heure" required></label>
+        <label><b>Start time *</b><input type="time" name="heure" id="dHeure" required></label>
         
         <label><b>Event venue *</b><input name="lieu" placeholder="Town, venue, address…" required></label>
         <label><b>Type of event</b><select name="event"><option value="">Choose…</option><option>Wedding</option><option>Birthday</option><option>Private party</option><option>Corporate event</option><option>Christening / communion</option><option>Festival / public event</option><option>Other</option></select></label>
@@ -355,7 +371,8 @@ body.u-pv .cata[data-only="pv"]{display:flex}
         <label class="chk full"><input type="checkbox" name="impression" id="dPrint"> <span>I would like extra photos (25 photos €47.50 · 50 photos €95 · 100 photos €190)</span></label>
         <label class="full"><b>Your message</b><textarea name="msg" placeholder="Number of guests, theme, questions… For an AI video, describe your project here."></textarea></label>
         <ul class="dnote"><li>A deposit is required to secure your date and time slot</li><li>Closed on Mondays</li><li>Special rates for group bookings and event partners</li></ul>
-        <div class="sends"><button class="btn wa" type="submit" data-via="wa">Send my request on WhatsApp</button><button class="btn" type="submit" data-via="mail">Send my request by e-mail</button></div>
+        <div class="sends"><button class="btn" type="submit" data-via="site">Send my request</button><button class="btn wa" type="submit" data-via="wa">Send on WhatsApp</button><button class="btn ghost" type="submit" data-via="mail">Send by e-mail</button></div>
+        <p class="detat" id="dEtat" aria-live="polite"></p>
       </form>
       </div>
     </section>
@@ -374,6 +391,19 @@ body.u-pv .cata[data-only="pv"]{display:flex}
         <label class="full"><b>Your project *</b><textarea name="msg" required placeholder="What you want to do, for whom, the pages or features you need, examples of websites you like…"></textarea></label>
         <ul class="dnote"><li>First call and quote are free</li><li>The website, domain and access stay in your name</li><li>Maintenance and updates available as a monthly plan</li></ul>
         <div class="sends"><button class="btn wa" type="submit" data-via="wa">Send my project on WhatsApp</button><button class="btn" type="submit" data-via="mail">Send my project by e-mail</button></div>
+      </form>
+    </section>
+    <section class="devis" id="avisBox" aria-label="Your review">
+      <h2>Your <span>review</span></h2>
+      <p>Did you book 360°FWI? Tell us what you thought: every review helps us a lot. You can also post it on Google.</p>
+      <form class="dform" id="aform" novalidate>
+        <div class="etoiles" id="aEtoiles" role="group" aria-label="Rating"><button type="button" data-n="1" aria-label="1 star">★</button><button type="button" data-n="2" aria-label="2 stars">★</button><button type="button" data-n="3" aria-label="3 stars">★</button><button type="button" data-n="4" aria-label="4 stars">★</button><button type="button" data-n="5" aria-label="5 stars">★</button></div>
+        <label><b>Your first name *</b><input name="nom" autocomplete="given-name" required></label>
+        <label><b>Your service</b><input name="presta" placeholder="Wedding, 360 video, photo booth…"></label>
+        <label class="full"><b>Your review</b><textarea name="texte" maxlength="1500" placeholder="What you liked…"></textarea></label>
+        <label class="chk full"><input type="checkbox" name="site"> <span>360°FWI may show my review and first name on its website.</span></label>
+        <div class="sends"><button class="btn" type="submit">Send my review</button><a class="btn ghost" href="https://g.page/r/CbViviHOiM9UEBM/review" target="_blank" rel="noopener">Also post it on Google</a></div>
+        <p class="detat" id="aEtat" aria-live="polite"></p>
       </form>
     </section>
   </div>
@@ -413,7 +443,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
       <li><a href="https://www.youtube.com/channel/UChfnWVyU5j67QOXFi10gZew">YouTube</a></li>
     </ul></div>
   </div>
-  <p class="legal"><a href="../mentions-legales.html">Legal notice and privacy (French)</a> · <a href="../conditions-generales.html">Terms and conditions (French)</a> · 360°FWI, Nicolas Hauterville EI · SIRET 907 799 944 00018</p>
+  <p class="legal"><a href="../mentions-legales.html">Legal notice (French)</a> · <a href="../confidentialite.html">Privacy (French)</a> · <a href="../conditions-generales.html">Terms and conditions (French)</a> · 360°FWI, Nicolas Hauterville EI · SIRET 907 799 944 00018</p>
 </footer>
 
 <script>
@@ -427,6 +457,7 @@ const ICON={
  web:'<svg class="ic" viewBox="0 0 100 100"><rect x="12" y="20" width="76" height="56" rx="8" fill="none" stroke="#4fe3c1" stroke-width="3"/><path d="M12 34h76" stroke="#4fe3c1" stroke-width="3"/><circle cx="21" cy="27" r="2.5" fill="#ffd21f"/><circle cx="29" cy="27" r="2.5" fill="#ffd21f"/><rect x="22" y="44" width="26" height="22" rx="3" fill="#2f7dff"/><path d="M56 46h22M56 55h22M56 64h14" stroke="#fff" stroke-width="3"/><path d="M40 86h20" stroke="#fff" stroke-width="3"/></svg>',
  code:'<svg class="ic" viewBox="0 0 100 100"><path d="M34 30 14 50l20 20M66 30l20 20-20 20" fill="none" stroke="#9b8cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 20 43 80" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/></svg>',
  bot:'<svg class="ic" viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="44" rx="14" fill="none" stroke="#4fe3c1" stroke-width="3"/><circle cx="38" cy="52" r="6" fill="#ffd21f"/><circle cx="62" cy="52" r="6" fill="#ffd21f"/><path d="M50 30V16" stroke="#fff" stroke-width="3"/><circle cx="50" cy="13" r="5" fill="#2f7dff"/><path d="M40 84l10-10h20" fill="none" stroke="#fff" stroke-width="3"/></svg>',
+ livre:'<svg class="ic" viewBox="0 0 100 100"><rect x="38" y="14" width="24" height="42" rx="12" fill="none" stroke="#f0cf7a" stroke-width="3"/><path d="M28 46a22 22 0 0 0 44 0M50 68v14M38 84h24" fill="none" stroke="#f0cf7a" stroke-width="3" stroke-linecap="round"/><path d="M80 34q6 10 0 20M86 28q10 16 0 32" fill="none" stroke="#2f7dff" stroke-width="3" stroke-linecap="round"/></svg>',
  prod:'<svg class="ic" viewBox="0 0 100 100"><rect x="14" y="30" width="54" height="40" rx="6" fill="none" stroke="#2f7dff" stroke-width="3"/><path d="M68 44l20-10v32L68 56z" fill="#ffd21f"/><circle cx="30" cy="22" r="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="52" cy="22" r="8" fill="none" stroke="#fff" stroke-width="3"/></svg>'
 };
 const ROOMS=[
@@ -448,6 +479,17 @@ const ROOMS=[
    {h:'Photobooth blanc',img:'card-blanc',p:'Large illuminated mirror, full-length photos.',rows:[['100 photos · 2 h','€260'],['200 photos · 3 h','€440'],['400 photos · 4 to 5 h','€680'],['500 photos · 5 to 6 h','€840'],['600 photos · 6 to 7 h','€1,000']]},
    {h:'Mini-booth 100% digital',img:'card-minibooth',p:'No paper prints: digital files, QR code if Wi-Fi is available.',rows:[['2 hours','€175'],['3 hours','€225'],['4 hours','€285']]},
    {h:'Extra photos on site',p:'Need more photos during your event? Add a pack at any time, same price for every photo booth. If you expect many guests, the next package up works out cheaper.',rows:[['25 photos','€47.50'],['50 photos','€95'],['100 photos','€190']]}
+  ]},
+ {id:'salle-livre',u:'pv',name:'Salle Livre d\'or',c:'#f0cf7a',icon:'livre',tag:'Guests\' audio and video messages',
+  title:'The <span>guest book</span> room',
+  text:"Your guests scan a QR code and leave you a voice message or a short video, with a souvenir photo if they like. You find everything on your private page, with your names and your colours, together with the photos and videos of your event: one QR code for everything.",
+  vis:'<svg viewBox="0 0 400 320" style="width:100%;max-width:420px;overflow:visible"><rect x="40" y="70" width="130" height="130" rx="12" fill="#fff"/><g fill="#04060c"><rect x="52" y="82" width="34" height="34"/><rect x="124" y="82" width="34" height="34"/><rect x="52" y="154" width="34" height="34"/><rect x="98" y="98" width="12" height="12"/><rect x="112" y="128" width="16" height="16"/><rect x="140" y="140" width="12" height="24"/><rect x="96" y="160" width="20" height="10"/></g><g fill="#fff"><rect x="58" y="88" width="22" height="22"/><rect x="130" y="88" width="22" height="22"/><rect x="58" y="160" width="22" height="22"/></g><g fill="#04060c"><rect x="63" y="93" width="12" height="12"/><rect x="135" y="93" width="12" height="12"/><rect x="63" y="165" width="12" height="12"/></g><rect x="236" y="40" width="120" height="230" rx="18" fill="#0a1328" stroke="#f0cf7a" stroke-width="3"/><rect x="276" y="96" width="40" height="66" rx="20" fill="none" stroke="#f0cf7a" stroke-width="4"/><path d="M262 140a34 34 0 0 0 68 0M296 174v18" fill="none" stroke="#f0cf7a" stroke-width="4" stroke-linecap="round"/><circle cx="296" cy="230" r="14" fill="#ff4d5e"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle><g fill="none" stroke="#2f7dff" stroke-width="4" stroke-linecap="round"><path d="M200 120q14 25 0 50"><animate attributeName="opacity" values=".2;1;.2" dur="1.6s" repeatCount="indefinite"/></path><path d="M186 106q24 39 0 78"><animate attributeName="opacity" values=".2;1;.2" dur="1.6s" begin=".4s" repeatCount="indefinite"/></path></g></svg>',
+  terms:["Access time starts from the first message left by a guest.","Each guest types their name and gives consent before recording; they can replay and delete their message.","Voice messages up to 4 min 30, videos up to 1 min, from any recent phone, no app to install.","Your page can be personalised from your private link: colour, couple photo, invitation card, souvenir photos, your names and date in the font of your choice.","When access ends, the page closes: remember to download everything. Messages are permanently deleted 30 days later (<a href=\"../confidentialite.html\">privacy, in French</a>).","With a 360 video booth or a photo booth, the same QR code opens the photos, the videos and the guest book."],
+  cards:[
+   {h:'Guest book Essential',p:'Unlimited voice and video messages, QR code for the tables, personalised private page, download everything in one click.',rows:[['3 months access','€39']]},
+   {h:'Guest book Classic',p:'Everything in Essential, with a whole year to replay, share and keep everything.',rows:[['12 months access','€59']]},
+   {h:'Guest book Premium',badge:'Best value',p:'Everything in Classic for 2 years, plus the guest gallery: guests can replay the messages their authors chose to share.',rows:[['24 months access','€69']]},
+   {h:'Wedding planners',p:'Packs of 5, 10 or 20 QR codes delivered straight away, with an instruction sheet for the couples.',rows:[['Price','reduced, on request']]}
   ]},
  {id:'salle-ia',u:'pv',name:'Salle IA',c:'#7fb2ff',icon:'ia',tag:'AI videos, ads and images',
   title:'The <span>AI</span> room',
@@ -504,6 +546,7 @@ const ROOMS=[
 const EXTRA={
  'salle-360':{steps:[['Step up','Your guests step onto the platform, alone or in a group.'],['It spins','The motorised arm circles 360° and films in slow motion.'],['Get it','The 360 videos are ready in seconds, with music and branding.'],['Share','One QR code and your guests post them right away.']],gal:[{src:'../media/n360-octobre.mp4',cap:'Slow-motion 360 video'},{src:'../media/n360-terrasse.mp4',cap:'360 platform on a terrace'},{src:'../media/n360-jardin.mp4',cap:'360 platform outdoors'},{src:'../media/n360-enfant.mp4',cap:'Birthday · 360 platform'},{src:'../media/n360-piscine.jpg',cap:'360 platform by the pool'},{src:'../media/n360-exterieur.mp4',cap:'360 platform in the open air'},{src:'../media/n360-scene.mp4',cap:'Plateforme 360 en soirée'},{src:'../media/n360-rose.mp4',cap:'Indoor 360 setup'},{src:'../media/raid-alizes-360.mp4',cap:'Raid des Alizés 2026'},{src:'../media/soiree-360.mp4',cap:'Plateforme 360 en soirée'},{src:'../media/cap3_01.mp4',cap:'Bacchafestival · Karibea stand'},{src:'../media/cap3_04.mp4',cap:'Bacchafestival'},{src:'../media/cap3_05.mp4',cap:'Bacchafestival'},{src:'../media/cap1_09.mp4',cap:'Carnival · Orange 360 video'},{src:'../media/cap2_07.mp4',cap:'Carnival · Orange 360 video'},{src:'../media/cap2_01.mp4',cap:'360 platform on a boat'}]},
  'salle-photobooth':{steps:[['Pose','A touch screen and animations guide your guests.'],['Flash','Full-length photo with a frame customised for your event.'],['Take it home','Instant print or sent straight to phones.']],gal:[{src:'../media/card-minibooth.jpg',cap:'The Mini-booth'},{src:'../media/card-noir.jpg',cap:'The black photo booth'},{src:'../media/card-blanc.jpg',cap:'The white photo booth'},{src:'../media/npb-noir-st-valentin.mp4',cap:'Black photo booth · Valentine\'s Day'},{src:'../media/npb-noir-invites.mp4',cap:'Black photo booth · guests posing'},{src:'../media/npb-noir-soiree.mp4',cap:'Black photo booth at a party'},{src:'../media/npb-blanc-minibooth.mp4',cap:'White photo booth'},{src:'../media/npb-miroir-soiree.mp4',cap:'White photo booth at a party'},{src:'../media/npb-jardin.mp4',cap:'Black photo booth outdoors'},{src:'../media/cap1_07.mp4',cap:'White photo booth'}]},
+ 'salle-livre':{steps:[['Scan','Guests scan the QR code on the tables or next to the photo booth.'],['Talk','A voice message or a short video, with their name and, if they like, a souvenir photo.'],['Replay','All the messages wait for you on your private page, in your colours.'],['Keep','Download everything in one file, or listen to all the messages in a row.']],gal:[]},
  'salle-ia':{steps:[['Your idea','You tell us about your project, your message, your audience.'],['Creation','Writing, characters, AI-generated images and videos.'],['Final cut','Editing, sound and professional finishing.']],gal:[{src:'../media/nia-lamborghini.mp4',cap:'From toy to car · AI'},{src:'../media/tesla.mp4',cap:'Tesla Roadster · IA'},{src:'../media/nia-shooting.mp4',cap:'Fashion shoot · AI'},{src:'../media/nia-saga.mp4',cap:'SAGA Caraïbes ad · AI'},{src:'../media/nia-methode-justin.mp4',cap:'The Justin method'},{src:'../media/cap2_04.mp4',cap:'AI ad · Mada Mix'},{src:'../media/cap2_19.mp4',cap:'AI animated map'},{src:'../media/cap2_21.mp4',cap:'AI villa'},{src:'../media/cap2_22.mp4',cap:'AI rocket'},{src:'../media/cap1_02.mp4',cap:'AI character'},{src:'../media/cap2_23.mp4',cap:'AI creation'},{src:'../media/cap2_24.mp4',cap:'AI creation'}]},
  'salle-web':{steps:[['We talk','Your business, your customers, what the site should get them to do.'],['The mock-up','A first version online within days, for your feedback.'],['Finishing','Texts, photos, video, Google SEO, legal notice.'],['Live','Your website in your name, and we stay on to keep it alive.']],gal:[],real:[{src:'../media/web-360fwi.jpg',cap:'<b>360fwi972.com</b> · studio with doors, live availability calendar, quote request'},{src:'../media/web-360fwi-mobile.jpg',cap:'<b>360fwi972.com</b> · mobile version'}]},
  'salle-logiciels':{steps:[['The need','You show us how you work today.'],['Prototype','A first version to test quickly.'],['Testing','Security checked before anything goes live.'],['Delivery','Hands-on training, access in your name, follow-up.']],gal:[]},
@@ -540,7 +583,7 @@ function initTrack(t){if(t._ok)return;t._ok=true;let d=null;
 document.querySelectorAll('.track').forEach(initTrack);
 addEventListener('resize',()=>document.querySelectorAll('.track').forEach(t=>goSlide(t,nearest(t,t.scrollLeft))));
 const doors=document.getElementById('doors');
-const doorHTML=u=>ROOMS.filter(r=>r.u===u).map((r,i)=>`<button class="door" style="--c:${r.c};--i:${i}" data-go="${r.id}">${ICON[r.icon]}<span class="n">${r.name.replace('Salle ','').replace('Sites web','Websites').replace('Logiciels','Software').replace('Assistants IA','AI assistants').replace('IA','AI').replace('Photobooth','Photo booth')}</span><small>${r.tag}</small><span class="go">Enter →</span></button>`).join('');
+const doorHTML=u=>ROOMS.filter(r=>r.u===u).map((r,i)=>`<button class="door" style="--c:${r.c};--i:${i}" data-go="${r.id}">${ICON[r.icon]}<span class="n">${r.name.replace('Salle ','').replace('Livre d\'or','Guest book').replace('Sites web','Websites').replace('Logiciels','Software').replace('Assistants IA','AI assistants').replace('IA','AI').replace('Photobooth','Photo booth')}</span><small>${r.tag}</small><span class="go">Enter →</span></button>`).join('');
 let UNIV='pv';try{if(sessionStorage.getItem('fwiU')==='dig')UNIV='dig'}catch(e){}
 doors.innerHTML=doorHTML(UNIV);
 document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<section class="view" id="${r.id}" style="--c:${r.c}" aria-label="${r.name.replace('Salle ','')} room">
@@ -548,7 +591,7 @@ document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<section class="view" i
  <div class="rhead"><div><h2>${r.title}</h2><p>${r.text}</p></div><div class="vis">${r.vis}</div></div>
  ${galHTML(r)}${stepsHTML(r)}
  <h3 style="font-size:20px;margin-bottom:14px">Our packages</h3>
- <div class="cards">${r.cards.map(k=>`<article class="card">${k.img?`<img class="dev" src="../media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Discuss my project':'Request a quote'}</a></article>`).join('')}</div>
+ <div class="cards">${r.cards.map(k=>`<article class="card${k.badge?' top':''}">${k.badge?`<span class="badge">${k.badge}</span>`:''}${k.img?`<img class="dev" src="../media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Discuss my project':'Request a quote'}</a></article>`).join('')}</div>
  <p class="note">${r.u==='dig'?'Starting prices, options extra. Every project gets a free quote.':'Same prices as our WhatsApp Business catalogue.'}</p>${r.terms?`<div class="terms"><h4>Good to know</h4><ul>${r.terms.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>`).join('');
 document.getElementById('topWa').href=wa('Hello 360°FWI!');
 document.getElementById('dockWa').href=wa('Hello 360°FWI!');
@@ -695,33 +738,66 @@ function startGen(cid,rid){if(!genOn)genOn={};
   if(document.getElementById(rid).classList.contains('on'))requestAnimationFrame(draw);else genOn[cid]=false})();
 }
 
-/* demande de devis */
+/* demande de devis : panier de prestations */
 (function(){
- const f=document.getElementById('dform'),ps=document.getElementById('dPresta'),fs=document.getElementById('dForfait'),dd=document.getElementById('dDate'),dw=document.getElementById('dWarn'),pr=document.getElementById('dPrint');
- const opts=[];ps.innerHTML='<option value="">Choose…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','').replace('Sites web','Websites').replace('Logiciels','Software').replace('Assistants IA','AI assistants').replace('IA','AI').replace('Photobooth','Photo booth')+'">'+r.cards.filter(c=>c.h!=='Extra photos on site').map(c=>{opts.push(c);return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
- const fill=()=>{const c=opts[ps.value];fs.innerHTML=c?c.rows.map(r=>'<option>'+r[0]+' — '+r[1]+'</option>').join('')+'<option>Other / to be specified</option>':'<option value="">Choose a service first</option>';const booth=ps.selectedOptions[0]&&ps.selectedOptions[0].parentNode.label==='Photobooth';pr.closest('label').style.display=booth?'':'none';if(!booth)pr.checked=false};
+ const API='https://booth360-galerie.360fwi-workflow-mcp.workers.dev';
+ const f=document.getElementById('dform'),ps=document.getElementById('dPresta'),fs=document.getElementById('dForfait'),qs=document.getElementById('dQte'),dd=document.getElementById('dDate'),dw=document.getElementById('dWarn'),pr=document.getElementById('dPrint'),hr=document.getElementById('dHeure'),et=document.getElementById('dEtat');
+ const opts=[],panier=[];
+ ps.innerHTML='<option value="">Choose…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','').replace('Livre d\'or','Guest book').replace('IA','AI').replace('Photobooth','Photo booth')+'">'+r.cards.filter(c=>c.h!=='Extra photos on site').map(c=>{opts.push({c,salle:r.id});return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
+ const prix=t=>{t=String(t).replace(/[  ]/g,' ');let m=t.match(/€\s*(\d[\d,]*(?:\.\d+)?)/);if(m)return parseFloat(m[1].replace(/,/g,''));m=t.match(/(\d[\d ]*(?:,\d+)?)\s*€/);return m?parseFloat(m[1].replace(/ /g,'').replace(',','.')):null};
+ const flou=t=>/dès|from|à |to |sur devis|on quote|plus|demande|request/i.test(t);
+ const euros=n=>{const x=(Math.round(n*100)/100).toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});return false?x+' €':'€'+x};
+ const choix=()=>{const o=opts[ps.value];if(!o)return null;const k=+fs.value;const row=k>=0?o.c.rows[k]:null;return {prestation:o.c.h,forfait:row?row[0]:'Other / to be specified',prix:row?row[1]:'',quantite:+qs.value||1,salle:o.salle}};
+ const total=()=>{let n=0,approx=false,any=false;for(const l of panier){const p=prix(l.prix);if(p==null){approx=true;continue}any=true;n+=p*l.quantite;if(flou(l.prix))approx=true}return any?(approx?'from ':'')+euros(n):''};
+ const majBooth=()=>{const b=panier.some(l=>l.salle==='salle-photobooth')||(opts[ps.value]&&opts[ps.value].salle==='salle-photobooth');pr.closest('label').style.display=b?'':'none';if(!b)pr.checked=false};
+ const rendre=()=>{document.getElementById('dLignes').innerHTML=panier.map((l,i)=>'<li><span>'+l.quantite+' × '+l.prestation+' — '+l.forfait+'</span><b>'+(l.prix||'')+'</b><button type="button" data-x="'+i+'" aria-label="Remove">×</button></li>').join('');
+  document.getElementById('dVide').hidden=panier.length>0;const t=total(),e=document.getElementById('dTotal');e.hidden=!t;e.innerHTML='Estimated total : <b>'+t+'</b> at catalogue prices (travel and options extra; your quote is final).';
+  const seulLivre=panier.length>0&&panier.every(l=>l.salle==='salle-livre');hr.required=!seulLivre;majBooth()};
+ const fill=()=>{const o=opts[ps.value];fs.innerHTML=o?o.c.rows.map((r,i)=>'<option value="'+i+'">'+r[0]+' — '+r[1]+'</option>').join('')+'<option value="-1">Other / to be specified</option>':'<option value="">Choose a service first</option>';majBooth()};
  ps.addEventListener('change',fill);fill();
+ document.getElementById('dAjout').onclick=()=>{const c=choix();if(!c){ps.focus();ps.style.borderColor='#ff8a7a';return}ps.style.borderColor='';panier.push(c);ps.value='';qs.value='1';fill();rendre()};
+ document.getElementById('dLignes').onclick=e=>{const x=e.target.dataset&&e.target.dataset.x;if(x==null)return;panier.splice(+x,1);rendre()};
+ rendre();
  const t=new Date();dd.min=t.toISOString().slice(0,10);
  dd.addEventListener('change',()=>{const d=dd.value?new Date(dd.value+'T12:00'):null;dw.textContent=d&&d.getDay()===1?'We are closed on Mondays: choose another date or mention it in your message.':''});
- window.openDevis=function(name){setUniv('pv',false);show('studio',false);if(name){const i=opts.findIndex(c=>c.h===name);if(i>=0){ps.value=i;fill()}}setTimeout(()=>document.getElementById('devisBox').scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ window.openDevis=function(name){setUniv('pv',false);show('studio',false);if(name){const i=opts.findIndex(o=>o.c.h===name);if(i>=0){ps.value=i;fill()}}setTimeout(()=>document.getElementById('devisBox').scrollIntoView({behavior:'smooth',block:'start'}),60)};
  document.addEventListener('click',e=>{const a=e.target.closest('[data-devis]');if(!a)return;e.preventDefault();e.stopPropagation();openDevis(a.dataset.devis)},true);
- f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));f.querySelectorAll('[required]').forEach(x=>x.style.borderColor='');if(bad.length){bad.forEach(x=>x.style.borderColor='#ff8a7a');bad[0].focus();return}
-  const v=n=>(f.elements[n].value||'').trim(),c=opts[ps.value],dt=new Date(v('date')+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const L=['Hello 360FWI, here is my quote request:','','• Service: '+c.h,'• Package: '+v('forfait'),'• Date: '+dt,'• Start time: '+v('heure'),'• Venue: '+v('lieu')];
+ f.addEventListener('submit',async e=>{e.preventDefault();et.textContent='';
+  const enCours=choix();if(enCours&&!panier.some(l=>l.prestation===enCours.prestation&&l.forfait===enCours.forfait)){panier.push(enCours);ps.value='';fill();rendre()}
+  if(!panier.length){et.textContent='Add at least one service to your request.';ps.focus();return}
+  const bad=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));f.querySelectorAll('[required]').forEach(x=>x.style.borderColor='');if(bad.length){bad.forEach(x=>x.style.borderColor='#ff8a7a');bad[0].focus();return}
+  const v=n=>(f.elements[n].value||'').trim(),dt=new Date(v('date')+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),tt=total();
+  const L=['Hello 360FWI, here is my quote request:','','• Services:',...panier.map(l=>'   - '+l.quantite+' × '+l.prestation+' — '+l.forfait+(l.prix?' ('+l.prix+')':'')),'• Date: '+dt];
+  if(v('heure'))L.push('• Start time: '+v('heure'));L.push('• Venue: '+v('lieu'));
   if(v('event'))L.push('• Type of event: '+v('event'));
   if(pr.checked)L.push('• Extra photo prints: yes');
+  if(tt)L.push('• Estimated total: '+tt);
   L.push('','• Name: '+v('nom'),'• Mobile: '+v('tel'),'• E-mail: '+v('email'));
   if(v('msg'))L.push('','Message: '+v('msg'));
-  const via=(e.submitter&&e.submitter.dataset.via)||'wa';
-  if(via==='mail'){location.href='mailto:360fwi972@gmail.com?subject='+encodeURIComponent('Quote request – '+c.h+' – '+dt)+'&body='+encodeURIComponent(L.join('\n'))}
+  const corps={client:{nom:v('nom'),telephone:v('tel'),email:v('email'),date:v('date'),heure:v('heure'),lieu:v('lieu'),type:v('event')},lignes:panier.map(({salle,...l})=>l),message:[pr.checked?'• Extra photo prints: yes':'',v('msg')].filter(Boolean).join('\n'),total_estime:tt,page:location.pathname};
+  const envoyer=()=>fetch(API+'/commande',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corps),keepalive:true});
+  const via=(e.submitter&&e.submitter.dataset.via)||'site';
+  if(via==='site'){et.textContent='Sending…';try{const r=await envoyer();const j=await r.json();if(!r.ok)throw new Error(j.erreur);et.textContent=`Thank you! Your request no. ${j.numero} has been received: we will reply shortly with your quote.`}catch(err){et.textContent='Not sent (network?): use WhatsApp or e-mail just above.'}return}
+  envoyer().catch(()=>{});
+  if(via==='mail'){location.href='mailto:360fwi972@gmail.com?subject='+encodeURIComponent('Quote request – '+panier.map(l=>l.prestation).join(', ')+' – '+dt)+'&body='+encodeURIComponent(L.join('\n'))}
   else window.open(wa(L.join('\n')),'_blank','noopener')});
+})();
+
+/* avis clients */
+(function(){
+ const f=document.getElementById('aform'),E=document.getElementById('aEtoiles'),et=document.getElementById('aEtat');let note=0;
+ E.onclick=e=>{const n=+(e.target.dataset&&e.target.dataset.n);if(!n)return;note=n;[...E.children].forEach((b,i)=>b.classList.toggle('on',i<n))};
+ f.addEventListener('submit',async e=>{e.preventDefault();const v=n=>(f.elements[n].value||'').trim();
+  if(!note){et.textContent='Choose the number of stars first.';return}if(!v('nom')){f.elements.nom.style.borderColor='#ff8a7a';f.elements.nom.focus();return}f.elements.nom.style.borderColor='';et.textContent='Sending…';
+  try{const r=await fetch('https://booth360-galerie.360fwi-workflow-mcp.workers.dev/avis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({note,nom:v('nom'),texte:v('texte'),evenement:'',origine:'site'+(v('presta')?' · '+v('presta'):''),accord_site:f.elements.site.checked})});
+   if(!r.ok)throw 0;try{if(v('texte'))await navigator.clipboard.writeText(v('texte'))}catch(_){}et.textContent='Thank you so much! Your review is copied: tap “Also post it on Google” and paste it to help other clients find us.'}catch(_){et.textContent='Not sent (network?), please try again.'}});
 })();
 
 
 /* demande de projet (univers digital) */
 (function(){
  const f=document.getElementById('pform'),ts=document.getElementById('pType');
- ts.innerHTML='<option value="">Choose…</option>'+ROOMS.filter(r=>r.u==='dig').map(r=>'<optgroup label="'+r.name.replace('Salle ','').replace('Sites web','Websites').replace('Logiciels','Software').replace('Assistants IA','AI assistants').replace('IA','AI').replace('Photobooth','Photo booth')+'">'+r.cards.map(c=>'<option>'+c.h+'</option>').join('')+'</optgroup>').join('')+'<option>Other / not sure yet</option>';
+ ts.innerHTML='<option value="">Choose…</option>'+ROOMS.filter(r=>r.u==='dig').map(r=>'<optgroup label="'+r.name.replace('Salle ','').replace('Livre d\'or','Guest book').replace('Sites web','Websites').replace('Logiciels','Software').replace('Assistants IA','AI assistants').replace('IA','AI').replace('Photobooth','Photo booth')+'">'+r.cards.map(c=>'<option>'+c.h+'</option>').join('')+'</optgroup>').join('')+'<option>Other / not sure yet</option>';
  window.openProjet=function(name){setUniv('dig',false);show('studio',false);if(name)ts.value=name;setTimeout(()=>document.getElementById('projetBox').scrollIntoView({behavior:'smooth',block:'start'}),60)};
  document.addEventListener('click',e=>{const a=e.target.closest('[data-projet]');if(!a)return;e.preventDefault();e.stopPropagation();openProjet(a.dataset.projet)},true);
  f.addEventListener('submit',e=>{e.preventDefault();const req=[...f.querySelectorAll('[required]')];req.forEach(x=>x.style.borderColor='');const bad=req.filter(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));if(bad.length){bad.forEach(x=>x.style.borderColor='#ff8a7a');bad[0].focus();return}
