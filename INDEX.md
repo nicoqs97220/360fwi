@@ -104,3 +104,9 @@ Mis à jour le 05/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Aperçu local : launch.json `site-360fwi` (port 8792).
 - Page Google `livre-or-audio-mariage-martinique/` (générée par `outils/pages_seo.py`, image `media/livre-or-audio.jpg` faite à partir du dessin de la salle) : mots-clés livre d'or audio / vidéo / QR code / audio guestbook, prix particuliers et packs, FAQ. Liens ajoutés dans le menu des pages Google, le bloc `.seo` et le pied de page de l'accueil FR, le bloc `.seo` EN, `knowsAbout` et `hasOfferCatalog` FR/EN, sitemap.
 - Panier : le bouton « Envoyer ma demande » (envoi direct sans message) est retiré le 15/12/2026 ; restent WhatsApp et e-mail. Chaque demande est aussi enregistrée sur le serveur de la galerie (`/commande`, champ `via`) et visible dans l'onglet « Commandes et avis » de 360 FWI App.
+    
+## SEO local et national (16/12/2026)
+- Search Console : les pages Photobooth et Vidéobooth sont indexées. Le site et les pages dédiées répondent HTTP 200 ; aucun changement DNS ni redirection de l'ancien domaine.
+- Titres SEO raccourcis sur accueil FR/EN et pages Photobooth, Vidéobooth, livre d'or local. Navigation directe FR/EN au-dessus du carrousel ; intro accessible volontairement via « Revoir l'intro », le studio est visible par défaut. Les animations, univers, réservations, tarifs et formulaires sont conservés.
+- Nouvelle page `livre-or-numerique/` pour une clientèle à distance (France, Antilles, étranger), contenu et canonical distincts de `livre-or-audio-mariage-martinique/`. Les tarifs des deux pages proviennent de la même liste dans `outils/pages_seo.py`; liens internes FR/EN, navigation, pied de page, données structurées et sitemap mis à jour.
+- En cas d'évolution du livre d'or, modifier les textes et prix dans le générateur puis relancer `python outils/pages_seo.py`. Ne pas utiliser `outils/en_build.py` sans vérifier les modifications faites à la main.
