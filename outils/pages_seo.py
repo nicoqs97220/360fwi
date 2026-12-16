@@ -15,7 +15,7 @@ def esc(t):
 
 PAGES = [
  dict(slug='location-photobooth-martinique', menu='Photobooth', room='salle-photobooth',
-  title='Location photobooth Martinique (972) · photomaton, borne photo, borne selfie | 360FWI',
+  title='Location Photobooth Martinique | Dès 175 € | 360FWI',
   desc="Location photobooth en Martinique (972) : photomaton miroir, borne photo et borne selfie, impression instantanée. Mariage, anniversaire, entreprise. Dès 175 €.",
   h1='Location de photobooth et borne photo en Martinique',
   lead="360FWI loue des photobooths (on dit aussi photomaton, photo booth, borne photo ou borne selfie) pour vos événements en Martinique, en Guadeloupe et à Saint-Martin : photobooth miroir noir, photobooth miroir blanc en arche lumineuse et Mini-booth. Écran tactile, animations personnalisées, cadre à vos couleurs, impression instantanée sur place ou photos envoyées directement sur les téléphones de vos invités.",
@@ -69,7 +69,7 @@ PAGES = [
    ("Intervenez-vous hors Martinique ?", "Oui, en Guadeloupe et à Saint-Martin. Les frais de déplacement sont indiqués sur le devis."),
   ]),
  dict(slug='videobooth-360-martinique', menu='Videobooth 360', room='salle-360',
-  title='Location videobooth 360 Martinique (972) · plateforme 360, spinner 360, vidéo 360 | 360FWI',
+  title='Location Vidéobooth 360 Martinique | 360FWI',
   desc="Location videobooth 360 en Martinique (972) : plateforme 360 Big360 et Little360, vidéos au ralenti par QR code. Mariage, anniversaire, entreprise. Dès 200 €.",
   h1='Location de videobooth 360 en Martinique',
   lead="Vos invités montent sur la plateforme, le bras motorisé tourne autour d'eux et filme au ralenti : en quelques secondes, leur vidéo 360 est prête, avec musique et habillage, à partager par QR code. 360FWI installe et anime ses plateformes vidéo 360 (on dit aussi video booth, spinner 360, booth 360, 360 booth ou photobooth 360) en Martinique, en Guadeloupe et à Saint-Martin. Livraison, installation et animation incluses.",
@@ -120,11 +120,11 @@ PAGES = [
    ("Que faut-il prévoir sur place ?", "Une prise électrique et un accès véhicule au plus près (environ 200 kg de matériel). En extérieur, un abri couvert est obligatoire."),
    ("Intervenez-vous en Guadeloupe et à Saint-Martin ?", "Oui. Les frais de déplacement hors Martinique sont indiqués sur le devis."),
   ]),
- dict(slug='livre-or-audio-mariage-martinique', menu="Livre d'or", room='salle-livre',
-  title="Livre d'or audio et vidéo Martinique · audio guestbook mariage par QR code dès 39 € | 360FWI",
-  desc="Livre d'or audio et vidéo en Martinique : vos invités scannent un QR code et laissent un message vocal ou vidéo, sans application. Mariage, anniversaire. Dès 39 €.",
+ dict(slug='livre-or-audio-mariage-martinique', menu="Livre d'or Martinique", room='salle-livre',
+  title="Livre d'or audio et vidéo Martinique | 360FWI",
+  desc="Livre d'or audio et vidéo en Martinique : QR code personnalisé, messages des invités sans application pour mariage et anniversaire. Dès 39 €.",
   kw="livre d'or audio, livre d'or vidéo, livre d'or audio mariage, livre d'or vocal, livre d'or digital, livre d'or numérique, livre d'or QR code, livre d'or téléphone, audio guestbook, audio guest book, guestbook mariage, message vocal mariage, messages des invités, livre d'or mariage Martinique, livre d'or anniversaire, wedding planner Martinique, mariage Martinique, 972",
-  h1="Livre d'or audio et vidéo pour votre mariage en Martinique",
+  h1="Livre d'or audio et vidéo en Martinique pour vos événements",
   lead="Le livre d'or audio de 360FWI remplace le cahier et le téléphone à louer : vos invités scannent un QR code avec leur téléphone, écrivent leur nom et vous laissent un message vocal ou une courte vidéo, avec une photo souvenir s'ils le souhaitent. Aucune application à installer, aucun matériel à surveiller : tout le monde peut laisser son message en même temps. Vous retrouvez tous les messages sur votre page privée, à vos noms et à vos couleurs, et vous les téléchargez en un clic. Pour un mariage, un anniversaire, un baptême ou une soirée d'entreprise, en Martinique, en Guadeloupe ou ailleurs.",
   service="Livre d'or audio et vidéo", wa="Bonjour 360FWI, je souhaite un livre d'or audio et vidéo pour mon événement.",
   blocks=[
@@ -136,6 +136,10 @@ PAGES = [
    ]),
   ],
   guide=[
+   ("Livre d'or de mariage et d'anniversaire en Martinique", [
+     "Installez un chevalet ou une carte avec votre QR code près du livre d'or, du photobooth ou de la table d'accueil. Les invités enregistrent leurs vœux depuis leur téléphone. Pour un mariage, une communion, un anniversaire ou une réception professionnelle en Martinique, le QR code peut être associé aux galeries photo et vidéo 360 de 360FWI.",
+     "Vous organisez un événement ailleurs ? Notre livre d'or numérique peut aussi être commandé à distance, sans livraison de matériel.",
+   ]),
    ("Livre d'or audio, téléphone livre d'or ou livre d'or papier ?", [
      "Le téléphone livre d'or (audio guestbook) est un vieux combiné posé sur une table : un seul invité parle à la fois, il faut le louer, le surveiller et le rendre. Avec le livre d'or audio par QR code, chaque invité utilise son propre téléphone : il n'y a pas de file d'attente, les messages vidéo sont possibles, et rien n'est à transporter.",
      "Le même QR code peut aussi ouvrir les photos de votre photobooth et les vidéos de votre videobooth 360 : un seul QR code pour tous les souvenirs de votre événement.",
@@ -216,6 +220,59 @@ PAGES = [
   ]),
 ]
 
+
+# Page commerciale distincte pour les clients à distance. Les tarifs viennent de la page locale.
+LIVRE_LOCAL = next(p for p in PAGES if p['slug'] == 'livre-or-audio-mariage-martinique')
+PAGES.insert(PAGES.index(LIVRE_LOCAL)+1, dict(
+ slug='livre-or-numerique', menu="Livre d'or en ligne", room='salle-livre', remote=True,
+ title="Livre d'or numérique, audio et vidéo par QR code | 360FWI",
+ desc="Créez votre livre d'or numérique pour mariage ou événement : QR code, messages audio et vidéo, page privée et téléchargement. Dès 39 €, partout à distance.",
+ h1="Livre d'or numérique : audio et vidéo par QR code",
+ lead="Gardez les voix, les visages et les souvenirs de vos invités dans un livre d'or numérique personnalisé. Le service 360FWI est disponible à distance en France, dans les Antilles et ailleurs : aucun téléphone spécial à louer, aucun matériel à expédier. Vos proches ouvrent le QR code ou le lien dans le navigateur de leur téléphone, enregistrent leur message et peuvent ajouter une photo souvenir. Retrouvez tous vos messages sur une page privée que vous pouvez personnaliser et télécharger.",
+ service="Livre d'or numérique audio et vidéo", area_served=["France", "Martinique", "Guadeloupe", "Guyane", "Monde"],
+ wa="Bonjour 360FWI, je souhaite commander un livre d'or numérique audio et vidéo.",
+ blocks=[
+  ("Un livre d'or digital pour chaque événement", [
+   ("Mariage", "Collectez les vœux de votre famille et de vos amis le jour J. Présentez le QR code sur les tables, le faire-part ou à l'entrée de la réception."),
+   ("Anniversaire et fête de famille", "Réunissez les anecdotes et les messages des proches, même de ceux qui ne peuvent pas se déplacer."),
+   ("Entreprise et événement professionnel", "Offrez aux invités un espace de témoignages audio et vidéo pour une célébration, un départ à la retraite ou une soirée d'équipe."),
+   ("Création à distance", "Recevez les liens et QR codes, personnalisez votre page privée et partagez le code avec les invités, sans livraison ni installation physique."),
+  ]),
+  ("Ce que contient le livre d'or en ligne", [
+   ("Des voix et des images", "Messages vocaux jusqu'à 4 min 30, vidéos jusqu'à 1 min, nom de l'invité et photo souvenir facultative."),
+   ("Un espace à vos couleurs", "Personnalisez les noms, la date, la police, les couleurs, la photo de couverture et les photos souvenirs."),
+   ("Vos souvenirs à télécharger", "Réécoutez les messages et téléchargez-les en un clic au format ZIP pendant votre période d'accès."),
+  ]),
+ ],
+ guide=[
+  ("Livre d'or papier, téléphone audio ou QR code : lequel choisir ?", [
+   "Le livre d'or papier se conserve comme un objet, mais ne restitue pas la voix des invités. Le téléphone livre d'or permet un témoignage audio au même endroit. Le livre d'or numérique par QR code permet aux invités de participer sur leur propre appareil, y compris à distance et en parallèle.",
+   "Une connexion internet et l'autorisation d'utiliser le microphone ou la caméra sont nécessaires. Vous pouvez imprimer le QR code sur un support de votre choix et faire un essai avant l'événement.",
+  ]),
+  ("Organisateurs de mariage et wedding planners", [
+   "Proposez le livre d'or audio et vidéo à vos clients sans gérer un stock de téléphones ou de matériel. Nos packs de 5, 10 ou 20 QR codes sont réservés aux professionnels du mariage. La durée d'accès commence au premier message de chaque événement.",
+  ]),
+ ],
+ prices_h2="Tarifs du livre d'or numérique",
+ prices=LIVRE_LOCAL['prices'],
+ steps=[("Commandez","Choisissez la formule adaptée à votre événement et demandez votre QR code à 360FWI."),
+        ("Personnalisez","Ouvrez votre lien privé, choisissez vos couleurs, ajoutez les noms et la date."),
+        ("Partagez","Imprimez le QR code ou partagez le lien pour recueillir les messages audio et vidéo."),
+        ("Téléchargez","Retrouvez vos souvenirs et téléchargez-les avant la fin de votre période d'accès.")],
+ gal=[('livre-or-audio', "Exemple de livre d'or numérique par QR code proposé par 360FWI")],
+ gal_h2="Aperçu du livre d'or", gal_large=True,
+ zone=("Un livre d'or en ligne accessible partout","Le service est disponible à distance en France, en Martinique, en Guadeloupe, en Guyane et à l'étranger. Les invités peuvent participer sur un téléphone compatible connecté à internet."),
+ faq=[
+  ("Qu'est-ce qu'un livre d'or numérique ?", "Un espace en ligne où vos invités laissent des témoignages. Chez 360FWI, ils enregistrent un message audio ou vidéo et peuvent ajouter une photo souvenir, sans application à installer."),
+  ("Quelle différence entre un livre audio et un livre d'or audio ?", "Un livre audio est généralement la lecture enregistrée d'un ouvrage. Le livre d'or audio rassemble les messages vocaux personnels des invités d'un événement."),
+  ("Peut-on commander depuis la France ou ailleurs ?", "Oui. Le service est numérique : vous recevez les liens et le QR code à partager. Aucun matériel physique n'est à expédier."),
+  ("Combien coûte le livre d'or ?", "Les formules sont à 39 € pour 3 mois, 59 € pour 12 mois et 69 € pour 24 mois avec galerie des invités. La durée commence au premier message."),
+  ("Le livre d'or recueille-t-il des messages vidéo ?", "Oui, les invités peuvent envoyer un message vocal jusqu'à 4 min 30 ou une vidéo jusqu'à 1 min, avec une photo souvenir s'ils le souhaitent."),
+  ("Comment garder les souvenirs après l'événement ?", "Téléchargez l'ensemble des messages au format ZIP avant la fin de la durée d'accès. La page se ferme à son expiration, et les messages sont effacés définitivement 30 jours plus tard."),
+  ("Existe-t-il des packs professionnels ?", "Oui, les wedding planners peuvent choisir 5, 10 ou 20 QR codes avec des remises de 30 à 40 %. Chaque QR code est destiné à un événement."),
+ ],
+))
+
 CSS = """@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
 @font-face{font-family:Unbounded;font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#04060c;--bg2:#0a1020;--ink:#f4f6fb;--mut:#9aa6c4;--blue:#2a74d6;--yel:#f6d000;--line:rgba(120,160,255,.18)}
@@ -269,8 +326,8 @@ def page(p):
                 o['price'] = digits.replace(',', '.')
             offers.append(o)
     ld = [
-     {'@context': 'https://schema.org', '@type': 'Service', 'name': p['service'] + ' en Martinique', 'serviceType': p['service'],
-      'url': url, 'description': p['desc'], 'areaServed': 'Martinique',
+     {'@context': 'https://schema.org', '@type': 'Service', 'name': p['service'] if p.get('remote') else p['service'] + ' en Martinique', 'serviceType': p['service'],
+      'url': url, 'description': p['desc'], 'areaServed': p.get('area_served', 'Martinique'),
       'provider': {'@type': 'LocalBusiness', '@id': LB_ID, 'name': '360°FWI', 'alternateName': '360FWI', 'url': SITE, 'telephone': '+596696968984',
                    'image': SITE + 'media/logo-3d.jpg', 'hasMap': 'https://maps.google.com/?cid=6111253638275818165',
                    'address': {'@type': 'PostalAddress', 'streetAddress': "35 Lotissement L'Autre Bord", 'addressLocality': 'La Trinité', 'postalCode': '97220', 'addressRegion': 'Martinique', 'addressCountry': 'MQ'}},
@@ -312,7 +369,14 @@ def page(p):
     w('<nav class="fil" aria-label="Fil d\'Ariane"><a href="../">360FWI</a> › %s</nav>' % esc(p['h1']))
     w('<h1>%s</h1>' % esc(p['h1']))
     w('<p class="lead">%s</p>' % esc(p['lead']))
-    w('<div class="cta"><a class="btn" href="../#studio">Voir les disponibilités et demander un devis</a><a class="btn wa" href="%s">Devis sur WhatsApp</a><a class="btn ghost" href="../#%s">Voir les vidéos</a></div>' % (esc(wa), p['room']))
+    if p['room'] == 'salle-livre':
+        w('<div class="cta"><a class="btn" href="../#salle-livre">Voir les formules et demander un devis</a><a class="btn wa" href="%s">Devis sur WhatsApp</a></div>' % esc(wa))
+        if p.get('remote'):
+            w('<p>Vous préparez un événement en Martinique ? <a href="../livre-or-audio-mariage-martinique/">Voir le livre d’or audio en Martinique et nos animations locales</a>.</p>')
+        else:
+            w('<p>Vous organisez un événement hors Martinique ? <a href="../livre-or-numerique/">Découvrez le livre d’or numérique disponible à distance</a>.</p>')
+    else:
+        w('<div class="cta"><a class="btn" href="../#studio">Voir les disponibilités et demander un devis</a><a class="btn wa" href="%s">Devis sur WhatsApp</a><a class="btn ghost" href="../#%s">Voir les vidéos</a></div>' % (esc(wa), p['room']))
     for title, items in p['blocks']:
         w('<h2>%s</h2>\n<div class="grid">' % esc(title))
         for h, t in items:
@@ -358,7 +422,10 @@ def page(p):
     w('</div>')
     if p.get('zone'):
         zt, zp = p['zone']
-        w('<h2>%s</h2>\n<p>%s%s. Nous sommes basés à La Trinité.</p>' % (esc(zt), esc(zp), esc(', '.join(COMMUNES))))
+        if p.get('remote'):
+            w('<h2>%s</h2>\n<p>%s</p>' % (esc(zt), esc(zp)))
+        else:
+            w('<h2>%s</h2>\n<p>%s%s. Nous sommes basés à La Trinité.</p>' % (esc(zt), esc(zp), esc(', '.join(COMMUNES))))
     if p.get('events'):
         for gh, paras in PRATIQUE:
             w('<h2>%s</h2>' % esc(gh))
@@ -369,8 +436,12 @@ def page(p):
     for q, a in p['faq']:
         w('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)))
     w('<h2>Réservez ou demandez votre devis</h2>')
-    w('<p>Téléphone et WhatsApp : <a href="tel:+596696968984"><b>%s</b></a> · E-mail : <a href="mailto:%s"><b>%s</b></a> · Fermé le lundi · Acompte de 50 %% pour bloquer la date.</p>' % (TEL, MAIL, MAIL))
-    w('<div class="cta"><a class="btn" href="../#studio">Calendrier des disponibilités et devis</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
+    if p['room'] == 'salle-livre':
+        w('<p>Téléphone et WhatsApp : <a href="tel:+596696968984"><b>%s</b></a> · E-mail : <a href="mailto:%s"><b>%s</b></a> · Retrouvez les modalités dans nos <a href="../conditions-generales.html#livre-or">conditions générales</a>.</p>' % (TEL, MAIL, MAIL))
+        w('<div class="cta"><a class="btn" href="../#salle-livre">Choisir votre formule</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
+    else:
+        w('<p>Téléphone et WhatsApp : <a href="tel:+596696968984"><b>%s</b></a> · E-mail : <a href="mailto:%s"><b>%s</b></a> · Fermé le lundi · Acompte de 50 %% pour bloquer la date.</p>' % (TEL, MAIL, MAIL))
+        w('<div class="cta"><a class="btn" href="../#studio">Calendrier des disponibilités et devis</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
     w('<h2>Nos autres prestations</h2>\n<div class="autres">')
     for q in PAGES:
         if q['slug'] != p['slug']:
