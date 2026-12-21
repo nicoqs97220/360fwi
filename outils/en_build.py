@@ -5,8 +5,8 @@ s=open(src,encoding='utf-8').read()
 T=[
 # head
 ('<html lang="fr">','<html lang="en">'),
-('<title>360°FWI · Photobooth, vidéo 360, IA et création de sites web en Martinique</title>','<title>360°FWI · Photo booth, 360 video booth, AI videos and websites · Martinique</title>'),
-('<meta property="og:title" content="360°FWI · Photobooth, vidéo 360, IA et sites web">','<meta property="og:title" content="360°FWI · Photo booth, 360 video, AI and websites">'),
+('<title>360FWI · Photobooth, vidéo 360, IA et création de sites web en Martinique</title>','<title>360FWI · Photo booth, 360 video booth, AI videos and websites · Martinique</title>'),
+('<meta property="og:title" content="360FWI · Photobooth, vidéo 360, IA et sites web">','<meta property="og:title" content="360FWI · Photo booth, 360 video, AI and websites">'),
 ('<meta property="og:description" content="Vidéos 360, photobooths, photo et vidéo, créations IA, sites web, logiciels et assistants IA sur mesure.">','<meta property="og:description" content="360 videos, photo booths, photo and video, AI creations, websites, custom software and AI assistants.">'),
 ('<meta property="og:url" content="https://360fwi972.com/">','<meta property="og:url" content="https://360fwi972.com/en/">'),
 ('<meta property="og:locale" content="fr_FR">','<meta property="og:locale" content="en_US">'),
@@ -15,9 +15,9 @@ T=[
 ('<div class="line"><span>Un studio.</span></div>','<div class="line"><span>One studio.</span></div>'),
 ('<div class="line"><span>Une caméra qui tourne <b>à 360°</b>.</span></div>','<div class="line"><span>A camera that spins <b>360°</b>.</span></div>'),
 ('<div class="line"><span>Une <b>intelligence artificielle</b> qui imagine.</span></div>','<div class="line"><span>An <b>artificial intelligence</b> that imagines.</span></div>'),
-('<div class="line"><span>Bienvenue chez <b>360°FWI</b>.</span></div>','<div class="line"><span>Welcome to <b>360°FWI</b>.</span></div>'),
+('<div class="line"><span>Bienvenue chez <b>360FWI</b>.</span></div>','<div class="line"><span>Welcome to <b>360FWI</b>.</span></div>'),
 ('>Entrer dans le studio<','>Enter the studio<'),('>Passer l\'intro<','>Skip intro<'),
-('aria-label="360°FWI, retour au studio"','aria-label="360°FWI, back to the studio"'),
+('aria-label="360FWI, retour au studio"','aria-label="360FWI, back to the studio"'),
 ('aria-label="Nous contacter"','aria-label="Contact us"'),('>Appeler<br>','>Call<br>'),('>WhatsApp<br><b>Écrire</b>','>WhatsApp<br><b>Message</b>'),
 ('aria-label="Le studio"','aria-label="The studio"'),
 # hero
@@ -77,8 +77,8 @@ T=[
 ('<h3>Parlons de votre projet</h3>','<h3>Let\'s talk about your project</h3>'),('Réservations et devis sur WhatsApp : réponse rapide, formules et disponibilités.','Bookings and quotes on WhatsApp: fast reply, packages and availability.'),
 ('>Demander un devis</a><a class="btn ghost" href="tel:+596696968984">Appeler le +596 696 96 89 84</a><a class="btn wa" id="footWa" href="#">Écrire sur WhatsApp</a>','>Request a quote</a><a class="btn ghost" href="tel:+596696968984">Call +596 696 96 89 84</a><a class="btn wa" id="footWa" href="#">Message on WhatsApp</a>'),
 ('<li>Téléphone et WhatsApp : <b>+596 696 96 89 84</b></li><li>E-mail : ','<li>Phone and WhatsApp: <b>+596 696 96 89 84</b></li><li>E-mail: '),
-('<h3>Bon à savoir</h3><ul><li>Acompte de 50 % · date et créneau validés au préalable · solde avant la prestation (particuliers)</li><li>Annulation 7 jours ou plus avant : 50 % de l\'acompte remboursé · moins de 7 jours : non remboursé</li><li>Prévoir une prise électrique, un stationnement proche et un espace sec et couvert (environ 200 kg de matériel)</li><li>Matériel électrique : pas d\'utilisation sous la pluie. En extérieur (plage, jardin…), un chapiteau ou barnum dédié à 360°FWI est obligatoire</li><li><a href="conditions-generales.html">Conditions générales de prestation</a></li></ul>',
- '<h3>Good to know</h3><ul><li>50% deposit · date and time slot confirmed beforehand · balance before the event (private clients)</li><li>Cancellation 7 days or more before: 50% of the deposit refunded · less than 7 days: not refunded</li><li>Please provide a power outlet, nearby parking and a dry, covered space (about 200 kg of equipment)</li><li>Electrical equipment: no use in the rain. Outdoors (beach, garden…), a tent or gazebo dedicated to 360°FWI is required</li><li><a href="conditions-generales.html">Terms and conditions (French)</a></li></ul>'),
+('<h3>Bon à savoir</h3><ul><li>Acompte de 50 % · date et créneau validés au préalable · solde avant la prestation (particuliers)</li><li>Annulation 7 jours ou plus avant : 50 % de l\'acompte remboursé · moins de 7 jours : non remboursé</li><li>Prévoir une prise électrique, un stationnement proche et un espace sec et couvert (environ 200 kg de matériel)</li><li>Matériel électrique : pas d\'utilisation sous la pluie. En extérieur (plage, jardin…), un chapiteau ou barnum dédié à 360FWI est obligatoire</li><li><a href="conditions-generales.html">Conditions générales de prestation</a></li></ul>',
+ '<h3>Good to know</h3><ul><li>50% deposit · date and time slot confirmed beforehand · balance before the event (private clients)</li><li>Cancellation 7 days or more before: 50% of the deposit refunded · less than 7 days: not refunded</li><li>Please provide a power outlet, nearby parking and a dry, covered space (about 200 kg of equipment)</li><li>Electrical equipment: no use in the rain. Outdoors (beach, garden…), a tent or gazebo dedicated to 360FWI is required</li><li><a href="conditions-generales.html">Terms and conditions (French)</a></li></ul>'),
 ('<h3>Où</h3><ul><li>Événements : Martinique, Guadeloupe, Saint-Martin</li><li>Production IA, sites web et logiciels : partout dans le monde</li></ul>','<h3>Where</h3><ul><li>Events: Martinique, Guadeloupe, Saint-Martin</li><li>AI production, websites and software: worldwide</li></ul>'),
 ('<h3>Suivez-nous</h3>','<h3>Follow us</h3>'),('>Catalogue WhatsApp</a></li>','>WhatsApp catalogue</a></li>'),
 ('>Mentions légales et confidentialité</a>','>Legal notice and privacy (French)</a>'),
@@ -156,7 +156,7 @@ T=[
 ("<span class=\"go\">Entrer →</span>","<span class=\"go\">Enter →</span>"),("← Retour au studio","← Back to the studio"),
 ("'Parler de mon projet':'Demander un devis'","'Discuss my project':'Request a quote'"),
 ("'Prix de départ, hors options. Chaque projet fait l\\'objet d\\'un devis gratuit.':'Tarifs identiques à notre catalogue WhatsApp Business.'","'Starting prices, options extra. Every project gets a free quote.':'Same prices as our WhatsApp Business catalogue.'"),
-("wa('Bonjour 360°FWI !')","wa('Hello 360°FWI!')"),("wa('Bonjour 360°FWI, j\\'aimerais un devis.')","wa('Hello 360°FWI, I would like a quote.')"),
+("wa('Bonjour 360FWI !')","wa('Hello 360FWI!')"),("wa('Bonjour 360FWI, j\\'aimerais un devis.')","wa('Hello 360FWI, I would like a quote.')"),
 # HERO dict
 ("pv:['Vidéos 360, photobooths, photo, vidéo et <em>créations IA</em>','Animations pour vos événements, productions vidéo et créations IA pour vos marques. Entrez dans le studio : chaque porte ouvre une salle avec ses exemples et ses formules.']",
  "pv:['360 videos, photo booths, photo, video and <em>AI creations</em>','Entertainment for your events, video production and AI creations for your brands. Step into the studio: each door opens a room with examples and packages.']"),
@@ -194,7 +194,7 @@ for fr,en in [("name:'Salle 360'","name:'Salle 360'")]: pass
 s=s.replace(".replace('Salle ','')",".replace('Salle ','').replace('Sites web','Websites').replace('Logiciels','Software').replace('Assistants IA','AI assistants').replace('IA','AI').replace('Photobooth','Photo booth')")
 s=s.replace('aria-label="${r.name}"','aria-label="${r.name.replace(\'Salle \',\'\')} room"')
 # meta description + json-ld description (english)
-s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="360°FWI: event entertainment in Martinique, Guadeloupe and Saint-Martin (360 video booth Big360 and Little360, mirror photo booth, Mini-booth), photo and video, AI videos and images, websites, custom software and AI assistants for businesses worldwide. Online quote, WhatsApp +596 696 96 89 84.">',s,count=1)
+s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="360FWI: event entertainment in Martinique, Guadeloupe and Saint-Martin (360 video booth Big360 and Little360, mirror photo booth, Mini-booth), photo and video, AI videos and images, websites, custom software and AI assistants for businesses worldwide. Online quote, WhatsApp +596 696 96 89 84.">',s,count=1)
 # paths
 for a,b in [('src="media/','src="../media/'),("'media/","'../media/"),('href="docs/','href="../docs/'),('href="favicon.png"','href="../favicon.png"'),("DISPO_URL='dispo.json'","DISPO_URL='../dispo.json'"),('href="mentions-legales.html"','href="../mentions-legales.html"'),('href="conditions-generales.html"','href="../conditions-generales.html"'),('src="media/${k.img}','src="../media/${k.img}')]:
     s=s.replace(a,b)
