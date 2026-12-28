@@ -110,3 +110,8 @@ Mis à jour le 05/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - Titres SEO raccourcis sur accueil FR/EN et pages Photobooth, Vidéobooth, livre d'or local. Navigation directe FR/EN au-dessus du carrousel ; intro accessible volontairement via « Revoir l'intro », le studio est visible par défaut. Les animations, univers, réservations, tarifs et formulaires sont conservés.
 - Nouvelle page `livre-or-numerique/` pour une clientèle à distance (France, Antilles, étranger), contenu et canonical distincts de `livre-or-audio-mariage-martinique/`. Les tarifs des deux pages proviennent de la même liste dans `outils/pages_seo.py`; liens internes FR/EN, navigation, pied de page, données structurées et sitemap mis à jour.
 - En cas d'évolution du livre d'or, modifier les textes et prix dans le générateur puis relancer `python outils/pages_seo.py`. Ne pas utiliser `outils/en_build.py` sans vérifier les modifications faites à la main.
+
+## Mon Photobooth Perso et commande du livre d'or (28/12/2026)
+- `mon-photobooth-perso/` : page de l'application, bouton « Bientôt disponible » (pas de prix, pas de lien App Store tant que NicosS ne l'a pas publiée).
+- Formulaire `#commander` sur les deux pages du livre d'or : constante `FORM_LIVRE` de `outils/pages_seo.py`, envoi vers `/livre-commande` du serveur booth360-galerie, puis page de suivi du client. Gestion : page PC de 360 FWI App, onglet « Tous les livres d'or ».
+- Vidéos de présentation : `media/presentation-photobooth-perso.mp4` et `media/presentation-livre-or.mp4`, affichées seulement si le fichier existe quand on relance `pages_seo.py`.

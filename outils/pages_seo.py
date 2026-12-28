@@ -255,7 +255,7 @@ PAGES.insert(PAGES.index(LIVRE_LOCAL)+1, dict(
  ],
  prices_h2="Tarifs du livre d'or numérique",
  prices=LIVRE_LOCAL['prices'],
- steps=[("Commandez","Choisissez la formule adaptée à votre événement et demandez votre QR code à 360FWI."),
+ steps=[("Commandez","Remplissez le formulaire, réglez la facture reçue : votre QR code s'affiche sur votre page de suivi."),
         ("Personnalisez","Ouvrez votre lien privé, choisissez vos couleurs, ajoutez les noms et la date."),
         ("Partagez","Imprimez le QR code ou partagez le lien pour recueillir les messages audio et vidéo."),
         ("Téléchargez","Retrouvez vos souvenirs et téléchargez-les avant la fin de votre période d'accès.")],
@@ -272,6 +272,53 @@ PAGES.insert(PAGES.index(LIVRE_LOCAL)+1, dict(
   ("Existe-t-il des packs professionnels ?", "Oui, les wedding planners peuvent choisir 5, 10 ou 20 QR codes avec des remises de 30 à 40 %. Chaque QR code est destiné à un événement."),
  ],
 ))
+
+PAGES.insert(1, dict(
+ slug='mon-photobooth-perso', menu='Mon Photobooth Perso', room='app', app=True,
+ title="Mon Photobooth Perso : l'application photobooth | 360FWI",
+ desc="Mon Photobooth Perso, by 360 FWI : votre iPhone ou votre iPad devient un photobooth. Cadres, bandelettes, GIF, QR code et galerie en ligne. Bientôt disponible.",
+ h1="Mon Photobooth Perso : votre iPhone ou votre iPad devient un photobooth",
+ lead="Faites votre photobooth vous-même, avec votre propre appareil. Vous préparez votre fête en quelques minutes, vos invités posent, et chacun récupère sa photo en scannant un QR code. Application by 360 FWI, pour iPhone et iPad.",
+ service='Application photobooth', area_served=["Martinique", "France"], wa="Bonjour 360FWI, prévenez-moi quand l'application Mon Photobooth Perso sera disponible.",
+ blocks=[("Ce que fait l'application", [
+   ("Photos, bandelettes et GIF", "Une photo seule, plusieurs photos sur une bandelette, un boomerang ou un GIF animé : vous choisissez."),
+   ("Votre cadre, vos couleurs", "Des cadres prêts à l'emploi, vos fonds, vos textes, des autocollants, des filtres et votre propre image."),
+   ("Un QR code pour chaque invité", "Chacun scanne et récupère sa photo sur son téléphone, sans rien installer."),
+   ("Toute la fête en ligne", "Une galerie regroupe les photos de la fête pendant 30 jours, avec un seul lien à partager."),
+   ("Impression possible", "Si vous avez une imprimante compatible AirPrint sur le même Wi-Fi, l'application imprime les photos."),
+   ("Compteur de photos", "Vous savez toujours combien de photos ont été prises."),
+ ])],
+ guide=[("Mon Photobooth Perso ou un photobooth 360FWI sur place ?", [
+   "Avec Mon Photobooth Perso, vous gérez tout avec votre iPhone ou votre iPad. C'est la solution pour une fête à la maison ou un petit budget.",
+   "Avec la location, 360FWI vient avec le matériel, l'installation et l'impression des photos sur place."])],
+ prices=[], steps=[("Préparez","Donnez un nom à votre fête, choisissez votre cadre et vos couleurs."),("Posez","Installez l'appareil sur un pied : vos invités touchent l'écran et prennent la pose."),("Partagez","Un QR code s'affiche : chacun récupère sa photo.")],
+ gal=[('mon-photobooth-perso', "Mon Photobooth Perso, l'application photobooth by 360 FWI")], gal_h2="Aperçu", gal_large=True,
+ faq=[
+  ("Quand l'application sera-t-elle disponible ?", "Bientôt. Écrivez-nous sur WhatsApp et nous vous prévenons dès qu'elle est disponible."),
+  ("Sur quels appareils fonctionne-t-elle ?", "Sur iPhone et iPad, avec iOS 16 ou une version plus récente."),
+  ("Mes invités doivent-ils installer quelque chose ?", "Non. Ils scannent le QR code avec l'appareil photo de leur téléphone et la photo s'ouvre dans le navigateur."),
+  ("Pour combien de temps puis-je l'utiliser ?", "Vous choisirez la durée : un événement, une semaine, un mois, six mois ou un an."),
+  ("Combien de temps les photos restent-elles en ligne ?", "30 jours. Pensez à les télécharger avant."),
+ ]))
+
+GALERIE = 'https://booth360-galerie.360fwi-workflow-mcp.workers.dev'
+FORM_LIVRE = """<section id="commander"><h2>Commander mon livre d'or</h2>
+<p>Préparez votre livre d'or ici. Vous recevez ensuite la facture. Dès qu'elle est réglée, votre livre s'ouvre et votre QR code s'affiche sur votre page de suivi.</p>
+<form class="fl" id="fl"><label>Noms à afficher<input name="noms" required maxlength="100" placeholder="Léa &amp; Marc" autocomplete="off"></label>
+<label>Date de l'événement<input name="date" type="date" required></label>
+<fieldset><legend>Votre formule</legend><label class="ch"><input type="radio" name="formule" value="essentiel"> <span><b>Essentiel</b> 3 mois</span> <i>39 €</i></label><label class="ch"><input type="radio" name="formule" value="classique" checked> <span><b>Classique</b> 12 mois</span> <i>59 €</i></label><label class="ch"><input type="radio" name="formule" value="premium"> <span><b>Premium</b> 24 mois, avec la galerie des invités</span> <i>69 €</i></label></fieldset>
+<label>Votre photo de couverture (facultatif)<input name="photo" type="file" accept="image/*"></label>
+<label>Votre e-mail<input name="mail" type="email" required maxlength="120" autocomplete="email"></label>
+<label>Votre téléphone<input name="telephone" type="tel" required maxlength="30" autocomplete="tel"></label>
+<label>Un message pour nous (facultatif)<textarea name="message" rows="3" maxlength="600"></textarea></label>
+<label class="ch"><input type="checkbox" required> <span>J'accepte les <a href="../conditions-generales.html#livre-or" target="_blank">conditions générales</a>. Mes informations servent uniquement à préparer ma commande (<a href="../confidentialite.html" target="_blank">confidentialité</a>).</span></label>
+<p class="err" id="flErr" role="alert"></p><button class="btn" id="flGo">Envoyer ma commande</button></form>
+<div class="ok" id="flOk" hidden tabindex="-1"><h3>Votre livre d'or est prêt</h3><p>Vous allez recevoir la facture. Dès qu'elle est réglée, votre QR code, votre lien et les explications s'affichent sur votre page de suivi.</p><p id="flMail"></p><p><b>Gardez ce lien :</b> c'est là que vous retrouverez tout.</p><p><a class="btn" id="flSuivi" href="#">Ouvrir ma page de suivi</a> <button class="btn ghost" type="button" id="flCopie">Copier le lien</button></p><p>Numéro de commande : <b id="flNum"></b></p></div></section>
+<script>(()=>{const f=document.getElementById("fl"),e=document.getElementById("flErr"),b=document.getElementById("flGo");
+const photo=async x=>{if(!x)return "";const i=await createImageBitmap(x).catch(()=>null);if(!i)throw Error("Photo illisible : choisissez une image JPG ou PNG.");for(const [m,q] of [[1600,.85],[1200,.8],[900,.7]]){const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",q);if(d.length<1900000)return d}throw Error("Photo trop lourde : choisissez-en une plus petite.")};
+f.addEventListener("submit",async v=>{v.preventDefault();e.textContent="";b.disabled=true;b.textContent="Envoi…";try{const d=new FormData(f),o={};for(const k of ["noms","date","formule","mail","telephone","message"])o[k]=d.get(k)||"";const p=d.get("photo");o.photo=await photo(p&&p.size?p:null);
+const r=await fetch("GALERIE/livre-commande",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(o)}),j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw Error(j.erreur||"Envoi impossible. Réessayez ou écrivez-nous sur WhatsApp.");
+document.getElementById("flSuivi").href=j.suivi;document.getElementById("flNum").textContent=j.numero;document.getElementById("flMail").textContent=j.mail?"Un e-mail avec ce lien vient de partir à "+o.mail+".":"";document.getElementById("flCopie").onclick=async a=>{const t=a.currentTarget;await navigator.clipboard.writeText(j.suivi);t.textContent="Lien copié"};f.hidden=true;const k=document.getElementById("flOk");k.hidden=false;k.focus();k.scrollIntoView({block:"center"})}catch(x){e.textContent=x instanceof TypeError?"Pas de connexion. Réessayez dans un instant.":x.message}finally{b.disabled=false;b.textContent="Envoyer ma commande"}})})();</script>""".replace('GALERIE', GALERIE)
 
 CSS = """@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
 @font-face{font-family:Unbounded;font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format("woff2")}
@@ -294,6 +341,10 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:7px 0;borde
 details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:#dfe5f5;margin:10px 0 0}
 .autres{display:flex;gap:10px;flex-wrap:wrap}.autres a{padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
 footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--mut);font-size:14px;text-align:center}footer a{color:var(--mut);display:inline-block;padding:8px 4px}footer .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-bottom:8px}footer .fnav a{color:var(--ink)}
+.btn.soon{background:transparent;color:var(--yel);border:2px solid var(--yel);cursor:default}button.btn{border:0;font:700 16px Inter,sans-serif;cursor:pointer}button.btn.ghost{border:1px solid var(--line)}button.btn:disabled{opacity:.6}
+.fl,.ok{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:640px}.fl{display:grid;gap:16px}.fl[hidden],.ok[hidden]{display:none}.fl label{font-weight:600}.fl input:not([type=radio]):not([type=checkbox]),.fl textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid rgba(120,160,255,.45);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
+.fl fieldset{border:0;padding:0;margin:0}.fl legend{font-weight:600;margin-bottom:6px}.fl .ch{display:flex;gap:10px;align-items:center;padding:10px 0;font-weight:400}.fl .ch span{flex:1}.fl .ch i{font-style:normal;font-weight:700;color:var(--yel)}.fl .ch input{width:20px;height:20px;flex:none;accent-color:var(--yel)}.err{color:#ff9c9c;margin:0}.err:empty{display:none}.fl .btn{justify-self:start}
+.pres{max-width:360px;margin:0}.pres video{width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#000}
 @media(max-width:640px){header{padding:10px 14px}header .btn.ghost{display:none}header .btn{padding:8px 14px}header a.logo{font-size:16px}header img{width:auto;height:32px}nav.menu{padding:2px 14px;gap:0 14px}}"""
 
 LB_ID = SITE + '#entreprise'
@@ -331,7 +382,7 @@ def page(p):
       'provider': {'@type': 'LocalBusiness', '@id': LB_ID, 'name': '360°FWI', 'alternateName': '360FWI', 'url': SITE, 'telephone': '+596696968984',
                    'image': SITE + 'media/logo-3d.jpg', 'hasMap': 'https://maps.google.com/?cid=6111253638275818165',
                    'address': {'@type': 'PostalAddress', 'streetAddress': "35 Lotissement L'Autre Bord", 'addressLocality': 'La Trinité', 'postalCode': '97220', 'addressRegion': 'Martinique', 'addressCountry': 'MQ'}},
-      'offers': offers},
+      **({'offers': offers} if offers else {})},
      {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
        {'@type': 'ListItem', 'position': 1, 'name': '360FWI', 'item': SITE},
        {'@type': 'ListItem', 'position': 2, 'name': p['h1'], 'item': url}]},
@@ -369,14 +420,21 @@ def page(p):
     w('<nav class="fil" aria-label="Fil d\'Ariane"><a href="../">360FWI</a> › %s</nav>' % esc(p['h1']))
     w('<h1>%s</h1>' % esc(p['h1']))
     w('<p class="lead">%s</p>' % esc(p['lead']))
-    if p['room'] == 'salle-livre':
-        w('<div class="cta"><a class="btn" href="../#salle-livre">Voir les formules et demander un devis</a><a class="btn wa" href="%s">Devis sur WhatsApp</a></div>' % esc(wa))
+    if p.get('app'):
+        w('<div class="cta"><span class="btn soon">Bientôt disponible</span><a class="btn wa" href="%s">Prévenez-moi sur WhatsApp</a></div>' % esc(wa))
+    elif p['room'] == 'salle-livre':
+        w('<div class="cta"><a class="btn" href="#commander">Commander mon livre d\'or</a><a class="btn wa" href="%s">Devis sur WhatsApp</a></div>' % esc(wa))
         if p.get('remote'):
             w('<p>Vous préparez un événement en Martinique ? <a href="../livre-or-audio-mariage-martinique/">Voir le livre d’or audio en Martinique et nos animations locales</a>.</p>')
         else:
             w('<p>Vous organisez un événement hors Martinique ? <a href="../livre-or-numerique/">Découvrez le livre d’or numérique disponible à distance</a>.</p>')
     else:
         w('<div class="cta"><a class="btn" href="../#studio">Voir les disponibilités et demander un devis</a><a class="btn wa" href="%s">Devis sur WhatsApp</a><a class="btn ghost" href="../#%s">Voir les vidéos</a></div>' % (esc(wa), p['room']))
+    pres = {'app': 'presentation-photobooth-perso', 'salle-livre': 'presentation-livre-or'}.get(p['room'])
+    if pres and os.path.exists('media/%s.mp4' % pres):
+        w('<h2>La présentation en vidéo</h2>\n<figure class="pres"><video controls preload="none" playsinline width="360" height="640" poster="../media/%s.jpg"><source src="../media/%s.mp4" type="video/mp4"></video></figure>' % (pres, pres))
+    if p['room'] == 'salle-livre':
+        w(FORM_LIVRE)
     for title, items in p['blocks']:
         w('<h2>%s</h2>\n<div class="grid">' % esc(title))
         for h, t in items:
@@ -391,13 +449,15 @@ def page(p):
         w('<h2>%s</h2>' % esc(gh))
         for para in paras:
             w('<p>%s</p>' % esc(para))
-    w('<h2>%s</h2>\n<div class="grid">' % esc(p.get('prices_h2') or 'Tarifs ' + p['service'].lower()))
+    if p['prices']:
+        w('<h2>%s</h2>\n<div class="grid">' % esc(p.get('prices_h2') or 'Tarifs ' + p['service'].lower()))
     for name, d, rows in p['prices']:
         w('<div class="card"><h3>%s</h3><p>%s</p><table>' % (esc(name), esc(d)))
         for lab, price in rows:
             w('<tr><td>%s</td><td>%s</td></tr>' % (esc(lab), esc(price)))
         w('</table></div>')
-    w('</div>')
+    if p['prices']:
+        w('</div>')
     w('<h2>Comment ça se passe</h2>\n<ol class="steps">')
     for h, t in p['steps']:
         w('<li><b>%s</b>%s</li>' % (esc(h), esc(t)))
@@ -435,10 +495,12 @@ def page(p):
     w('<h2>Questions fréquentes</h2>')
     for q, a in p['faq']:
         w('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)))
-    w('<h2>Réservez ou demandez votre devis</h2>')
-    if p['room'] == 'salle-livre':
+    w('<h2>%s</h2>' % ('Être prévenu de la sortie' if p.get('app') else 'Réservez ou demandez votre devis'))
+    if p.get('app'):
+        w('<div class="cta"><span class="btn soon">Bientôt disponible</span><a class="btn wa" href="%s">Prévenez-moi sur WhatsApp</a></div>' % esc(wa))
+    elif p['room'] == 'salle-livre':
         w('<p>Téléphone et WhatsApp : <a href="tel:+596696968984"><b>%s</b></a> · E-mail : <a href="mailto:%s"><b>%s</b></a> · Retrouvez les modalités dans nos <a href="../conditions-generales.html#livre-or">conditions générales</a>.</p>' % (TEL, MAIL, MAIL))
-        w('<div class="cta"><a class="btn" href="../#salle-livre">Choisir votre formule</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
+        w('<div class="cta"><a class="btn" href="#commander">Commander mon livre d\'or</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
     else:
         w('<p>Téléphone et WhatsApp : <a href="tel:+596696968984"><b>%s</b></a> · E-mail : <a href="mailto:%s"><b>%s</b></a> · Fermé le lundi · Acompte de 50 %% pour bloquer la date.</p>' % (TEL, MAIL, MAIL))
         w('<div class="cta"><a class="btn" href="../#studio">Calendrier des disponibilités et devis</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
