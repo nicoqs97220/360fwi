@@ -40,7 +40,7 @@ PAGES = [
      ('Photobooth mariage en Martinique', "Le photobooth miroir blanc en arche est le plus demandé pour les mariages : vos invités se prennent en photo de plain-pied et repartent avec leurs photos imprimées, dans un cadre personnalisé à votre événement."),
      ('Photobooth anniversaire, baptême, communion', "Le Mini-booth, compact, s'installe même dans les espaces réduits. Photos imprimées sur place ou récupérées par QR code avec la formule 100 % numérique."),
      ("Borne photo pour soirée d'entreprise, séminaire, gala, arbre de Noël", "Le photobooth miroir noir, élégant, avec un cadre à vos couleurs : une animation photo pour vos équipes, vos clients et vos invités."),
-     ('Borne selfie pour EVJF, bal de promo, réveillon, fête de fin d\'année', "Écran tactile et animations guident vos invités : ils se prennent en photo seuls ou en groupe, sans photographe, et récupèrent leurs photos tout de suite."),
+     ('Borne selfie pour EVJF, bal de promo, réveillon, soirée de fin d\'année', "Écran tactile et animations guident vos invités : ils se prennent en photo seuls ou en groupe, sans photographe, et récupèrent leurs photos tout de suite."),
      ('Photomaton pour salon, inauguration, festival', "Sur un stand, un salon ou une inauguration, le photobooth remplace le photocall classique : chaque visiteur repart avec une photo de votre événement."),
    ]),
   guide=[
@@ -50,7 +50,7 @@ PAGES = [
      "Le photobooth miroir blanc est un grand miroir de plain-pied d'environ 1,60 m, au design classe et raffiné. Il s'installe uniquement en rez-de-chaussée ou avec un accès de plain-pied.",
      "La formule 100 % numérique existe uniquement avec le Mini-booth noir : aucune impression papier, les photos sont remises en fichiers numériques. Le lien d'accès est transmis à la fin de la prestation, et si une connexion Wi-Fi est disponible, chaque invité récupère sa photo par QR code."]),
    ('Combien de photos prévoir ?', [
-     "Les forfaits avec impression vont de 100 photos (2 heures) à 600 photos (6 à 7 heures). Besoin de plus pendant la fête ? Ajoutez un pack de 25, 50 ou 100 photos à tout moment, au même prix pour tous les photobooths : 47,50 €, 95 € ou 190 €.",
+     "Les forfaits avec impression vont de 100 photos (2 heures) à 600 photos (6 à 7 heures). Besoin de plus pendant l'événement ? Ajoutez un pack de 25, 50 ou 100 photos à tout moment, au même prix pour tous les photobooths : 47,50 €, 95 € ou 190 €.",
      "Astuce : si vous attendez beaucoup d'invités, le forfait supérieur revient moins cher que l'ajout de packs."]),
   ],
   videos=[('npb-noir-st-valentin','Photobooth noir pour une soirée Saint-Valentin'),('npb-noir-invites','Photobooth noir : les invités posent'),('npb-noir-soiree','Photobooth noir en soirée'),('npb-blanc-minibooth','Photobooth blanc'),('npb-miroir-soiree','Photobooth miroir blanc en soirée'),('npb-jardin','Photobooth noir en extérieur')],
@@ -89,7 +89,7 @@ PAGES = [
      ('Videobooth 360 mariage en Martinique', "Vos invités montent à deux ou en groupe sur la Big360 et repartent avec leur vidéo 360 au ralenti, avec musique et habillage, à partager tout de suite."),
      ('Plateforme 360 anniversaire, baptême, communion', "La Little360 (80 cm) s'installe dans les espaces plus intimes, la Big360 (1,15 m) accueille jusqu'à 5 à 6 personnes."),
      ("Spinner 360 pour soirée d'entreprise, séminaire, gala, salon", "Une vidéo 360 prête en quelques secondes et partagée par QR code : vos équipes, vos clients et vos invités la publient aussitôt."),
-     ('Vidéo 360 pour EVJF, bal de promo, réveillon, fête de fin d\'année, inauguration', "Rotation à 360° autour du groupe, effet ralenti (slow motion) et vidéo d'environ 15 secondes, prête en quelques secondes."),
+     ('Vidéo 360 pour EVJF, bal de promo, réveillon, soirée de fin d\'année, inauguration', "Rotation à 360° autour du groupe, effet ralenti (slow motion) et vidéo d'environ 15 secondes, prête en quelques secondes."),
    ]),
   guide=[
    ('Big360 ou Little360 : laquelle choisir ?', [
@@ -234,7 +234,7 @@ PAGES.insert(PAGES.index(LIVRE_LOCAL)+1, dict(
  blocks=[
   ("Un livre d'or digital pour chaque événement", [
    ("Mariage", "Collectez les vœux de votre famille et de vos amis le jour J. Présentez le QR code sur les tables, le faire-part ou à l'entrée de la réception."),
-   ("Anniversaire et fête de famille", "Réunissez les anecdotes et les messages des proches, même de ceux qui ne peuvent pas se déplacer."),
+   ("Anniversaire et événement familial", "Réunissez les anecdotes et les messages des proches, même de ceux qui ne peuvent pas se déplacer."),
    ("Entreprise et événement professionnel", "Offrez aux invités un espace de témoignages audio et vidéo pour une célébration, un départ à la retraite ou une soirée d'équipe."),
    ("Création à distance", "Recevez les liens et QR codes, personnalisez votre page privée et partagez le code avec les invités, sans livraison ni installation physique."),
   ]),
@@ -278,20 +278,20 @@ PAGES.insert(1, dict(
  title="Mon Photobooth Perso : l'application photobooth | 360FWI",
  desc="Mon Photobooth Perso, by 360 FWI : votre iPhone ou votre iPad devient un photobooth. Cadres, bandelettes, GIF, QR code et galerie en ligne. Bientôt disponible.",
  h1="Mon Photobooth Perso : votre iPhone ou votre iPad devient un photobooth",
- lead="Faites votre photobooth vous-même, avec votre propre appareil. Vous préparez votre fête en quelques minutes, vos invités posent, et chacun récupère sa photo en scannant un QR code. Application by 360 FWI, pour iPhone et iPad.",
+ lead="Faites votre photobooth vous-même, avec votre propre appareil. Vous préparez votre événement en quelques minutes, vos invités posent, et chacun récupère sa photo en scannant un QR code. Application by 360 FWI, pour iPhone et iPad.",
  service='Application photobooth', area_served=["Martinique", "France"], wa="Bonjour 360FWI, prévenez-moi quand l'application Mon Photobooth Perso sera disponible.",
  blocks=[("Ce que fait l'application", [
    ("Photos, bandelettes et GIF", "Une photo seule, plusieurs photos sur une bandelette, un boomerang ou un GIF animé : vous choisissez."),
    ("Votre cadre, vos couleurs", "Des cadres prêts à l'emploi, vos fonds, vos textes, des autocollants, des filtres et votre propre image."),
    ("Un QR code pour chaque invité", "Chacun scanne et récupère sa photo sur son téléphone, sans rien installer."),
-   ("Toute la fête en ligne", "Une galerie regroupe les photos de la fête pendant 30 jours, avec un seul lien à partager."),
+   ("Tout l'événement en ligne", "Une galerie regroupe les photos de l'événement pendant 30 jours, avec un seul lien à partager."),
    ("Impression possible", "Si vous avez une imprimante compatible AirPrint sur le même Wi-Fi, l'application imprime les photos."),
    ("Compteur de photos", "Vous savez toujours combien de photos ont été prises."),
  ])],
  guide=[("Mon Photobooth Perso ou un photobooth 360FWI sur place ?", [
-   "Avec Mon Photobooth Perso, vous gérez tout avec votre iPhone ou votre iPad. C'est la solution pour une fête à la maison ou un petit budget.",
+   "Avec Mon Photobooth Perso, vous gérez tout avec votre iPhone ou votre iPad. C'est la solution pour un événement à la maison ou un petit budget.",
    "Avec la location, 360FWI vient avec le matériel, l'installation et l'impression des photos sur place."])],
- prices=[], steps=[("Préparez","Donnez un nom à votre fête, choisissez votre cadre et vos couleurs."),("Posez","Installez l'appareil sur un pied : vos invités touchent l'écran et prennent la pose."),("Partagez","Un QR code s'affiche : chacun récupère sa photo.")],
+ prices=[], steps=[("Préparez","Donnez un nom à votre événement, choisissez votre cadre et vos couleurs."),("Posez","Installez l'appareil sur un pied : vos invités touchent l'écran et prennent la pose."),("Partagez","Un QR code s'affiche : chacun récupère sa photo.")],
  gal=[('mon-photobooth-perso', "Mon Photobooth Perso, l'application photobooth by 360 FWI")], gal_h2="Aperçu", gal_large=True,
  faq=[
   ("Quand l'application sera-t-elle disponible ?", "Bientôt. Écrivez-nous sur WhatsApp et nous vous prévenons dès qu'elle est disponible."),
