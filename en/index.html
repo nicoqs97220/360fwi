@@ -325,7 +325,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
     <div class="hero">
       <h1 id="heroT">Photo booths and 360 video booths in Martinique</h1>
       <p id="heroP">Photo booth rental, 360 video booth and online audio and video guest books for your events. Explore our video production, AI and digital services.</p>
-      <nav class="direct-services" aria-label="Main services"><a href="../location-photobooth-martinique/" hreflang="fr">Photo booth in Martinique</a><a href="../videobooth-360-martinique/" hreflang="fr">360 video booth in Martinique</a><a href="../livre-or-audio-mariage-martinique/" hreflang="fr">Audio and video guest book</a><a href="../livre-or-numerique/" hreflang="fr">Online digital guest book</a></nav>
+      <nav class="direct-services" aria-label="Main services"><a href="../location-photobooth-martinique/" hreflang="fr">Photo booth in Martinique</a><a href="../videobooth-360-martinique/" hreflang="fr">360 video booth in Martinique</a><a href="../livre-or-audio-mariage-martinique/" hreflang="fr">Audio and video guest book</a><a href="../livre-or-numerique/" hreflang="fr">Online digital guest book</a><a href="../mon-photobooth-perso/" hreflang="fr">Photo booth app</a></nav>
       <div class="univ" role="tablist" aria-label="Choose your universe"><div class="uthumb" aria-hidden="true"></div>
         <button class="uv" role="tab" data-u="pv"><b>← Photo &amp; Video</b><span>360 events, photo booths, production, AI creations and ads</span><i>Enter →</i></button>
         <button class="uv" role="tab" data-u="dig"><b>Digital &amp; Software →</b><span>Websites, custom software, AI assistants, automation</span><i>Enter →</i></button>
@@ -423,6 +423,7 @@ body.u-pv .cata[data-only="pv"]{display:flex}
     <div><h3>Mirror photo booth and Mini-booth</h3><p>Black or white mirror photo booth and Mini-booth for weddings, birthdays, christenings, private parties or corporate events. Instant on-site prints or a 100% digital option. Packages from 100 to 600 photos.</p></div>
     <div><h3><a href="../livre-or-audio-mariage-martinique/" hreflang="fr">Audio and video guest book for weddings</a></h3><p>Audio guest book by QR code: your guests leave a voice or video message from their own phone, no app needed. A private page in your colours, download everything in one click. From €39, packs for wedding planners.</p></div>
     <div><h3><a href="../livre-or-numerique/" hreflang="fr">Online digital guest book: audio, video and QR code</a></h3><p>Order from anywhere: a personalised guest book for weddings, birthdays and corporate events, with voice and video messages and optional souvenir photos.</p></div>
+    <div><h3><a href="../mon-photobooth-perso/" hreflang="fr">Mon Photobooth Perso: the photo booth app</a></h3><p>Your iPhone or iPad becomes a photo booth: frames, photo strips, GIFs, a QR code for each guest and an online gallery. App by 360 FWI, in French, coming soon.</p></div>
     <div><h3>Photographer and videographer</h3><p>Event photographer, videographer and video editing for your events, social media and business. Real estate photos, video and 360° virtual tours.</p></div>
     <div><h3>Websites and software built with AI</h3><p>Website creation in Martinique and remotely: showcase site, premium site with photos and video, site with a catalogue or bookings. Custom software and apps, AI assistants and chatbots for businesses and public bodies, automation. Website, domain and access in the client's name.</p></div>
     <div><h3>AI videos and images</h3><p>Artificial intelligence studio: AI videos, AI images, ads, music videos, characters and custom visuals for businesses and brands, worldwide. Simple project from €90 per minute.</p></div>
@@ -487,6 +488,7 @@ const ROOMS=[
    {h:'Mini-booth',img:'card-minibooth',p:'Photos printed on site.',rows:[['100 photos · 2 h','€200'],['200 photos · 3 h','€350'],['400 photos · 4 to 5 h','€560'],['500 photos · 5 to 6 h','€690'],['600 photos · 6 to 7 h','€820']]},
    {h:'Photobooth noir',img:'card-noir',p:'The interactive mirror, full-length photos.',rows:[['100 photos · 2 h','€230'],['200 photos · 3 h','€410'],['400 photos · 4 to 5 h','€630'],['500 photos · 5 to 6 h','€780'],['600 photos · 6 to 7 h','€930']]},
    {h:'Photobooth blanc',img:'card-blanc',p:'Large illuminated mirror, full-length photos.',rows:[['100 photos · 2 h','€260'],['200 photos · 3 h','€440'],['400 photos · 4 to 5 h','€680'],['500 photos · 5 to 6 h','€840'],['600 photos · 6 to 7 h','€1,000']]},
+   {h:'Mon Photobooth Perso',img:'card-photobooth-perso',badge:'Coming soon',app:'../mon-photobooth-perso/',p:'The app by 360 FWI: your iPhone or iPad becomes a photo booth. Free to download, you only pay for the time you choose, inside the app. App in French.',rows:[['1 day','€19.99','jour'],['1 week','€29.99','semaine'],['1 month','€49.99','mois'],['6 months','€179.99','sixmois'],['1 year','€299.99','an']]},
    {h:'Mini-booth 100% digital',img:'card-minibooth',p:'No paper prints: digital files, QR code if Wi-Fi is available.',rows:[['2 hours','€175'],['3 hours','€225'],['4 hours','€285']]},
    {h:'Extra photos on site',p:'Need more photos during your event? Add a pack at any time, same price for every photo booth. If you expect many guests, the next package up works out cheaper.',rows:[['25 photos','€47.50'],['50 photos','€95'],['100 photos','€190']]}
   ]},
@@ -603,7 +605,7 @@ document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<section class="view" i
  <div class="rhead"><div><h2>${r.title}</h2><p>${r.text}</p></div><div class="vis">${r.vis}</div></div>
  ${galHTML(r)}${stepsHTML(r)}
  <h3 style="font-size:20px;margin-bottom:14px">Our packages</h3>
- <div class="cards">${r.cards.map(k=>`<article class="card${k.badge?' top':''}">${k.badge?`<span class="badge">${k.badge}</span>`:''}${k.img?`<img class="dev" src="../media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Discuss my project':'Request a quote'}</a></article>`).join('')}</div>
+ <div class="cards">${r.cards.map(k=>`<article class="card${k.badge?' top':''}">${k.badge?`<span class="badge">${k.badge}</span>`:''}${k.img?`<img class="dev" src="../media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b${x[2]?` data-duree="${x[2]}"`:''}>${x[1]}</b></li>`).join('')}</ul>${k.app?`<a class="btn" href="${k.app}" hreflang="fr">Discover the app (in French)</a>`:`<a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Discuss my project':'Request a quote'}</a>`}</article>`).join('')}</div>
  <p class="note">${r.u==='dig'?'Starting prices, options extra. Every project gets a free quote.':'Same prices as our WhatsApp Business catalogue.'}</p>${r.terms?`<div class="terms"><h4>Good to know</h4><ul>${r.terms.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>`).join('');
 document.getElementById('topWa').href=wa('Hello 360FWI!');
 document.getElementById('dockWa').href=wa('Hello 360FWI!');
@@ -757,7 +759,7 @@ function startGen(cid,rid){if(!genOn)genOn={};
  const API='https://booth360-galerie.360fwi-workflow-mcp.workers.dev';
  const f=document.getElementById('dform'),ps=document.getElementById('dPresta'),fs=document.getElementById('dForfait'),qs=document.getElementById('dQte'),dd=document.getElementById('dDate'),dw=document.getElementById('dWarn'),pr=document.getElementById('dPrint'),hr=document.getElementById('dHeure'),et=document.getElementById('dEtat');
  const opts=[],panier=[];
- ps.innerHTML='<option value="">Choose…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','').replace('Livre d\'or','Guest book').replace('IA','AI').replace('Photobooth','Photo booth')+'">'+r.cards.filter(c=>c.h!=='Extra photos on site').map(c=>{opts.push({c,salle:r.id});return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
+ ps.innerHTML='<option value="">Choose…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','').replace('Livre d\'or','Guest book').replace('IA','AI').replace('Photobooth','Photo booth')+'">'+r.cards.filter(c=>c.h!=='Extra photos on site'&&!c.app).map(c=>{opts.push({c,salle:r.id});return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
  const prix=t=>{t=String(t).replace(/[  ]/g,' ');let m=t.match(/€\s*(\d[\d,]*(?:\.\d+)?)/);if(m)return parseFloat(m[1].replace(/,/g,''));m=t.match(/(\d[\d ]*(?:,\d+)?)\s*€/);return m?parseFloat(m[1].replace(/ /g,'').replace(',','.')):null};
  const flou=t=>/dès|from|à |to |sur devis|on quote|plus|demande|request/i.test(t);
  const euros=n=>{const x=(Math.round(n*100)/100).toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});return false?x+' €':'€'+x};
@@ -829,6 +831,8 @@ function startGen(cid,rid){if(!genOn)genOn={};
 
 /* disponibilites par appareil (agenda Wix -> dispo.json) + calendrier */
 (function(){
+// Prices of the app: read from the management page.
+fetch('https://booth360-galerie.360fwi-workflow-mcp.workers.dev/tarifs').then(r=>r.json()).then(j=>{for(const d of j.durees){if(!d.prix)continue;const t=d.prix.toLocaleString('en-GB',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(d.prix)?0:2});document.querySelectorAll('b[data-duree="'+d.id+'"]').forEach(e=>e.textContent=t)}}).catch(()=>{});
  const DISPO_URL='../dispo.json';
  const APPAREILS=['Big360','Little360','Mini-booth','Photobooth noir','Photobooth blanc'];
  const box=document.getElementById('dispo'),list=document.getElementById('dispoList'),dd=document.getElementById('dDate');
