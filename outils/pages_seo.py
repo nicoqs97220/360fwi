@@ -297,10 +297,17 @@ PAGES.insert(1, dict(
   ("Quand l'application sera-t-elle disponible ?", "Bientôt. Écrivez-nous sur WhatsApp et nous vous prévenons dès qu'elle est disponible."),
   ("Sur quels appareils fonctionne-t-elle ?", "Sur iPhone et iPad, avec iOS 16 ou une version plus récente."),
   ("Mes invités doivent-ils installer quelque chose ?", "Non. Ils scannent le QR code avec l'appareil photo de leur téléphone et la photo s'ouvre dans le navigateur."),
-  ("Pour combien de temps puis-je l'utiliser ?", "Vous choisirez la durée : un événement, une semaine, un mois, six mois ou un an."),
+  ("Pour combien de temps puis-je l'utiliser ?", "Vous choisissez la durée : un jour, une semaine, un mois, six mois ou un an."),
+  ("Combien coûte l'application ?", "Elle est gratuite à télécharger. Vous payez seulement la durée choisie, de un jour à un an, directement dans l'application."),
   ("Combien de temps les photos restent-elles en ligne ?", "30 jours. Pensez à les télécharger avant."),
  ]))
 
+DUREES = [('jour', '1 jour'), ('semaine', '1 semaine'), ('mois', '1 mois'), ('sixmois', '6 mois'), ('an', '1 an')]
+# Les prix viennent de la page de gestion (réglages de Mon Photobooth Perso) : aucun prix écrit ici.
+TARIFS_APP = '''<h2 id="tarifs">Durées et prix de l'application</h2>
+<p>L'application est gratuite à télécharger. Vous choisissez la durée dont vous avez besoin et le paiement se fait dans l'application. La durée démarre quand vous le décidez.</p>
+<div class="grid" id="tarifsApp">%s</div>
+<script>fetch("GALERIE/tarifs").then(r=>r.json()).then(j=>{for(const d of j.durees){const e=document.querySelector('[data-duree="'+d.id+'"] .prix');if(e&&d.prix)e.textContent=d.prix.toLocaleString("fr-FR",{style:"currency",currency:"EUR",minimumFractionDigits:Number.isInteger(d.prix)?0:2})}}).catch(()=>{})</script>''' % ''.join('<div class="card" data-duree="%s"><h3>%s</h3><p class="prix">Prix bientôt annoncé</p></div>' % d for d in DUREES)
 GALERIE = 'https://booth360-galerie.360fwi-workflow-mcp.workers.dev'
 FORM_LIVRE = """<section id="commander"><h2>Commander mon livre d'or</h2>
 <p>Préparez votre livre d'or ici. Vous recevez ensuite la facture. Dès qu'elle est réglée, votre livre s'ouvre et votre QR code s'affiche sur votre page de suivi.</p>
@@ -322,6 +329,7 @@ document.getElementById("flSuivi").href=j.suivi;document.getElementById("flNum")
 
 CSS = """@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
 @font-face{font-family:Unbounded;font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format("woff2")}
+#tarifsApp .prix{font-weight:700;color:var(--yel)}
 :root{color-scheme:dark;--bg:#04060c;--bg2:#0a1020;--ink:#f4f6fb;--mut:#9aa6c4;--blue:#2a74d6;--yel:#f6d000;--line:rgba(120,160,255,.18)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:var(--yel)}img,video{max-width:100%;display:block}
@@ -449,6 +457,8 @@ def page(p):
         w('<h2>%s</h2>' % esc(gh))
         for para in paras:
             w('<p>%s</p>' % esc(para))
+    if p.get('app'):
+        w(TARIFS_APP.replace('GALERIE', GALERIE))
     if p['prices']:
         w('<h2>%s</h2>\n<div class="grid">' % esc(p.get('prices_h2') or 'Tarifs ' + p['service'].lower()))
     for name, d, rows in p['prices']:

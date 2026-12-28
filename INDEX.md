@@ -112,6 +112,9 @@ Mis à jour le 05/12/2026 · Adresse : https://360fwi972.com · Dépôt GitHub :
 - En cas d'évolution du livre d'or, modifier les textes et prix dans le générateur puis relancer `python outils/pages_seo.py`. Ne pas utiliser `outils/en_build.py` sans vérifier les modifications faites à la main.
 
 ## Mon Photobooth Perso et commande du livre d'or (28/12/2026)
-- `mon-photobooth-perso/` : page de l'application, bouton « Bientôt disponible » (pas de prix, pas de lien App Store tant que NicosS ne l'a pas publiée).
+- `mon-photobooth-perso/` : page de l'application, bouton « Bientôt disponible », pas de lien App Store tant que NicosS ne l'a pas publiée.
 - Formulaire `#commander` sur les deux pages du livre d'or : constante `FORM_LIVRE` de `outils/pages_seo.py`, envoi vers `/livre-commande` du serveur booth360-galerie, puis page de suivi du client. Gestion : page PC de 360 FWI App, onglet « Tous les livres d'or ».
 - Vidéos de présentation : `media/presentation-photobooth-perso.mp4` et `media/presentation-livre-or.mp4`, affichées seulement si le fichier existe quand on relance `pages_seo.py`.
+- Salle Photobooth (`salle-photobooth` dans ROOMS, FR) : carte « Mon Photobooth Perso » (`app:'mon-photobooth-perso/'`, image `media/card-photobooth-perso.jpg`), bouton « Découvrir l'application », absente du panier de devis. Version anglaise (`en/`) : carte pas encore ajoutée.
+- Durées de l'application : 1 jour, 1 semaine, 1 mois, 6 mois, 1 an. Prix : JAMAIS écrits dans le site. Ils se saisissent sur la page PC de 360 FWI App (onglet « Accès Mon Photobooth Perso », « Prix affichés sur le site ») et sont lus par `GET …/tarifs`. Case vide = « Prix bientôt annoncé ». Le paiement se fait dans l'application, pas sur le site.
+- Textes : « événement » ou « prestation », jamais « fête » (demande de NicosS).

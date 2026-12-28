@@ -501,6 +501,7 @@ const ROOMS=[
    {h:'Photobooth noir',img:'card-noir',p:'Le miroir interactif, photos de plain-pied.',rows:[['100 photos · 2 h','230 €'],['200 photos · 3 h','410 €'],['400 photos · 4 à 5 h','630 €'],['500 photos · 5 à 6 h','780 €'],['600 photos · 6 à 7 h','930 €']]},
    {h:'Photobooth blanc',img:'card-blanc',p:'Grand miroir lumineux, photos de plain-pied.',rows:[['100 photos · 2 h','260 €'],['200 photos · 3 h','440 €'],['400 photos · 4 à 5 h','680 €'],['500 photos · 5 à 6 h','840 €'],['600 photos · 6 à 7 h','1 000 €']]},
    {h:'Mini-booth 100 % numérique',img:'card-minibooth',p:'Aucune impression papier : fichiers numériques, QR code si Wi-Fi.',rows:[['2 heures','175 €'],['3 heures','225 €'],['4 heures','285 €']]},
+   {h:'Mon Photobooth Perso',img:'card-photobooth-perso',badge:'Bientôt disponible',app:'mon-photobooth-perso/',p:'L\'application by 360 FWI : votre iPhone ou votre iPad devient un photobooth. Gratuite à télécharger, vous payez seulement la durée choisie, dans l\'application.',rows:[['1 jour','Prix bientôt annoncé','jour'],['1 semaine','Prix bientôt annoncé','semaine'],['1 mois','Prix bientôt annoncé','mois'],['6 mois','Prix bientôt annoncé','sixmois'],['1 an','Prix bientôt annoncé','an']]},
    {h:'Photos supplémentaires sur place',p:'Besoin de plus de photos pendant votre événement ? Ajoutez un pack à tout moment, même prix pour tous les photobooths. Si vous prévoyez beaucoup d\'invités, le forfait supérieur revient moins cher.',rows:[['25 photos','47,50 €'],['50 photos','95 €'],['100 photos','190 €']]}
   ]},
  {id:'salle-livre',u:'pv',name:'Salle Livre d\'or',c:'#f0cf7a',icon:'livre',tag:'Messages audio et vidéo des invités',
@@ -617,7 +618,7 @@ document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<section class="view" i
  <div class="rhead"><div><h2>${r.title}</h2><p>${r.text}</p></div><div class="vis">${r.vis}</div></div>
  ${galHTML(r)}${stepsHTML(r)}
  <h3 style="font-size:20px;margin-bottom:14px">Nos formules</h3>
- <div class="cards">${r.cards.map(k=>`<article class="card${k.badge?' top':''}">${k.badge?`<span class="badge">${k.badge}</span>`:''}${k.img?`<img class="dev" src="media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Parler de mon projet':'Demander un devis'}</a></article>`).join('')}</div>
+ <div class="cards">${r.cards.map(k=>`<article class="card${k.badge?' top':''}">${k.badge?`<span class="badge">${k.badge}</span>`:''}${k.img?`<img class="dev" src="media/${k.img}.jpg" alt="${k.h}" loading="lazy">`:''}<h3>${k.h}</h3><p>${k.p}</p><ul class="price">${k.rows.map(x=>`<li><span>${x[0]}</span><b${x[2]?` data-duree="${x[2]}"`:''}>${x[1]}</b></li>`).join('')}</ul>${k.app?`<a class="btn" href="${k.app}">Découvrir l'application</a>`:`<a class="btn" href="#" ${r.u==='dig'?'data-projet':'data-devis'}="${k.h.replace(/"/g,'')}">${r.u==='dig'?'Parler de mon projet':'Demander un devis'}</a>`}</article>`).join('')}</div>
  <p class="note">${r.u==='dig'?'Prix de départ, hors options. Chaque projet fait l\'objet d\'un devis gratuit.':'Tarifs identiques à notre catalogue WhatsApp Business.'}</p>${r.terms?`<div class="terms"><h4>Bon à savoir</h4><ul>${r.terms.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></section>`).join('');
 document.getElementById('topWa').href=wa('Bonjour 360FWI !');
 document.getElementById('dockWa').href=wa('Bonjour 360FWI !');
@@ -771,7 +772,7 @@ function startGen(cid,rid){if(!genOn)genOn={};
  const API='https://booth360-galerie.360fwi-workflow-mcp.workers.dev';
  const f=document.getElementById('dform'),ps=document.getElementById('dPresta'),fs=document.getElementById('dForfait'),qs=document.getElementById('dQte'),dd=document.getElementById('dDate'),dw=document.getElementById('dWarn'),pr=document.getElementById('dPrint'),hr=document.getElementById('dHeure'),et=document.getElementById('dEtat');
  const opts=[],panier=[];
- ps.innerHTML='<option value="">Choisir…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','')+'">'+r.cards.filter(c=>c.h!=='Photos supplémentaires sur place').map(c=>{opts.push({c,salle:r.id});return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
+ ps.innerHTML='<option value="">Choisir…</option>'+ROOMS.filter(r=>r.u==='pv').map(r=>'<optgroup label="'+r.name.replace('Salle ','')+'">'+r.cards.filter(c=>c.h!=='Photos supplémentaires sur place'&&!c.app).map(c=>{opts.push({c,salle:r.id});return '<option value="'+(opts.length-1)+'">'+c.h+'</option>'}).join('')+'</optgroup>').join('');
  const prix=t=>{t=String(t).replace(/[  ]/g,' ');let m=t.match(/€\s*(\d[\d,]*(?:\.\d+)?)/);if(m)return parseFloat(m[1].replace(/,/g,''));m=t.match(/(\d[\d ]*(?:,\d+)?)\s*€/);return m?parseFloat(m[1].replace(/ /g,'').replace(',','.')):null};
  const flou=t=>/dès|from|à |to |sur devis|on quote|plus|demande|request/i.test(t);
  const euros=n=>{const x=(Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});return true?x+' €':'€'+x};
@@ -844,7 +845,9 @@ function startGen(cid,rid){if(!genOn)genOn={};
 /* disponibilites par appareil (agenda Wix -> dispo.json) + calendrier */
 (function(){
  const DISPO_URL='dispo.json';
- const APPAREILS=['Big360','Little360','Mini-booth','Photobooth noir','Photobooth blanc'];
+ // Durées et prix de l'application : lus sur la page de gestion, jamais écrits ici.
+fetch('https://booth360-galerie.360fwi-workflow-mcp.workers.dev/tarifs').then(r=>r.json()).then(j=>{for(const d of j.durees){if(!d.prix)continue;const t=d.prix.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(d.prix)?0:2});document.querySelectorAll('b[data-duree="'+d.id+'"]').forEach(e=>e.textContent=t)}}).catch(()=>{});
+const APPAREILS=['Big360','Little360','Mini-booth','Photobooth noir','Photobooth blanc'];
  const box=document.getElementById('dispo'),list=document.getElementById('dispoList'),dd=document.getElementById('dDate');
  const cal=document.getElementById('cal'),grid=document.getElementById('calGrid'),title=document.getElementById('calTitle'),prev=document.getElementById('calPrev'),next=document.getElementById('calNext');
  let cr=[];const hh=d=>d.slice(11,16).replace(':','h');
