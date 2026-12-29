@@ -309,6 +309,13 @@ PAGES.insert(1, dict(
   ("Combien de temps les photos restent-elles en ligne ?", "30 jours. Pensez à les télécharger avant."),
  ]))
 
+# Le jour de la sortie : coller ici les deux liens, relancer ce fichier, publier. Un lien vide = pas de bouton.
+LIEN_APP_STORE = ''
+LIEN_GOOGLE_PLAY = ''
+STORES = ''.join('<a class="btn" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(u), t) for u, t in
+    [(LIEN_APP_STORE, "Télécharger sur l’App Store"), (LIEN_GOOGLE_PLAY, "Télécharger sur Google Play")] if u)
+if STORES:
+    PAGES[1]['faq'][0] = ("Comment obtenir l'application ?", "Touchez le bouton " + ' ou '.join(n for u, n in [(LIEN_APP_STORE, "App Store (iPhone et iPad)"), (LIEN_GOOGLE_PLAY, "Google Play (Android)")] if u) + " en haut de cette page. L'application est gratuite à télécharger.")
 DUREES = [('jour', '1 jour'), ('semaine', '1 semaine'), ('mois', '1 mois'), ('sixmois', '6 mois'), ('an', '1 an')]
 # Les prix viennent de la page de gestion : lus sur le serveur à la fabrication (écrits dans la page), puis relus à chaque visite.
 def _prix():
@@ -443,7 +450,7 @@ def page(p):
     w('<h1>%s</h1>' % esc(p['h1']))
     w('<p class="lead">%s</p>' % esc(p['lead']))
     if p.get('app'):
-        w('<div class="cta"><a class="btn" href="#tarifs">Voir les prix</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
+        w('<div class="cta">' + STORES + '<a class="btn' + (' ghost' if STORES else '') + '" href="#tarifs">Voir les prix</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
     elif p['room'] == 'salle-livre':
         w('<div class="cta"><a class="btn" href="#commander">Commander mon livre d\'or</a><a class="btn wa" href="%s">Devis sur WhatsApp</a></div>' % esc(wa))
         if p.get('remote'):
@@ -523,7 +530,7 @@ def page(p):
         w('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)))
     w('<h2>%s</h2>' % ('Une question sur l’application ?' if p.get('app') else 'Réservez ou demandez votre devis'))
     if p.get('app'):
-        w('<div class="cta"><a class="btn" href="#tarifs">Voir les prix</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
+        w('<div class="cta">' + STORES + '<a class="btn' + (' ghost' if STORES else '') + '" href="#tarifs">Voir les prix</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
     elif p['room'] == 'salle-livre':
         w('<p>Téléphone et WhatsApp : <a href="tel:+596696968984"><b>%s</b></a> · E-mail : <a href="mailto:%s"><b>%s</b></a> · Retrouvez les modalités dans nos <a href="../conditions-generales.html#livre-or">conditions générales</a>.</p>' % (TEL, MAIL, MAIL))
         w('<div class="cta"><a class="btn" href="#commander">Commander mon livre d\'or</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
