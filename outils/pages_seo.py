@@ -276,26 +276,33 @@ PAGES.insert(PAGES.index(LIVRE_LOCAL)+1, dict(
 PAGES.insert(1, dict(
  slug='mon-photobooth-perso', menu='Mon Photobooth Perso', room='app', app=True,
  title="Mon Photobooth Perso : l'application photobooth | 360FWI",
- desc="Mon Photobooth Perso, by 360 FWI : votre iPhone ou votre iPad devient un photobooth. Cadres, bandelettes, GIF, QR code et galerie en ligne. Bientôt disponible.",
- h1="Mon Photobooth Perso : votre iPhone ou votre iPad devient un photobooth",
- lead="Faites votre photobooth vous-même, avec votre propre appareil. Vous préparez votre événement en quelques minutes, vos invités posent, et chacun récupère sa photo en scannant un QR code. Application by 360 FWI, pour iPhone et iPad.",
- service='Application photobooth', area_served=["Martinique", "France"], wa="Bonjour 360FWI, prévenez-moi quand l'application Mon Photobooth Perso sera disponible.",
+ desc="Mon Photobooth Perso, by 360 FWI : votre téléphone ou votre tablette devient un photobooth. Cadres, GIF, QR code, galerie en ligne et mode photographe. Dès 19,99 €.",
+ h1="Mon Photobooth Perso : votre téléphone ou votre tablette devient un photobooth",
+ lead="Faites votre photobooth vous-même, avec votre propre appareil. Vous préparez votre événement en quelques minutes, vos invités posent, et chacun récupère sa photo en scannant un QR code. Application by 360 FWI, pour iPhone, iPad et Android.",
+ service='Application photobooth', area_served=["Martinique", "France"], wa="Bonjour 360FWI, je suis intéressé par l'application Mon Photobooth Perso.",
  blocks=[("Ce que fait l'application", [
    ("Photos, bandelettes et GIF", "Une photo seule, plusieurs photos sur une bandelette, un boomerang ou un GIF animé : vous choisissez."),
    ("Votre cadre, vos couleurs", "Des cadres prêts à l'emploi, vos fonds, vos textes, des autocollants, des filtres et votre propre image."),
    ("Un QR code pour chaque invité", "Chacun scanne et récupère sa photo sur son téléphone, sans rien installer."),
    ("Tout l'événement en ligne", "Une galerie regroupe les photos de l'événement pendant 30 jours, avec un seul lien à partager."),
-   ("Impression possible", "Si vous avez une imprimante compatible AirPrint sur le même Wi-Fi, l'application imprime les photos."),
+   ("Impression possible", "Avec une imprimante compatible AirPrint (iPhone, iPad) ou reconnue par votre appareil Android, l'application imprime les photos."),
    ("Compteur de photos", "Vous savez toujours combien de photos ont été prises."),
+ ]),
+ ("Photographes : gardez votre appareil photo", [
+   ("Un simple câble", "Votre appareil photo est relié à votre téléphone ou à votre tablette par un câble. Vous travaillez avec vos réglages et vos objectifs."),
+   ("Les photos arrivent toutes seules", "Chaque photo prise arrive dans l'application et part dans la galerie de l'événement."),
+   ("Vos invités la reçoivent en direct", "Ils scannent le QR code et retrouvent leurs photos sur leur téléphone, sans rien installer."),
+   ("Votre travail est respecté", "Aucun filtre, aucune retouche. La photo entière, ou avec le cadre de l'événement si vous le voulez."),
  ])],
  guide=[("Mon Photobooth Perso ou un photobooth 360FWI sur place ?", [
-   "Avec Mon Photobooth Perso, vous gérez tout avec votre iPhone ou votre iPad. C'est la solution pour un événement à la maison ou un petit budget.",
+   "Avec Mon Photobooth Perso, vous gérez tout avec votre téléphone ou votre tablette. C'est la solution pour un événement à la maison ou un petit budget.",
    "Avec la location, 360FWI vient avec le matériel, l'installation et l'impression des photos sur place."])],
  prices=[], steps=[("Préparez","Donnez un nom à votre événement, choisissez votre cadre et vos couleurs."),("Posez","Installez l'appareil sur un pied : vos invités touchent l'écran et prennent la pose."),("Partagez","Un QR code s'affiche : chacun récupère sa photo.")],
  gal=[('mon-photobooth-perso', "Mon Photobooth Perso, l'application photobooth by 360 FWI")], gal_h2="Aperçu", gal_large=True,
  faq=[
-  ("Quand l'application sera-t-elle disponible ?", "Bientôt. Écrivez-nous sur WhatsApp et nous vous prévenons dès qu'elle est disponible."),
-  ("Sur quels appareils fonctionne-t-elle ?", "Sur iPhone et iPad, avec iOS 16 ou une version plus récente."),
+  ("Comment obtenir l'application ?", "Écrivez-nous sur WhatsApp en indiquant votre téléphone ou votre tablette : nous vous répondons."),
+  ("Sur quels appareils fonctionne-t-elle ?", "Sur iPhone et iPad avec iOS 16 ou une version plus récente, et sur Android à partir de la version 8."),
+  ("Je suis photographe : que me faut-il ?", "Votre appareil photo, un câble qui transmet les données, l'adaptateur de votre téléphone si besoin, et des photos en JPEG ou en RAW + JPEG. Faites toujours un essai avec votre matériel avant votre premier événement."),
   ("Mes invités doivent-ils installer quelque chose ?", "Non. Ils scannent le QR code avec l'appareil photo de leur téléphone et la photo s'ouvre dans le navigateur."),
   ("Pour combien de temps puis-je l'utiliser ?", "Vous choisissez la durée : un jour, une semaine, un mois, six mois ou un an."),
   ("Combien coûte l'application ?", "Elle est gratuite à télécharger. Vous payez seulement la durée choisie, de un jour à un an, directement dans l'application."),
@@ -303,11 +310,18 @@ PAGES.insert(1, dict(
  ]))
 
 DUREES = [('jour', '1 jour'), ('semaine', '1 semaine'), ('mois', '1 mois'), ('sixmois', '6 mois'), ('an', '1 an')]
-# Les prix viennent de la page de gestion (réglages de Mon Photobooth Perso) : aucun prix écrit ici.
+# Les prix viennent de la page de gestion : lus sur le serveur à la fabrication (écrits dans la page), puis relus à chaque visite.
+def _prix():
+    import urllib.request
+    r = urllib.request.Request('https://booth360-galerie.360fwi-workflow-mcp.workers.dev/tarifs', headers={'user-agent': 'Mozilla/5.0'})
+    d = {x['id']: x['prix'] for x in json.load(urllib.request.urlopen(r, timeout=20))['durees']}
+    assert all(d.get(k) for k, _ in DUREES), 'prix manquant sur le serveur'
+    return {k: ('%.2f' % v).replace('.', ',').replace(',00', '') + '\u00a0€' for k, v in d.items()}
+PRIX_APP = _prix()
 TARIFS_APP = '''<h2 id="tarifs">Durées et prix de l'application</h2>
 <p>L'application est gratuite à télécharger. Vous choisissez la durée dont vous avez besoin et le paiement se fait dans l'application. La durée démarre quand vous le décidez.</p>
 <div class="grid" id="tarifsApp">%s</div>
-<script>fetch("GALERIE/tarifs").then(r=>r.json()).then(j=>{for(const d of j.durees){const e=document.querySelector('[data-duree="'+d.id+'"] .prix');if(e&&d.prix)e.textContent=d.prix.toLocaleString("fr-FR",{style:"currency",currency:"EUR",minimumFractionDigits:Number.isInteger(d.prix)?0:2})}}).catch(()=>{})</script>''' % ''.join('<div class="card" data-duree="%s"><h3>%s</h3><p class="prix">Prix bientôt annoncé</p></div>' % d for d in DUREES)
+<script>fetch("GALERIE/tarifs").then(r=>r.json()).then(j=>{for(const d of j.durees){const e=document.querySelector('[data-duree="'+d.id+'"] .prix');if(e&&d.prix)e.textContent=d.prix.toLocaleString("fr-FR",{style:"currency",currency:"EUR",minimumFractionDigits:Number.isInteger(d.prix)?0:2})}}).catch(()=>{})</script>''' % ''.join('<div class="card" data-duree="%s"><h3>%s</h3><p class="prix">%s</p></div>' % (*d, PRIX_APP[d[0]]) for d in DUREES)
 GALERIE = 'https://booth360-galerie.360fwi-workflow-mcp.workers.dev'
 FORM_LIVRE = """<section id="commander"><h2>Commander mon livre d'or</h2>
 <p>Préparez votre livre d'or ici. Vous recevez ensuite la facture. Dès qu'elle est réglée, votre livre s'ouvre et votre QR code s'affiche sur votre page de suivi.</p>
@@ -429,7 +443,7 @@ def page(p):
     w('<h1>%s</h1>' % esc(p['h1']))
     w('<p class="lead">%s</p>' % esc(p['lead']))
     if p.get('app'):
-        w('<div class="cta"><span class="btn soon">Bientôt disponible</span><a class="btn wa" href="%s">Prévenez-moi sur WhatsApp</a></div>' % esc(wa))
+        w('<div class="cta"><a class="btn" href="#tarifs">Voir les prix</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
     elif p['room'] == 'salle-livre':
         w('<div class="cta"><a class="btn" href="#commander">Commander mon livre d\'or</a><a class="btn wa" href="%s">Devis sur WhatsApp</a></div>' % esc(wa))
         if p.get('remote'):
@@ -448,6 +462,8 @@ def page(p):
         for h, t in items:
             w('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(h), esc(t)))
         w('</div>')
+        if title.startswith('Photographes') and os.path.exists('media/presentation-photographes.mp4'):
+            w('<figure class="pres"><video controls preload="none" playsinline width="360" height="640" poster="../media/presentation-photographes.jpg"><source src="../media/presentation-photographes.mp4" type="video/mp4"></video></figure>')
     if p.get('events'):
         et, items = p['events']
         w('<p class="sur">%s</p>' % esc(et))
@@ -505,9 +521,9 @@ def page(p):
     w('<h2>Questions fréquentes</h2>')
     for q, a in p['faq']:
         w('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)))
-    w('<h2>%s</h2>' % ('Être prévenu de la sortie' if p.get('app') else 'Réservez ou demandez votre devis'))
+    w('<h2>%s</h2>' % ('Une question sur l’application ?' if p.get('app') else 'Réservez ou demandez votre devis'))
     if p.get('app'):
-        w('<div class="cta"><span class="btn soon">Bientôt disponible</span><a class="btn wa" href="%s">Prévenez-moi sur WhatsApp</a></div>' % esc(wa))
+        w('<div class="cta"><a class="btn" href="#tarifs">Voir les prix</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
     elif p['room'] == 'salle-livre':
         w('<p>Téléphone et WhatsApp : <a href="tel:+596696968984"><b>%s</b></a> · E-mail : <a href="mailto:%s"><b>%s</b></a> · Retrouvez les modalités dans nos <a href="../conditions-generales.html#livre-or">conditions générales</a>.</p>' % (TEL, MAIL, MAIL))
         w('<div class="cta"><a class="btn" href="#commander">Commander mon livre d\'or</a><a class="btn wa" href="%s">Écrire sur WhatsApp</a></div>' % esc(wa))
